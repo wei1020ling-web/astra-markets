@@ -1,0 +1,15 @@
+{
+  "name": "astra-markets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted market dashboard, fund backtesting and paper trading",
+  "license": "MIT",
+  "scripts": {
+    "bootstrap": "node scripts/create-admin.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

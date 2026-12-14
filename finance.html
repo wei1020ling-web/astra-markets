@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Astra Markets</title><meta name="theme-color" content="#152733"><script src="/finance?asset=finance-theme.js&amp;v=16dd61b9780cddabc3aa7f02c4c04a8d3e18f93e8f4cb57f8ed9a68b3a2e9c33"></script><link rel="stylesheet" href="/finance.css?v=1baf018a1c8c54ff4085e17a65a5499dd3129debdb3eb6df746ab45c3fef7ec6"><link rel="stylesheet" href="/finance-auth.css?v=3c53b74437a235a451a94451aad0619be740ec0fe418b2ae73902d69c5187637">
+  <link rel="preload" href="/api/finance/auth/me" as="fetch" crossorigin>
+  <link rel="manifest" href="/finance?download=manifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='2' y1='2' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23194250'/%3E%3Cstop offset='50%25' stop-color='%230f2934'/%3E%3Cstop offset='100%25' stop-color='%2308151d'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='2' y1='1' x2='34' y2='35' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23d2fbf0' stop-opacity='.65'/%3E%3Cstop offset='100%25' stop-color='%23f3d586' stop-opacity='.52'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='9' y1='23' x2='26' y2='13' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231cb58d'/%3E%3Cstop offset='60%25' stop-color='%2360efc8'/%3E%3Cstop offset='100%25' stop-color='%23e3fff6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='34' height='34' rx='9' fill='url(%23b)' stroke='url(%23r)' stroke-width='1.1'/%3E%3Cpath d='M8.8 27L15.65 9.25C16.05 8.2 17.45 8.2 17.85 9.25L24.7 27H21.2L16.75 14.85L12.3 27H8.8Z' fill='%23eefaf6'/%3E%3Cpath d='M9.4 22.85C14.1 22.85 18.8 20.5 25.4 13.7' fill='none' stroke='%230b1f29' stroke-width='4.2' stroke-linecap='round' opacity='.78'/%3E%3Cpath d='M9.1 22.95C13.7 22.45 18.5 19.65 25.1 13.05L26.25 14.35C19.6 21.1 14.4 23.7 9.45 23.65C8.85 23.62 8.65 23.02 9.1 22.95Z' fill='url(%23a)'/%3E%3Cpath d='M26.75 8.7L27.6 11.45L30.35 12.3L27.6 13.15L26.75 15.9L25.9 13.15L23.15 12.3L25.9 11.45Z' fill='%23f9df94'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/finance?download=icon-192">
+  <script defer src="/finance-auth.js?v=955e9166cc054cac441cb57242a8ab92933a89ddbc083ef5ce0bb350a11be1f0"></script>
+  <script defer src="/fund-chart.js?v=97d48c59c202c9916f54b0393d60bb873e29c29c89f4a38b03e2323e246c0cbb"></script>
+  <script defer src="/finance.js?v=360f076705fbd876440afc872057118194caf7a54e819648e6c86b4043ccd721"></script>
+<link rel="stylesheet" href="/finance?asset=finance-theme.css&amp;v=b96857df60fdf29f3f91729a5311354e75e36905e13dd4a364ee85db25447892">
+</head>
+<body class="finance-dashboard" data-board-access="" data-portfolio-script="/portfolio-backtest.js?v=20261124-spread-nasdaq">
+<a class="board-skip" href="#board-content">跳到行情内容</a>
+<header class="board-header">
+  <div class="board-header-inner">
+    <a class="board-brand" href="/finance"><span class="board-brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="amBg" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#194250"/><stop offset="50%" stop-color="#0f2934"/><stop offset="100%" stop-color="#08151d"/></linearGradient><radialGradient id="amGl" cx="26.5" cy="9.5" r="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4ee8bf" stop-opacity=".38"/><stop offset="55%" stop-color="#1b8e78" stop-opacity=".1"/><stop offset="100%" stop-color="#08151d" stop-opacity="0"/></radialGradient><linearGradient id="amRm" x1="2" y1="1" x2="34" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d2fbf0" stop-opacity=".65"/><stop offset="48%" stop-color="#3cc4a0" stop-opacity=".28"/><stop offset="100%" stop-color="#f3d586" stop-opacity=".52"/></linearGradient><linearGradient id="amPl" x1="16.8" y1="8.2" x2="16.8" y2="27.2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff"/><stop offset="70%" stop-color="#dcf5ee"/><stop offset="100%" stop-color="#b5ded3"/></linearGradient><linearGradient id="amRb" x1="8.5" y1="23.2" x2="26.5" y2="12.6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1cb58d"/><stop offset="58%" stop-color="#60efc8"/><stop offset="100%" stop-color="#e3fff6"/></linearGradient><linearGradient id="amSt" x1="23.5" y1="8.5" x2="30.5" y2="15.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="55%" stop-color="#f9df94"/><stop offset="100%" stop-color="#e6b84f"/></linearGradient></defs><rect x="1" y="1" width="34" height="34" rx="9" fill="url(#amBg)"/><rect x="1" y="1" width="34" height="34" rx="9" fill="url(#amGl)"/><rect x="1" y="1" width="34" height="34" rx="9" stroke="url(#amRm)" stroke-width="1"/><path d="M8.8 27L15.65 9.25C16.05 8.2 17.45 8.2 17.85 9.25L24.7 27H21.2L16.75 14.85L12.3 27H8.8Z" fill="url(#amPl)"/><path d="M9.4 22.85C14.1 22.85 18.8 20.5 25.4 13.7" stroke="#0b1f29" stroke-width="4.2" stroke-linecap="round" opacity=".78"/><path d="M9.1 22.95C13.7 22.45 18.5 19.65 25.1 13.05L26.25 14.35C19.6 21.1 14.4 23.7 9.45 23.65C8.85 23.62 8.65 23.02 9.1 22.95Z" fill="url(#amRb)"/><path d="M26.75 8.7L27.6 11.45L30.35 12.3L27.6 13.15L26.75 15.9L25.9 13.15L23.15 12.3L25.9 11.45Z" fill="url(#amSt)"/></svg></span><span lang="en">Astra Markets</span></a>
+    <div class="board-account-actions">
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="切换深色主题（当前：浅色）" data-finance-theme-toggle>
+        <span class="theme-switch-track" aria-hidden="true">
+          <span class="theme-switch-icon theme-switch-sun">☀</span>
+          <span class="theme-switch-icon theme-switch-moon">☾</span>
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
+      <!-- finance-download-menu -->
+      <a id="financeAdminEntry" class="board-account-button finance-admin-entry" href="/finance-admin" hidden>管理后台</a>
+      <button type="button" id="financeAccount" class="board-account-button" aria-haspopup="dialog" hidden>
+        <span class="finance-avatar" id="financeAccountAvatar" aria-hidden="true" hidden><img alt="" hidden><span></span></span>
+        <span id="financeAccountLabel" class="finance-account-label">我的账号</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="board-main" id="board-content" tabindex="-1">
+  <nav class="board-nav" id="boardNav" aria-label="金融看板分区">
+    <a href="#overview" data-board-link="overview" aria-current="location"><span class="board-nav-icon" aria-hidden="true">◫</span>总览</a>
+    <a href="#a-share" data-board-link="a-share"><span class="board-nav-icon" aria-hidden="true">⌁</span>A 股</a>
+    <a href="#simulation" data-board-link="simulation"><span class="board-nav-icon" aria-hidden="true">◇</span>模拟盘</a>
+    <a href="#us-market" data-board-link="us-market"><span class="board-nav-icon" aria-hidden="true">↗</span>美股</a>
+    <a href="#sports" data-board-link="sports"><span class="board-nav-icon" aria-hidden="true">⚽</span>体育</a>
+    <a href="#state-team" data-board-link="state-team" aria-label="国家队持仓"><span class="board-nav-icon" aria-hidden="true">▤</span>国家队</a>
+    <!-- private-board:nasdaq-quota:start --><a href="#nasdaq-quota" data-board-link="nasdaq-quota" aria-label="纳指申购额度和场内溢价率"><span class="board-nav-icon" aria-hidden="true">≡</span>纳指额度</a><!-- private-board:nasdaq-quota:end -->
+    <a href="#funds" data-board-link="funds"><span class="board-nav-icon" aria-hidden="true">◈</span>基金</a>
+    <!-- private-board:research:start --><a href="#research" data-board-link="research" aria-label="组合研究"><span class="board-nav-icon" aria-hidden="true">≋</span>研究</a><!-- private-board:research:end -->
+    <!-- private-board:competition:start --><a href="#competition" data-board-link="competition"><span class="board-nav-icon" aria-hidden="true">◎</span>竞赛</a><!-- private-board:competition:end -->
+    <!-- private-board:aiko:start --><a href="#aiko" data-board-link="aiko"><span class="board-nav-icon" aria-hidden="true">☼</span>爱旭股份</a><!-- private-board:aiko:end -->
+    <a href="#watch" data-board-link="watch"><span class="board-nav-icon" aria-hidden="true">☆</span>自选</a>
+    <a href="#predictions" data-board-link="predictions" aria-label="A 股涨跌竞猜"><span class="board-nav-icon" aria-hidden="true">⇅</span>涨跌竞猜</a>
+    <a href="#coin-leaderboard" data-board-link="coin-leaderboard" aria-label="竞猜币排行榜"><span class="board-nav-icon" aria-hidden="true">≡</span>竞猜币榜</a>
+    
+    
+    <!-- macro-navigation -->
+    <!-- private-study-navigation -->
+    <button class="board-nav-modules" id="boardModulesOpen" type="button" aria-controls="boardModules" aria-haspopup="dialog"><span class="board-nav-icon" aria-hidden="true">⋯</span>全部栏目</button>
+  </nav>
+  <dialog id="boardModules" class="board-modules" aria-labelledby="boardModulesTitle">
+    <header><h2 id="boardModulesTitle">全部栏目</h2><form method="dialog"><button class="board-refresh" type="submit">关闭</button></form></header>
+    <nav id="boardModulesLinks" aria-label="全部可用栏目"></nav>
+  </dialog>
+  <div class="board-workspace">
+  <div class="board-masthead">
+    <h1>市场看板</h1>
+    <div class="board-actions">
+      <span id="financeOnline" class="board-online" title="过去 2 分钟内活跃的登录账号" hidden>在线 <strong id="financeOnlineCount"></strong> 人</span>
+      <button id="refresh" class="board-refresh" type="button">刷新本栏</button>
+    </div>
+  </div>
+  <p id="boardStatus" class="board-status" role="status" aria-atomic="true"></p>
+  <section id="boardNoAccess" data-board-view class="board-view empty" hidden>当前页没有可显示的看板。</section>
+<section id="overview" data-board-view class="board-view" aria-labelledby="overviewTitle" hidden>
+  <header class="board-section-title"><h2 id="overviewTitle">市场总览</h2></header>
+  <section class="daily-panel board-global" aria-labelledby="indexFuturesHeading">
+  <div class="market-list-toolbar">
+    <h3 id="indexFuturesHeading">指数行情</h3>
+    <button class="board-refresh market-list-expand" id="indexFuturesExpand" type="button" aria-controls="indexFuturesCards" aria-expanded="false" hidden>查看全部</button>
+    <div class="range-buttons board-index-views" id="indexFuturesViews" role="group" aria-label="报价品种">
+      <button type="button" data-index-view="global" aria-pressed="true">全球股指与期货</button>
+      <button type="button" data-index-view="asia-cash" aria-pressed="false">亚洲现货</button>
+    </div>
+    <span id="indexFuturesStatus" class="subtle" role="status">正在获取行情…</span>
+  </div>
+  <div class="market-list" id="indexFuturesCards" role="region" aria-label="各市场行情"><div class="empty">正在获取指数与期货行情…</div></div>
+  <details class="board-disclosure board-notes"><summary>报价口径</summary><p class="chart-note">全球股指通常在现货交易时显示指数，午休或休市时显示股指期货。亚洲现货显示各指数的最近报价。韩国大盘的现货是 KOSPI 综合指数，休市后参考以 KOSPI 200 为标的的期货，其夜盘涨跌幅以该期货日盘收盘价为基准。报价时间为北京时间，行情可能延时。</p></details>
+</section>
+<section class="board-quick" aria-labelledby="boardQuickTitle">
+<h3 id="boardQuickTitle">常用工具</h3>
+<div class="board-quick-grid">
+<a class="board-destination" href="/macro" data-board-requires="macro">
+  <div><strong>贵金属、原油与汇率</strong><p>黄金、白银、布伦特原油、在岸人民币，以及美元指数与上证指数走势。</p></div>
+  <span aria-hidden="true">↗</span>
+</a>
+<a class="board-destination" href="#fund-nav" data-board-requires="funds"><div><strong>每日基金净值</strong><p>查看四只基金最近公布的净值。</p></div><span aria-hidden="true">→</span></a>
+<a class="board-destination" href="#research-pair" data-board-requires="research"><div><strong>组合回测</strong><p>比较不同配比的收益与回撤。</p></div><span aria-hidden="true">→</span></a>
+<a class="board-destination" href="#watch" data-board-requires="watch"><div><strong>我的自选</strong><p>集中查看关注的股票和基金。</p></div><span aria-hidden="true">→</span></a>
+</div>
+</section>
+</section>
+<section id="a-share" data-board-view class="board-view" aria-labelledby="a-shareTitle" hidden>
+  <header class="board-section-title"><h2 id="a-shareTitle">A 股</h2><p>看沪深大盘，再比较创业板和红利风格。</p></header>
+  <nav class="board-subnav" aria-label="A 股栏目">
+    <a href="#a-share" data-board-sublink="a-share">行情与研究</a>
+    <a href="#a-share-calendar" data-board-sublink="a-share-calendar">涨跌日历</a>
+    <a href="#a-share-forecast" data-board-sublink="a-share-forecast">盘前预测</a>
+  </nav>
+  <div data-board-pane="a-share">
+  <section class="board-indices" aria-labelledby="indexHeading"><div class="section-heading"><h3 id="indexHeading">大盘指数</h3><span id="indexStatus" role="status">正在获取…</span></div><div id="indices" class="indices"><div class="empty">正在获取指数行情…</div></div></section>
+  <section id="ashareMarket" class="daily-panel ashare-market" aria-labelledby="ashareMarketHeading">
+    <div class="section-heading"><h3 id="ashareMarketHeading">大盘分析</h3><span id="ashareMarketStatus" role="status">正在读取市场数据…</span></div>
+    <div id="ashareMarketControls" class="range-buttons ashare-market-controls" role="group" aria-label="A 股市场范围">
+      <button type="button" data-ashare-market="main" aria-pressed="true" aria-controls="ashareMarketMain">沪深京</button>
+      <button type="button" data-ashare-market="sectors" aria-pressed="false" aria-controls="ashareMarketList">行业板块</button>
+      <button type="button" data-ashare-market="chinext" aria-pressed="false" aria-controls="ashareMarketList">创业板</button>
+      <button type="button" data-ashare-market="star" aria-pressed="false" aria-controls="ashareMarketList">科创板</button>
+    </div>
+    <div id="ashareMarketMain">
+      <dl class="ashare-market-metrics">
+        <div id="ashareTurnoverCard"><dt>沪深成交额</dt><dd><strong id="ashareTurnover">—</strong><small id="ashareTurnoverDate"></small></dd></div>
+        <div id="ashareTurnoverChangeCard"><dt>较上个交易日全天</dt><dd><strong id="ashareTurnoverChange">—</strong><small id="ashareTurnoverPrevious"></small></dd></div>
+        <div id="ashareTurnoverSameTimeCard" hidden><dt>较上个交易日同期</dt><dd><strong id="ashareTurnoverSameTime">—</strong><small id="ashareTurnoverSameTimeNote"></small></dd></div>
+        <div id="ashareTurnoverForecastCard" hidden><dt>预测全天成交额</dt><dd><strong id="ashareTurnoverForecast">—</strong><small id="ashareTurnoverForecastRange"></small></dd></div>
+      </dl>
+      <p id="ashareBreadthReadout" class="ashare-market-readout" hidden></p>
+      <figure id="ashareBreadthFigure" class="ashare-market-figure" aria-labelledby="ashareBreadthHeading" hidden>
+        <figcaption id="ashareBreadthHeading">涨跌幅分布 <span id="ashareBreadthDate"></span></figcaption>
+        <ol id="ashareBreadthBars" class="ashare-market-bars" role="list"></ol>
+        <dl id="ashareBreadthTotals" class="ashare-market-counts"></dl>
+      </figure>
+      <p class="chart-note">成交额按上证指数与深证综指口径合计。涨跌分布和涨跌停家数采用行情源披露的档位。</p>
+      <details class="board-disclosure board-notes">
+        <summary>同期对比与全天成交额预测模型口径</summary>
+        <p class="chart-note"><strong>盘中／盘后自动切换</strong>：交易盘中（含午休）展示「较上个交易日同期」与「预测全天成交额」两张卡片；当日收盘后自动切换为「沪深成交额」与「较上个交易日全天」。<strong>同期对比</strong>：取沪深两市当日当前时刻累计成交额，与上一完整交易日同一交易分钟（午休对齐 11:30）累计成交额对比，给出增减额、涨跌幅与量比。<strong>全天预测模型</strong>：提取近 5 个完整交易日沪深分钟级累计成交额的 U 型日内占比曲线（衰减系数 0.78），开盘满 30 分钟后叠加近 30 分钟增量斜率校准（动态权重上限 28%，临近收盘自动衰减），并结合历史分时离散度给出预测区间。</p>
+      </details>
+    </div>
+    <div id="ashareMarketList" hidden>
+      <div class="portfolio-table-wrap">
+        <table class="portfolio-table" aria-label="领先涨幅榜">
+          <thead><tr><th scope="col" id="ashareRankName">名称</th><th scope="col">涨跌幅</th><th scope="col">成交额</th><th scope="col" id="ashareRankExtra"></th></tr></thead>
+          <tbody id="ashareRankRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="a-share-fear-greed" class="daily-panel" aria-labelledby="ashareFearHeading">
+    <div class="section-heading"><h3 id="ashareFearHeading">A 股恐惧与贪婪指数</h3><span id="ashareFearStatus" role="status">正在读取收盘数据…</span></div>
+    <div id="ashareFearMetrics" class="portfolio-metrics"></div>
+    <div id="ashareFearRanges" class="range-buttons" role="group" aria-label="恐贪指数走势范围">
+      <button type="button" data-fear-months="3" aria-pressed="false">近 3 个月</button>
+      <button type="button" data-fear-months="12" aria-pressed="false">近 1 年</button>
+      <button type="button" data-fear-months="24" aria-pressed="false">近 2 年</button>
+      <button type="button" data-fear-months="60" aria-pressed="true">近 5 年</button>
+      <label class="state-team-benchmark"><input id="ashareFearShanghai" type="checkbox" checked aria-controls="ashareFearChart"> <i class="chart-dot" style="background:#6885a1" aria-hidden="true"></i> 上证指数（右轴，点）</label>
+    </div>
+    <div id="ashareFearChart" class="fund-chart" role="group" aria-label="A 股恐贪指数收盘走势" aria-describedby="ashareFearDay" tabindex="0"></div>
+    <p id="ashareFearDay" class="subtle"></p>
+    <details class="board-disclosure board-notes"><summary>评分口径</summary><p class="chart-note">使用上证综指、深证成指、沪深 300、中证 500、中证 1000 和创业板指的同日收盘价。20 日动量、站上 50 日均线的指数数量、60 日回撤和 20 日下行波动各占 25%。各分项与过去 252 个交易日比较，下行波动越低得分越高。低于 20 分为极度恐惧，20 分起为恐惧，40 分起为中性，60 分起为贪婪，80 分起为极度贪婪。看板每日收盘后计算。</p></details>
+  </section>
+  <section id="a-share-turnover" class="daily-panel" aria-labelledby="turnoverCyclesHeading">
+    <div class="section-heading"><h3 id="turnoverCyclesHeading">三轮 A 股牛熊成交额对比</h3></div>
+    <div class="turnover-cycles">
+      <article class="daily-card turnover-cycle" aria-labelledby="turnover2007">
+        <h4 id="turnover2007">2007 顶 · 2008 底</h4>
+        <dl>
+          <div><dt>牛市顶点<span class="turnover-date"><time datetime="2007-10-16">2007-10-16</time></span></dt><dd><b>2,305.59 亿</b><small>上证 6,124.04 点</small></dd></div>
+          <div><dt>熊市底点<span class="turnover-date"><time datetime="2008-10-28">2008-10-28</time></span></dt><dd><b>586.26 亿</b><small>上证 1,664.93 点</small></dd></div>
+        </dl>
+        <div class="turnover-cycle-ratio"><span>熊底成交额占牛顶</span><strong>25.4%</strong></div>
+        <meter min="0" max="100" value="25.4" aria-label="2008 年熊底成交额占 2007 年牛顶 25.4%"></meter>
+      </article>
+      <article class="daily-card turnover-cycle" aria-labelledby="turnover2015">
+        <h4 id="turnover2015">2015 顶 · 2019 底</h4>
+        <dl>
+          <div><dt>牛市顶点<span class="turnover-date"><time datetime="2015-06-12">2015-06-12</time></span></dt><dd><b>约 19,700 亿</b><small>上证 5,178.19 点</small></dd></div>
+          <div><dt>熊市底点<span class="turnover-date"><time datetime="2019-01-04">2019-01-04</time></span></dt><dd><b>3,222.61 亿</b><small>上证 2,440.91 点</small></dd></div>
+        </dl>
+        <div class="turnover-cycle-ratio"><span>熊底成交额占牛顶</span><strong>约 16.4%</strong></div>
+        <meter min="0" max="100" value="16.4" aria-label="2019 年熊底成交额约占 2015 年牛顶 16.4%"></meter>
+      </article>
+      <article class="daily-card turnover-cycle" aria-labelledby="turnover2021">
+        <h4 id="turnover2021">2021 顶 · 2024 底</h4>
+        <dl>
+          <div><dt>牛市顶点<span class="turnover-date"><time datetime="2021-02-18">2021-02-18</time></span></dt><dd><b>约 10,851 亿</b><small>上证 3,731.69 点</small></dd></div>
+          <div><dt>熊市底点<span class="turnover-date"><time datetime="2024-02-05">2024-02-05</time></span></dt><dd><b>约 8,774 亿</b><small>上证 2,635.09 点</small></dd></div>
+        </dl>
+        <div class="turnover-cycle-ratio"><span>熊底成交额占牛顶</span><strong>约 80.9%</strong></div>
+        <meter min="0" max="100" value="80.9" aria-label="2024 年熊底成交额约占 2021 年牛顶 80.9%"></meter>
+      </article>
+    </div>
+    <p>三轮里，2019 年熊底缩量最多，成交额约为牛顶的六分之一。2024 年熊底仍有牛顶的约八成，说明这三轮的底部成交活跃度差异很大。</p>
+    <details class="board-disclosure">
+      <summary>样本和计算口径</summary>
+      <p class="chart-note">选取股改牛、杠杆牛和核心资产牛三轮典型行情，分别以相应区间上证综指的盘中最高点和随后熊市的盘中最低点定位日期。成交额按当天公开报道的沪深两市全天成交额，以人民币亿元计。熊底当日成交额除以对应牛顶当日成交额，结果保留一位小数。带“约”的成交额为近似值。</p>
+    </details>
+  </section>
+<section class="valuation-panel" aria-labelledby="chinextPeHeading">
+  <div class="section-heading"><h3 id="chinextPeHeading">创业板指滚动市盈率</h3><span id="chinextPeStatus" role="status">正在读取估值…</span></div>
+  <div class="valuation-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><span>等权 PE‑TTM</span><strong id="chinextPe">—</strong></div>
+    <div><span>近 10 年 PE 百分位</span><strong id="chinextPePercentile">—</strong></div>
+  </div>
+  <p class="chart-note">百分位表示过去 10 年等权滚动市盈率低于当前水平的交易日比例。</p>
+</section>
+  <section id="margin-balance" class="valuation-panel" aria-labelledby="marginBalanceTitle">
+    <div class="section-heading">
+      <h3 id="marginBalanceTitle">融资余额</h3>
+      <span id="marginBalanceStatus" role="status">正在读取…</span>
+    </div>
+    <div class="valuation-grid" id="marginBalanceCards"></div>
+    <div class="chart-toolbar">
+      <div class="range-buttons" id="marginBalanceMetrics" role="group" aria-label="融资余额图表指标">
+        <button type="button" data-margin-metric="balance" aria-pressed="true">融资余额</button>
+        <button type="button" data-margin-metric="ratio" aria-pressed="false">占流通市值比例</button>
+      </div>
+      <div class="range-buttons" id="marginBalanceRanges" role="group" aria-label="融资余额走势区间">
+        <button type="button" data-margin-months="3" aria-pressed="false">近 3 个月</button>
+        <button type="button" data-margin-months="12" aria-pressed="true">近 1 年</button>
+        <button type="button" data-margin-months="36" aria-pressed="false">近 3 年</button>
+        <button type="button" data-margin-months="60" aria-pressed="false">近 5 年</button>
+        <button type="button" data-margin-months="0" aria-pressed="false">全部</button>
+      </div>
+    </div>
+    <div class="ratio-chart-legend"><span><i aria-hidden="true"></i><span id="marginBalanceLegend">沪深京融资余额（左轴，亿元）</span></span><span><i aria-hidden="true"></i>上证指数（右轴，点）</span></div>
+    <div class="fund-chart" id="marginBalanceChart"></div>
+    <div class="us-valuation-scrub" id="marginBalanceControls" hidden>
+      <label for="marginBalanceDay">查看交易日</label><input id="marginBalanceDay" type="range" min="0" max="0" step="1" value="0">
+      <output id="marginBalanceReadout" for="marginBalanceDay"></output>
+    </div>
+    <p class="chart-note">按融资余额已公布的交易日，与同日上证收盘点位对照。占比按沪深京融资余额除以同日流通市值计算。</p>
+  </section>
+  <section id="chinextValuationRanges" class="valuation-panel" aria-labelledby="chinextValuationHeading">
+    <div class="section-heading">
+      <div><h3 id="chinextValuationHeading">创业板指估值与随后收益</h3><p class="subtle">399006 · 等权滚动市盈率（PE‑TTM）</p></div>
+      <span id="chinextValuationStatus" role="status">正在读取估值…</span>
+    </div>
+    <div class="range-buttons" id="chinextValuationPeriods" role="group" aria-label="选择历史估值比较区间">
+      <button type="button" data-chinext-valuation-period="6m" aria-pressed="false">半年</button>
+      <button type="button" data-chinext-valuation-period="1y" aria-pressed="false">1 年</button>
+      <button type="button" data-chinext-valuation-period="3y" aria-pressed="false">3 年</button>
+      <button type="button" data-chinext-valuation-period="5y" aria-pressed="true">5 年</button>
+      <button type="button" data-chinext-valuation-period="10y" aria-pressed="false">10 年</button>
+      <button type="button" data-chinext-valuation-period="all" aria-pressed="false">全部</button>
+    </div>
+    <div id="chinextValuationCards" class="us-valuation-grid"></div>
+    <div id="chinextValuationResearch" class="us-valuation-research" hidden>
+      <section aria-labelledby="chinextPeTrendHeading">
+        <h4 id="chinextPeTrendHeading">历史估值与指数走势</h4>
+        <div class="us-valuation-period-controls">
+          <div id="chinextPeFrequencies" class="range-buttons" role="group" aria-label="走势图周期">
+            <button type="button" data-chinext-pe-frequency="day" aria-pressed="true">日</button>
+            <button type="button" data-chinext-pe-frequency="week" aria-pressed="false">周</button>
+            <button type="button" data-chinext-pe-frequency="month" aria-pressed="false">月</button>
+            <button type="button" data-chinext-pe-frequency="quarter" aria-pressed="false">季度</button>
+            <button type="button" data-chinext-pe-frequency="year" aria-pressed="false">年</button>
+          </div>
+          <span id="chinextPeFrequencyNote" class="subtle">交易日收盘估值</span>
+        </div>
+        <div class="us-valuation-legend" aria-hidden="true"><span class="us-pe-legend">滚动市盈率（左轴）</span><span class="us-price-legend">指数点位（右轴）</span><span class="us-low-legend">偏低界线</span><span class="us-high-legend">偏高界线</span></div>
+        <div id="chinextPeTrend" class="fund-chart"></div>
+        <div class="us-valuation-scrub">
+          <label for="chinextPeTrendDay">查看读数</label><input id="chinextPeTrendDay" type="range" min="0" step="1" value="0">
+          <output id="chinextPeTrendReadout" for="chinextPeTrendDay"></output>
+        </div>
+      </section>
+      <section aria-labelledby="chinextPeReturnsHeading">
+        <h4 id="chinextPeReturnsHeading">历史估值对应随后一年收益</h4>
+        <p id="chinextPeReturnPeriod" class="subtle"></p>
+        <div class="us-valuation-legend" aria-hidden="true"><span class="us-pe-point-legend">历史样本</span><span class="us-pe-near-legend">接近当前估值</span><span id="chinextPeCurrentLegend" class="us-high-legend"></span></div>
+        <div id="chinextPeScatter" class="fund-chart" tabindex="0" aria-label="横轴为估值，纵轴为随后一年价格收益。可用左右方向键查看样本。"></div>
+        <p id="chinextPeReturnReadout" class="us-valuation-readout"></p>
+        <div id="chinextPeReturnStats" class="us-valuation-grid"></div>
+      </section>
+    </div>
+    <details class="board-disclosure board-notes">
+      <summary>估值口径</summary>
+      <p class="chart-note">使用 ETF.run 发布的创业板指等权 PE-TTM 与同日收盘点位。百分位按所选区间内低于当前估值的交易日比例计算。偏低和偏高界线对应历史估值的 20% 和 80% 分位。</p>
+      <p class="chart-note">一年收益默认展示最近十年的已到期样本。选择「全部」后，展示所有可用的已到期样本。每月保留最后一个符合条件的交易日。以样本日收盘买入，一年后首个交易日收盘卖出，使用价格指数收益。相近样本按当前 PE 上下浮动 2% 筛选，相邻样本的持有期可能重叠。</p>
+    </details>
+  </section>
+<section class="valuation-panel" aria-labelledby="ratioHeading"><div class="section-heading"><div><h3 id="ratioHeading">创业板指 ÷ 中证红利</h3><p class="subtle">两个价格指数的同日收盘点位之比</p></div><span id="ratioStatus" role="status">正在获取…</span></div><div class="range-buttons" role="group" aria-label="比值走势范围"><button data-ratio-range="1y" aria-pressed="false">近 1 年</button><button data-ratio-range="3y" aria-pressed="false">近 3 年</button><button data-ratio-range="5y" aria-pressed="false">近 5 年</button><button data-ratio-range="all" aria-pressed="true">全部</button></div><div id="ratioMetrics" class="valuation-grid"></div><div class="ratio-chart-legend"><span><i aria-hidden="true"></i>比值（左轴）</span><span><i aria-hidden="true"></i>创业板指点位（右轴）</span></div><div id="ratioChart" class="valuation-chart"></div><div id="ratioReadout" class="subtle"></div>
+<p class="chart-note"><strong class="ratio-turn--high">大顶</strong> / <strong class="ratio-turn--low">大底</strong> 标记选定的创业板指大顶和大底，数字为当天的比值。</p>
+<details class="board-disclosure">
+  <summary id="ratioTurnSummary">顶底明细</summary>
+  <table class="ratio-turn-table" aria-labelledby="ratioTurnSummary">
+    <thead><tr><th scope="col">日期</th><th scope="col">类型</th><th scope="col">创业板指</th><th scope="col">当日比值</th></tr></thead>
+    <tbody id="ratioTurnRows"><tr><td colspan="4">正在读取历史数据…</td></tr></tbody>
+  </table>
+</details>
+<details class="board-disclosure board-notes"><summary>数据口径</summary>
+<p class="chart-note">比值 = 创业板指（399006）收盘点位 ÷ 中证红利（000922）同日收盘点位，只使用两者共同交易日。数值上升表示创业板指相对走强；指数基点不同，比值本身不是估值倍数。两者均为价格指数，未计入分红再投资；指数发布前的回溯数据不计入。行情可能延迟。</p><p class="chart-note">按创业板指收盘点位识别大周期。自高点回落至少 50% 确认大顶，自低点反弹至少 50% 确认大底。在最近四轮已确认的周期基础上调整标记，并单独标出 2026 年 6 月 25 日高点。图上只显示所选范围内有同日比值的标记。</p></details>
+</section>
+</div>
+  <section id="a-share-calendar" data-board-pane="a-share-calendar" class="daily-panel" aria-labelledby="ashareCalendarHeading" hidden>
+    <div class="section-heading">
+      <div><h3 id="ashareCalendarHeading">A 股历史涨跌日历</h3><p class="subtle">上证指数 · 000001</p></div>
+      <span id="ashareCalendarStatus" role="status">正在读取历史收盘数据…</span>
+    </div>
+    <div id="ashareCalendarBody" hidden>
+      <div id="ashareCalendarMonths" class="ashare-calendar-months" role="group" aria-label="月份与历史平均月涨跌"></div>
+      <div class="ashare-calendar-layout">
+        <section aria-labelledby="ashareCalendarMonth">
+          <div class="ashare-calendar-title"><h4 id="ashareCalendarMonth"></h4><span id="ashareCalendarMonthStats" class="subtle"></span></div>
+          <div class="ashare-calendar-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div id="ashareCalendarDays" class="ashare-calendar-days" role="group" aria-label="日期与历史平均日涨跌"></div>
+        </section>
+        <section id="ashareCalendarDetail" class="ashare-calendar-detail" aria-labelledby="ashareCalendarDay">
+          <div class="ashare-calendar-title"><h4 id="ashareCalendarDay"></h4><strong id="ashareCalendarAverage"></strong></div>
+          <p id="ashareCalendarDayStats" class="subtle" aria-live="polite"></p>
+          <div class="ashare-calendar-samples" id="ashareCalendarSamples" tabindex="0" role="region" aria-label="历年同日实际涨跌">
+            <table><thead><tr><th scope="col">交易日期</th><th scope="col">当日涨跌</th></tr></thead><tbody id="ashareCalendarRows"></tbody></table>
+          </div>
+        </section>
+      </div>
+      <section class="ashare-calendar-rankings" aria-labelledby="ashareCalendarRankingsHeading">
+        <div class="ashare-calendar-title">
+          <h4 id="ashareCalendarRankingsHeading">上涨概率排行榜</h4>
+          <span class="subtle">点击任意月份或日期可直接在上方查看历年明细</span>
+        </div>
+        <div id="ashareCalendarHighlights" class="ashare-calendar-highlights"></div>
+        <div class="ashare-calendar-rank-grid">
+          <section class="ashare-calendar-rank-card" aria-labelledby="ashareCalendarMonthRankHeading">
+            <div class="ashare-calendar-rank-head">
+              <h5 id="ashareCalendarMonthRankHeading">月份上涨天数比例排名</h5>
+              <span class="subtle">12 个月 · 高→低</span>
+            </div>
+            <div class="ashare-calendar-rank-scroll" tabindex="0" role="region" aria-label="月份上涨天数比例排名">
+              <ol id="ashareCalendarMonthRank" class="ashare-calendar-rank-list"></ol>
+            </div>
+          </section>
+          <section class="ashare-calendar-rank-card" aria-labelledby="ashareCalendarMonthDayRankHeading">
+            <div class="ashare-calendar-rank-head">
+              <h5 id="ashareCalendarMonthDayRankHeading">当月每日上涨概率排名</h5>
+              <span id="ashareCalendarMonthDayRankSub" class="subtle">高→低</span>
+            </div>
+            <div class="ashare-calendar-rank-scroll" tabindex="0" role="region" aria-label="当月每日上涨概率排名">
+              <ol id="ashareCalendarMonthDayRank" class="ashare-calendar-rank-list"></ol>
+            </div>
+          </section>
+          <section class="ashare-calendar-rank-card" aria-labelledby="ashareCalendarYearDayRankHeading">
+            <div class="ashare-calendar-rank-head">
+              <h5 id="ashareCalendarYearDayRankHeading">全年上涨比例最高日期</h5>
+              <span id="ashareCalendarYearDayRankSub" class="subtle">全部日期 · 高→低</span>
+            </div>
+            <div class="ashare-calendar-rank-scroll" tabindex="0" role="region" aria-label="全年上涨比例最高日期排名">
+              <ol id="ashareCalendarYearDayRank" class="ashare-calendar-rank-list"></ol>
+            </div>
+          </section>
+        </div>
+      </section>
+      <details class="board-disclosure board-notes">
+        <summary>计算口径</summary>
+        <p class="chart-note">每天对历年同一月日的收盘涨跌取平均；仅计当天开市的年份，涨跌相对上一交易日收盘。每月上涨天数比例 = 历年该月收盘上涨的交易日数 ÷ 历年该月全部交易日数；单日上涨概率 = 历年该日期上涨年数 ÷ 历年该日期开市年数（同比例按样本更多、历史均涨更高排序）。每月平均月涨跌对完整自然月月末相对上月末计算。星期按今年排版。</p>
+      </details>
+    </div>
+  </section>
+  <section id="a-share-forecast" data-board-pane="a-share-forecast" class="daily-panel ashare-forecast" aria-labelledby="ashareForecastHeading" hidden>
+    <div class="section-heading">
+      <div>
+        <h3 id="ashareForecastHeading">上证指数涨跌预测</h3>
+        <p class="subtle">预测当日收盘相对昨收的方向 · 北京时间</p>
+      </div>
+      <span id="ashareForecastStatus" role="status">正在加载模型与海外盘前收盘…</span>
+    </div>
+    <div id="ashareForecastBody" hidden>
+      <section id="forecastComparison" class="ashare-forecast-card forecast-selection" aria-labelledby="comparisonHeading" hidden>
+        <div class="ashare-calendar-title">
+          <h4 id="comparisonHeading">上证方向 · 逐日回测</h4>
+          <select id="comparisonPeriod" aria-label="选择回测区间"></select>
+        </div>
+        <div class="subtle" id="comparisonRange"></div>
+        <div id="comparisonScores" aria-live="polite"></div>
+        <p class="subtle" id="comparisonNote"></p>
+        <details id="comparisonLedger">
+          <summary>核对每日方向与实际涨跌</summary>
+          <div class="priority-key">
+            <button id="comparisonOlder" type="button">更早</button>
+            <span id="comparisonPage"></span>
+            <button id="comparisonNewer" type="button">更近</button>
+          </div>
+          <div class="portfolio-table-wrap" tabindex="0" role="region" aria-label="逐日预测结果">
+            <table class="portfolio-table">
+              <thead><tr><th>日期</th><th>原模型</th><th>岭回归</th><th>动态加权</th><th>开盘</th><th>融合</th><th>开盘修正</th><th>收盘涨跌</th></tr></thead>
+              <tbody id="comparisonRows"></tbody>
+            </table>
+          </div>
+          <p class="subtle">✓ 命中，× 未中，– 无记录。收盘持平按未命中计。带 * 的日期见上方说明。</p>
+        </details>
+        <details>
+          <summary>计算方式与发布后验证</summary>
+          <p>08:40 原模型按此前数据逐日重训逻辑回归。方向岭回归使用相同的 21 个因子和最多 1,500 个已完成样本，以涨跌方向为目标。动态加权把原模型与较低正则强度的另一组岭回归结合，依据此前 125 个可比较交易日的命中次数分配权重。</p>
+          <p>09:26 起单独记录开盘结果。开盘基准看高开或低开，平开沿用盘前方向。融合分数为开盘涨跌幅（按百分点）加原模型上涨概率减 0.5，正数偏涨、负数偏跌，等于零时沿用原方向。开盘修正将开盘缺口加入方向岭回归，再将模型得分与开盘涨跌幅相加判定方向。开盘价缺失时不计这三项成绩。</p>
+          <p>所有结果都判断收盘相对昨收的涨跌。09:26 已包含开盘变化，无法代表开盘后可获得的收益。每种模型独立计算命中率，区间内不跳过错误预测。历史回测用于比较，不能保证未来命中率。</p>
+          <p id="comparisonLiveResults"></p>
+        </details>
+      </section>
+      <section id="forecastSelection" class="ashare-forecast-card forecast-selection" aria-label="精选信号" hidden>
+        <div class="ashare-calendar-title">
+          <h4>精选信号</h4>
+          <span class="subtle" id="selectionDate"></span>
+        </div>
+        <div id="priorityPanel" hidden>
+          <div id="priorityToday"></div>
+          <div class="ashare-calendar-title">
+            <h4 id="priorityTitle">近 100 个交易日 · 每日首选</h4>
+            <span id="priorityPeriod" class="subtle"></span>
+          </div>
+          <div class="priority-totals" id="priorityTotals"></div>
+          <div class="subtle" id="priorityFallback"></div>
+          <div class="priority-history">
+            <div>
+              <div class="priority-key">
+                <span>从早到晚 · 点选看排名</span>
+                <span>✓ 命中　× 未中　– 数据不足</span>
+              </div>
+              <div id="priorityDays" role="group" aria-label="逐日回测结果"></div>
+            </div>
+            <div id="priorityDetail" aria-live="polite"></div>
+          </div>
+          <p class="subtle">按当天已触发信号此前的收盘命中率排序，同分时样本多的优先。基础方向每天参与排名，其他信号满足条件时加入。各信号共用涨跌方向，每天只计一次，收盘持平按未命中计。</p>
+        </div>
+        <div class="selection-live" id="selectionLive"></div>
+        <div class="ashare-calendar-title">
+          <h4>同口径回测</h4>
+          <span id="selectionRange" class="subtle"></span>
+        </div>
+        <div class="portfolio-table-wrap" tabindex="0" role="region" aria-label="各组命中率和覆盖率">
+          <table class="portfolio-table">
+            <thead><tr><th>信号</th><th>收盘命中率</th><th>命中 / 触发</th><th>覆盖率</th><th>2025 年以来</th><th>最长连错</th><th>日内命中率</th><th>上线后命中 / 触发</th></tr></thead>
+            <tbody id="selectionStats"></tbody>
+          </table>
+        </div>
+        <p class="subtle" id="selectionCriteria"></p>
+        <details>
+          <summary>最近 10 次触发与回测口径</summary>
+          <p class="subtle">收盘命中按昨收计算，日内命中按开盘价计算。盘前用逻辑回归判断方向，另用最多 756 日的岭回归估算涨跌幅。双模型门槛为 0.35% 和 0.50%，分别乘以近 60 日平均绝对涨跌幅与 0.75% 之比的平方根。</p>
+          <p class="subtle">各组门槛经过历史数据筛选。每天仅用此前数据重新训练，排除行情日期不符和收盘持平的交易日。覆盖率按各组可用天数计算。上线后只核对实际锁定的信号。</p>
+          <div class="portfolio-table-wrap" tabindex="0" role="region" aria-label="最近精选信号回测">
+            <table class="portfolio-table">
+              <thead><tr><th>日期</th><th>触发条件</th><th>方向</th><th>开盘缺口</th><th>收盘涨跌</th><th>结果</th></tr></thead>
+              <tbody id="selectionRecent"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <h4>原模型 · 盘前方向与每 5 日重训回测</h4>
+      <div class="ashare-forecast-hero">
+        <div class="ashare-forecast-signal">
+          <span id="ashareForecastTargetLabel" class="subtle"></span>
+          <div class="ashare-forecast-signal-row">
+            <strong id="ashareForecastDirection" class="ashare-forecast-direction neutral">—</strong>
+            <span id="ashareForecastBadge" class="ashare-forecast-badge" hidden></span>
+          </div>
+          <p id="ashareForecastProbText" class="subtle"></p>
+        </div>
+        <div id="ashareForecastKpis" class="ashare-forecast-kpis"></div>
+      </div>
+
+      <div class="ashare-forecast-grid">
+        <section class="ashare-forecast-card" aria-labelledby="ashareForecastFactorsHeading">
+          <div class="ashare-calendar-title">
+            <h4 id="ashareForecastFactorsHeading">盘前驱动因子明细（数据日期严格早于开盘）</h4>
+            <span id="ashareForecastFactorCount" class="subtle"></span>
+          </div>
+          <div class="portfolio-table-wrap ashare-forecast-scroll" tabindex="0" role="region" aria-label="盘前驱动因子明细">
+            <table class="portfolio-table">
+              <thead><tr><th scope="col">因子</th><th scope="col">数据日期</th><th scope="col">数值</th><th scope="col">方向贡献</th></tr></thead>
+              <tbody id="ashareForecastFactorsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ashare-forecast-card" aria-labelledby="ashareForecastRecentHeading">
+          <div class="ashare-calendar-title">
+            <h4 id="ashareForecastRecentHeading">近 15 个交易日样本外核对</h4>
+            <span id="ashareForecastRecentSummary" class="subtle"></span>
+          </div>
+          <div class="portfolio-table-wrap ashare-forecast-scroll" tabindex="0" role="region" aria-label="近15个交易日核对">
+            <table class="portfolio-table">
+              <thead><tr><th scope="col">日期</th><th scope="col">预测</th><th scope="col">涨概率</th><th scope="col">上证实际</th><th scope="col">结果</th></tr></thead>
+              <tbody id="ashareForecastRecentBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="ashare-forecast-grid">
+        <section class="ashare-forecast-card" aria-labelledby="ashareForecastYearlyHeading">
+          <div class="ashare-calendar-title">
+            <h4 id="ashareForecastYearlyHeading">历年样本外胜率（穿越牛熊检验）</h4>
+            <span class="subtle">严格滚动拟合 · 每年独立统计</span>
+          </div>
+          <div class="portfolio-table-wrap" tabindex="0" role="region" aria-label="历年样本外胜率">
+            <table class="portfolio-table">
+              <thead><tr><th scope="col">年份</th><th scope="col">命中 / 交易日</th><th scope="col">样本外胜率</th></tr></thead>
+              <tbody id="ashareForecastYearlyBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ashare-forecast-card" aria-labelledby="ashareForecastCompareHeading">
+          <div class="ashare-calendar-title">
+            <h4 id="ashareForecastCompareHeading">候选模型横向对比</h4>
+            <span class="subtle">自动选择最高样本外胜率版本</span>
+          </div>
+          <div class="portfolio-table-wrap" tabindex="0" role="region" aria-label="候选模型对比">
+            <table class="portfolio-table">
+              <thead><tr><th scope="col">模型版本</th><th scope="col">样本外胜率</th><th scope="col">说明</th></tr></thead>
+              <tbody id="ashareForecastCompareBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <details class="board-disclosure board-notes">
+        <summary>零未来函数（防泄漏）校验规则与风险说明</summary>
+        <ul id="ashareForecastRules" class="ashare-forecast-rules"></ul>
+        <p class="chart-note">历史样本外胜率仅反映跨市场盘前信息的统计优势，不构成任何投资建议；单日市场受盘中突发政策与资金影响仍具不确定性。</p>
+      </details>
+    </div>
+  </section>
+</section>
+<section id="us-market" data-board-view class="board-view" aria-labelledby="us-marketTitle" hidden>
+  <header class="board-section-title"><h2 id="us-marketTitle">美股</h2><p>美国宏观数据、行业行情与纳斯达克 100 研究。</p></header>
+  <section class="daily-panel" id="us-breadth" aria-labelledby="usBreadthHeading">
+    <div class="section-heading"><h3 id="usBreadthHeading">标普 500 市场广度</h3><span id="usBreadthStatus" role="status">正在读取行情…</span></div>
+    <div class="portfolio-metrics" id="usBreadthMetrics"></div>
+    <div class="us-valuation-legend"><span class="us-price-legend" id="usBreadthCapLabel">标普 500</span><span class="us-pe-legend" id="usBreadthEqualLabel">标普 500 等权</span></div>
+    <div class="fund-chart" id="usBreadthChart"></div>
+    <div class="us-valuation-scrub" id="usBreadthScrub" hidden>
+      <label for="usBreadthDay">查看交易日</label><input type="range" id="usBreadthDay" min="0" step="1"><output id="usBreadthReadout" for="usBreadthDay"></output>
+    </div>
+    <p class="chart-note" id="usBreadthNote"></p>
+  </section>
+  <section class="daily-panel" id="nasdaq-contributions" aria-labelledby="nasdaqContributionsHeading">
+    <div class="section-heading"><h3 id="nasdaqContributionsHeading">纳斯达克 100 涨跌贡献</h3><span id="nasdaqContributionsStatus" role="status">正在读取权重和行情…</span></div>
+    <div class="portfolio-metrics" id="nasdaqContributionsMetrics"></div>
+    <div class="portfolio-table-wrap" id="nasdaqContributionsTable" hidden>
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">方向</th><th scope="col">股票</th><th scope="col">权重</th><th scope="col">涨跌幅</th><th scope="col">贡献（百分点）</th></tr></thead>
+        <tbody id="nasdaqContributionsRows"></tbody>
+      </table>
+    </div>
+    <p class="chart-note" id="nasdaqContributionsNote">按成分股权重乘以当日涨跌幅估算。</p>
+  </section>
+  <section class="daily-panel" id="us-week-ahead" aria-labelledby="usWeekAheadHeading">
+    <div class="section-heading"><h3 id="usWeekAheadHeading">美股未来 7 天</h3><span id="usWeekAheadStatus" role="status">正在读取日历…</span></div>
+    <div class="portfolio-table-wrap" id="usWeekAheadTable" hidden>
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">日期</th><th scope="col">北京时间 / 时段</th><th scope="col">事件</th></tr></thead>
+        <tbody id="usWeekAheadRows"></tbody>
+      </table>
+    </div>
+    <p class="chart-note" id="usWeekAheadNote">财报时点以公司公告为准。</p>
+  </section>
+  <section class="daily-panel" id="us-valuation-range" aria-labelledby="usValuationHeading">
+    <div class="section-heading"><div><h3 id="usValuationHeading">美股估值水平区间</h3><p class="subtle">滚动市盈率（TTM）</p></div><span id="usValuationStatus" role="status">正在获取估值…</span></div>
+    <div class="range-buttons" id="usValuationPeriods" role="group" aria-label="选择历史估值比较区间">
+      <button type="button" data-us-valuation-period="6m" aria-pressed="false">半年</button>
+      <button type="button" data-us-valuation-period="1y" aria-pressed="false">1 年</button>
+      <button type="button" data-us-valuation-period="3y" aria-pressed="false">3 年</button>
+      <button type="button" data-us-valuation-period="5y" aria-pressed="true">5 年</button>
+      <button type="button" data-us-valuation-period="10y" aria-pressed="false">10 年</button>
+    </div>
+    <div id="usValuationCards" class="us-valuation-grid"></div>
+    <div id="usValuationResearch" class="us-valuation-research" hidden>
+      <div class="range-buttons" role="group" aria-label="选择估值图表的指数">
+        <button type="button" data-us-valuation-index="ndx" aria-pressed="true">纳斯达克 100</button>
+        <button type="button" data-us-valuation-index="sp500" aria-pressed="false">标普 500</button>
+      </div>
+      <section aria-labelledby="usPeTrendHeading">
+        <h4 id="usPeTrendHeading">历史估值与指数走势</h4>
+        <p class="chart-note">历史 PE 按现有成分股回溯。成分股会随时间变化，跨年代的估值比较会受这一口径影响。</p>
+        <div class="us-valuation-period-controls">
+          <div id="usPeFrequencies" class="range-buttons" role="group" aria-label="走势图周期">
+            <button type="button" data-us-pe-frequency="day" aria-pressed="true">日</button>
+            <button type="button" data-us-pe-frequency="week" aria-pressed="false">周</button>
+            <button type="button" data-us-pe-frequency="month" aria-pressed="false">月</button>
+            <button type="button" data-us-pe-frequency="quarter" aria-pressed="false">季度</button>
+            <button type="button" data-us-pe-frequency="year" aria-pressed="false">年</button>
+          </div>
+          <span id="usPeFrequencyNote" class="subtle">日度 PE 按指数收盘价换算</span>
+        </div>
+        <div class="us-valuation-legend" aria-hidden="true"><span class="us-pe-legend">滚动市盈率（左轴）</span><span class="us-price-legend">指数点位（右轴）</span><span class="us-low-legend">偏低界线</span><span class="us-high-legend">偏高界线</span></div>
+        <div id="usPeTrend" class="fund-chart"></div>
+        <div class="us-valuation-scrub">
+          <label for="usPeTrendDay">查看读数</label><input id="usPeTrendDay" type="range" min="0" step="1" value="0">
+          <output id="usPeTrendReadout" for="usPeTrendDay"></output>
+        </div>
+      </section>
+      <section aria-labelledby="usPeReturnsHeading">
+        <h4 id="usPeReturnsHeading">历史估值对应随后一年收益</h4>
+        <p id="usPeReturnPeriod" class="subtle"></p>
+        <div class="us-valuation-legend" aria-hidden="true"><span class="us-pe-point-legend">历史样本</span><span class="us-pe-near-legend">接近当前估值</span><span id="usPeCurrentLegend" class="us-high-legend"></span></div>
+        <div id="usPeScatter" class="fund-chart" tabindex="0" aria-label="横轴为估值，纵轴为随后一年价格收益。可用左右方向键查看样本。"></div>
+        <p id="usPeReturnReadout" class="us-valuation-readout"></p>
+        <div id="usPeReturnStats" class="us-valuation-grid"></div>
+      </section>
+    </div>
+    <details class="board-disclosure board-notes">
+      <summary>估值口径</summary>
+      <p class="chart-note">以覆盖的成分股总市值除以最近四季净利润之和。历史按现有成分股回溯，每周取一次。五档均将同一个最新读数和对应区间的历史值比较，历史样本从所选起点开始，截止于最新读数之前。偏低和偏高分别对应历史分布底部和顶部约 20%。</p>
+      <p class="chart-note">美股常规交易时段每 15 秒检查最新现货报价，以最近公布的周度市盈率乘以指数相对基准日收盘的价格倍数，更新当前 PE 和历史分位。报价时间为北京时间，行情可能延迟。休市或报价不可用时显示最近收盘估值。历史走势图保留收盘数据，历史估值界线采用公布的周度市盈率。</p>
+      <p class="chart-note">一年收益样本从最近已能观察满一年的估值周向前固定取十年，每月保留最后一个符合条件的周。买入价为当日收盘价，卖出价为一年后首个交易日收盘价，使用价格指数，不含分红。当前估值附近指上下浮动 2% 的市盈率。相邻样本持有期可能重叠。</p>
+    </details>
+  </section>
+  <section class="daily-panel us-macro-panel" id="us-macro" aria-labelledby="usMacroHeading">
+    <div class="section-heading"><h3 id="usMacroHeading">美国宏观数据</h3><span id="usMacroStatus" role="status">正在获取数据…</span></div>
+    <div class="daily-cards" id="usMacroCards"><div class="empty">正在获取通胀、利率和就业数据…</div></div>
+    <details class="board-disclosure board-notes">
+      <summary>公布日程与统计口径</summary>
+      <div class="us-macro-releases" id="usMacroReleases"></div>
+      <p class="chart-note">公布日程按美国当地日期显示。CPI 同比采用未季调指数，环比采用季调指数。非农按季调就业人数月差计算，前值会随修订更新。联邦基金利率是美联储目标区间，美债收益率是观测日的国债利率。</p>
+    </details>
+  </section>
+  <section class="daily-panel us-macro-panel" id="fed-rate-market" aria-labelledby="fedRateMarketHeading">
+    <div class="section-heading"><h3 id="fedRateMarketHeading">下次美联储利率决议 · 市场概率</h3><span id="fedRateMarketStatus" role="status">正在获取报价…</span></div>
+    <div class="daily-cards" id="fedRateMarketCards"></div>
+    <p class="chart-note">按各档合约的 Yes 报价显示，合计可能偏离 100%。会议日期按美东时间。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="usPreviewHeading">
+  <div class="section-heading"><h3 id="usPreviewHeading">代表性行业 ETF</h3><span id="usPreviewStatus" role="status">正在获取报价…</span></div>
+  <div id="usPreview" class="board-etfs"><div class="empty">正在获取 ETF 行情…</div></div>
+  <p class="chart-note">涨跌幅相对上一常规收盘价，报价时间为美东时间。</p>
+</section>
+<a class="board-destination" href="/us-themes"><div><strong>全部美股产业行情</strong><p>查看更多行业和主题，可按涨跌幅排序。</p></div><span aria-hidden="true">↗</span></a>
+<section class="daily-panel presidential-panel" id="presidential-cycle" aria-labelledby="presidentialHeading">
+  <div class="section-heading">
+    <div><h3 id="presidentialHeading">总统任期周期</h3><p class="subtle">纳斯达克 100 · 四个任期年份的逐日平均走势</p></div>
+    <span id="presidentialStatus" role="status">正在读取历史统计…</span>
+  </div>
+  <div id="presidentialSeries" class="presidential-series" role="group" aria-label="勾选任期年份曲线" hidden></div>
+  <div id="presidentialChart" class="fund-chart"></div>
+  <div id="presidentialControls" class="presidential-controls" hidden>
+    <label for="presidentialDay">查看日期</label><input id="presidentialDay" type="range" min="0" max="365" step="1" value="365">
+    <output id="presidentialValues" for="presidentialDay"></output>
+  </div>
+  <details class="board-disclosure">
+    <summary>统计口径</summary>
+    <p class="chart-note">总统选举后的次年记作第 1 年，中期选举年为第 2 年，总统选举年为第 4 年。每年以上一年最后一个交易日的收盘价为 100，按同一月日等权平均。休市日沿用最近收盘价，横轴省略 2 月 29 日。仅统计完整自然年，卡片显示平均全年涨跌。价格指数不计分红。</p>
+  </details>
+</section>
+<section class="daily-panel ndx-study" id="nasdaq-drawdown" aria-labelledby="ndxStudyHeading">
+  <div class="section-heading">
+    <div><h3 id="ndxStudyHeading">纳斯达克 100 回撤 20% 后</h3><p class="subtle">每轮从该轮前高首次跌满 20% 的收盘日为第 0 天，按交易日对齐并逐日等权平均。</p></div>
+    <span id="ndxStudyStatus" role="status">正在读取回测…</span>
+  </div>
+  <div id="ndxCurrentPe" class="ndx-pe-card" aria-labelledby="ndxPeHeading">
+    <div><h4 id="ndxPeHeading">当前滚动市盈率（TTM）</h4><strong id="ndxPeValue">—</strong></div>
+    <div><p id="ndxPeStatus" role="status">正在读取估值…</p><p id="ndxPeBase" hidden></p><a href="#ndxStudyRecords" id="ndxPeHistoryLink">查看 9 轮低点与估值 ↓</a></div>
+  </div>
+  <div class="ndx-study-metrics" id="ndxStudyMetrics"></div>
+  <div class="ndx-study-tools">
+    <div id="ndxStudyRanges" class="range-buttons ndx-study-ranges" role="group" aria-label="回测观察范围" hidden></div>
+    <div id="ndxStudyMode" class="range-buttons ndx-study-mode" role="group" aria-label="显示曲线" hidden>
+      <button type="button" data-ndx-mode="average" aria-pressed="true">只看平均</button>
+      <button type="button" data-ndx-mode="all" aria-pressed="false">全部曲线</button>
+    </div>
+  </div>
+  <div id="ndxStudyLegend" class="ndx-study-legend" hidden>
+    <span>逐日平均</span><span id="ndxStudyPathsKey" hidden>9 轮单次走势</span>
+  </div>
+  <div id="ndxStudyChart" class="fund-chart"><div class="empty">正在读取纳斯达克 100 回测…</div></div>
+  <p class="ndx-study-axis" id="ndxStudyAxis" hidden>触发后的交易日</p>
+  <div id="ndxStudyScrub" class="ndx-study-scrub" hidden>
+    <label for="ndxStudyDay">查看第几天</label><input id="ndxStudyDay" type="range" min="0" max="1" step="1" value="0">
+    <output id="ndxStudyDayValue" for="ndxStudyDay"></output>
+  </div>
+  <details id="ndxStudyRecords" class="board-disclosure">
+    <summary>9 轮触发日、最低点与市盈率</summary>
+    <p class="chart-note" id="ndxStudyPeriod"></p>
+    <p class="chart-note">样本采用下表列出的代表性独立熊市。每轮以熊市前的最高收盘点为基准，只取首个跌满 20% 的收盘日。中途反弹后再次下跌仍计入同一轮。所有曲线点使用同一批样本。使用价格指数日收盘价，不含股息。</p>
+    <p class="chart-note">本轮最低点取触发日至收复原高点或下一轮前高前的最低收盘点位，以先到者为准。触发后至低点的涨跌幅以触发日收盘价为基准。</p>
+    <p class="chart-note">历史市盈率注明触发周、历史图读数或另日参考。早期研究图的盈利定义未披露。当前 TTM 使用最近四季调整后盈利，按最近公布的市盈率及其对应收盘点位为基准，随 NDX 现货点位换算。</p>
+    <div id="ndxStudyEvents" class="portfolio-table-wrap" role="region" aria-label="纳斯达克 100 回撤触发事件" tabindex="0"></div>
+  </details>
+</section>
+<section class="daily-panel ndx-interval-panel" id="nasdaq-drawdown-intervals" aria-labelledby="ndxIntervalHeading">
+  <div class="section-heading"><div><h3 id="ndxIntervalHeading">两次 20% 回撤相隔多久</h3><p class="subtle">从一轮首次跌满 20% 的收盘日，算到下一轮首次触发日。</p></div></div>
+  <div id="ndxIntervalOverview" class="ndx-interval-overview" role="status">正在读取回测间隔…</div>
+  <div id="ndxIntervalTable" class="ndx-interval-table-wrap" role="region" aria-label="九轮熊市的触发间隔" tabindex="0" hidden></div>
+  <p class="chart-note">按自然日计算，约合年数以 365.2425 天为一年。平均值只使用已完成的间隔。</p>
+</section>
+<section class="daily-panel rate-cycle-panel" id="us-full-rate-cycles" aria-labelledby="usFullRateHeading">
+  <div class="section-heading">
+    <div><h3 id="usFullRateHeading">美股完整加息与降息周期</h3><p class="subtle">从每轮首次调整到末次调整的平均累计涨跌幅</p></div>
+    <span id="usFullRateStatus" role="status">正在读取完整周期…</span>
+  </div>
+  <div id="usFullRateResults" hidden>
+    <div class="full-rate-legend" aria-label="图例"><span class="full-rate-spx">标普 500</span><span class="full-rate-ndx">纳斯达克 100</span></div>
+    <div class="rate-cycle-grid">
+      <article class="rate-cycle-card"><header><h4>完整加息周期</h4><span id="fullRateHikeCount"></span></header><div id="fullRateHikeSummary" class="full-rate-summary"></div><div id="fullRateHikeChart" class="fund-chart"></div></article>
+      <article class="rate-cycle-card"><header><h4>完整降息周期</h4><span id="fullRateCutCount"></span></header><div id="fullRateCutSummary" class="full-rate-summary"></div><div id="fullRateCutChart" class="fund-chart"></div></article>
+    </div>
+    <p class="ndx-study-axis">横轴 0% 为首调前收盘，100% 为末调收盘。纵轴为平均累计涨跌幅。</p>
+    <p id="usFullRatePending" class="chart-note" hidden></p>
+  </div>
+  <details class="board-disclosure">
+    <summary>逐轮明细与统计口径</summary>
+    <div id="usFullRateTable" class="portfolio-table-wrap" role="region" aria-label="完整加息与降息周期逐轮收益" tabindex="0"></div>
+    <p class="chart-note">从 1994 年开始观察联邦基金目标利率，目标区间取中点。相同方向的调整归入一轮，中间暂停也计入周期。反向调整确认上一轮完成，收益计算截至上一轮最后一次同方向调整；休市日顺延至下一次收盘。每轮等权，价格指数不含分红。</p>
+  </details>
+</section>
+<section class="daily-panel rate-cycle-panel" id="nasdaq-rate-cycles" aria-labelledby="rateCycleHeading">
+  <div class="section-heading">
+    <div><h3 id="rateCycleHeading">美联储加息、降息后的纳斯达克 100</h3><p class="subtle">每轮首次调整对应的收盘日为第 0 天，两组走势逐日等权平均。</p></div>
+    <span id="rateCycleStatus" role="status">正在读取历史利率…</span>
+  </div>
+  <div id="rateCycleControls" class="ndx-study-tools" hidden>
+    <div class="range-buttons" role="group" aria-label="利率周期观察范围">
+      <button type="button" data-rate-days="21" aria-pressed="false">约 1 个月</button>
+      <button type="button" data-rate-days="63" aria-pressed="false">约 3 个月</button>
+      <button type="button" data-rate-days="126" aria-pressed="false">约半年</button>
+      <button type="button" data-rate-days="252" aria-pressed="true">约 1 年</button>
+    </div>
+    <div class="range-buttons ndx-study-mode" role="group" aria-label="利率周期曲线显示">
+      <button type="button" data-rate-show="average" aria-pressed="true">只看平均</button>
+      <button type="button" data-rate-show="all" aria-pressed="false">叠加单轮</button>
+    </div>
+  </div>
+  <div class="rate-cycle-grid">
+    <article class="rate-cycle-card" aria-labelledby="rateHikeHeading">
+      <header><h4 id="rateHikeHeading">加息后</h4><span id="rateHikeSamples"></span></header>
+      <div id="rateHikeMetrics" class="rate-cycle-metrics"></div>
+      <div id="rateHikeChart" class="fund-chart"><div class="empty">正在读取加息样本…</div></div>
+    </article>
+    <article class="rate-cycle-card" aria-labelledby="rateCutHeading">
+      <header><h4 id="rateCutHeading">降息后</h4><span id="rateCutSamples"></span></header>
+      <div id="rateCutMetrics" class="rate-cycle-metrics"></div>
+      <div id="rateCutChart" class="fund-chart"><div class="empty">正在读取降息样本…</div></div>
+    </article>
+  </div>
+  <p class="ndx-study-axis">横轴为首次调整后的交易日。两图使用相同的纵轴尺度。</p>
+  <details class="board-disclosure">
+    <summary>查看每轮起点与计算口径</summary>
+    <p class="chart-note">从 1994 年起，联邦基金目标利率调整方向由降转升或由升转降时开始新一轮。目标区间按中点计算。遇非交易日，顺延至下一交易日收盘。收益为纳斯达克 100 价格指数涨跌幅。</p>
+    <p class="chart-note">平均曲线使用满 252 个交易日的固定样本。各窗口从首次调整向后计时，期间可能遇到下一轮调整。样本不足的周期在表中单独标出。</p>
+    <div class="portfolio-table-wrap" id="rateCycleTable" role="region" aria-label="历轮加息和降息样本" tabindex="0"></div>
+  </details>
+</section>
+  <section class="daily-panel" id="vix" aria-labelledby="vixHeading">
+    <div class="section-heading"><h3 id="vixHeading">VIX 恐慌指数</h3><span id="vixStatus" role="status">正在获取 VIX…</span></div>
+    <div class="portfolio-metrics">
+      <div class="portfolio-metric"><span id="vixPriceLabel">最新点位</span><strong id="vixPrice">—</strong></div>
+      <div class="portfolio-metric"><span>较上一个收盘</span><strong id="vixChange">—</strong></div>
+    </div>
+    <div class="fund-chart" id="vixChart" aria-label="VIX 最近 60 个交易日收盘走势"></div>
+    <p class="chart-note">曲线显示最近 60 个交易日的收盘点位。VIX 反映标普 500 期权隐含的未来 30 天波动预期。</p>
+  </section>
+</section>
+<section id="state-team" data-board-view class="board-view" aria-labelledby="stateTeamTitle" hidden>
+  <header class="board-section-title state-team-title">
+    <div>
+      <h2 id="stateTeamTitle">国家队持仓</h2>
+      <p>2023 年 10 月 23 日起，跟踪汇金系 ETF 模拟持仓与盈亏，以及国家队机构的公开持股。</p>
+    </div>
+    <a class="state-team-futures-link" href="#state-team-futures">查看机构多空持仓 <span aria-hidden="true">↓</span></a>
+  </header>
+  <section class="daily-panel" id="state-team-holdings-value" aria-labelledby="stateTeamFlowHeading">
+    <div class="section-heading"><h3 id="stateTeamFlowHeading">国家队持仓总金额 · 汇金系模拟</h3><span id="stateTeamFlowStatus" role="status">正在读取日份额与净值…</span></div>
+    <div class="portfolio-metrics" id="stateTeamFlowMetrics"></div>
+    <div class="portfolio-controls state-team-flow-controls">
+      <label>查看交易日<input id="stateTeamFlowDate" type="date" disabled></label>
+      <label class="state-team-benchmark"><input id="stateTeamFlowBenchmark" type="checkbox" checked aria-controls="stateTeamFlowChart"> 沪深 300（右轴，点）</label>
+      <p id="stateTeamFlowHint" class="subtle">移动鼠标或点按曲线查看逐日金额，聚焦图表后可用方向键切换交易日。</p>
+    </div>
+    <p id="stateTeamFlowReadout" class="portfolio-metric state-team-flow-readout">正在读取估值…</p>
+    <div class="fund-chart" id="stateTeamFlowChart" tabindex="0" role="group" aria-label="国家队模拟持仓走势图" aria-describedby="stateTeamFlowHint stateTeamFlowReadout"></div>
+    <details class="board-disclosure" id="stateTeamFlowDaily">
+      <summary id="stateTeamFlowDailySummary">逐日明细</summary>
+      <div class="portfolio-table-wrap state-team-flow-daily" role="region" aria-label="逐日模拟金额" tabindex="0">
+        <table class="portfolio-table">
+          <thead><tr><th scope="col">交易日</th><th scope="col">模拟持仓（亿元）</th><th scope="col">当日净申赎（亿元）</th><th scope="col">ETF 数据覆盖</th></tr></thead>
+          <tbody id="stateTeamFlowDailyRows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="board-disclosure" id="stateTeamFlowBreakdown">
+      <summary id="stateTeamFlowBreakdownSummary">查看所选交易日的 ETF 持仓与买卖</summary>
+      <div class="portfolio-table-wrap" role="region" aria-label="国家队模拟持仓分项" tabindex="0">
+        <table class="portfolio-table">
+          <thead><tr><th scope="col">ETF / 持仓披露期</th><th scope="col">模拟持有（亿份）</th><th scope="col">模拟市值（亿元）</th><th scope="col">当日净申赎（亿元）</th><th scope="col">计入模拟买卖（亿元）</th></tr></thead>
+          <tbody id="stateTeamFlowRows"><tr><td colspan="5">正在计算…</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="chart-note">以各期报告披露的汇金具名份额为准。报告之间按场内份额变化估算，跟踪的 ETF 同向且变化较大时提高权重，再按交易日逐步校准至下一期报告。2026 年中报披露的机构合计份额仅用于限制 6 月末估算上限，后续继续按日估算。各 ETF 估算份额乘以同日单位净值后加总。启动持仓比例沿用 2024 年 9 月 23 日的同口径模拟金额。</p>
+    <p class="chart-note">2025 年末公示持仓比例比较同一组 8 只 ETF。以最近一个数据齐全交易日的模拟持仓份额乘以各自收盘价后加总，再除以 2025 年年报披露的汇金持有份额乘以各自年末收盘价的合计。</p>
+    <p class="chart-note">总持仓使用同一交易日的完整数据。各 ETF 数据到齐前，页面显示最近完整估值，并标注新交易日的更新进度。逐日净申赎用场内份额变化乘以同日单位净值，份额折算另行调整。该金额反映 ETF 整体申赎，汇金买卖另列为模拟值。</p>
+  </section>
+  <section class="daily-panel" id="state-team-profit" aria-labelledby="stateTeamProfitHeading">
+    <div class="section-heading"><h3 id="stateTeamProfitHeading">国家队盈利 · 汇金系 ETF 模拟盈亏</h3><span id="stateTeamProfitStatus" role="status">正在读取数据…</span></div>
+    <div id="stateTeamProfitMetrics" class="portfolio-metrics"></div>
+    <div class="section-heading"><h4 id="stateTeamIndexCostHeading">各指数持仓成本与回本点位</h4><span id="stateTeamIndexCostStatus" role="status">正在估算…</span></div>
+    <div class="portfolio-table-wrap" role="region" aria-labelledby="stateTeamIndexCostHeading" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">指数 / ETF</th><th scope="col">同日收盘（点）</th><th scope="col">剩余成本（亿元）</th><th scope="col">累计盈亏（亿元）</th><th scope="col">剩余仓位成本点</th><th scope="col">全程回本点</th><th scope="col">到全程回本点</th></tr></thead>
+        <tbody id="stateTeamIndexCostRows"><tr><td colspan="7">正在估算…</td></tr></tbody>
+      </table>
+    </div>
+    <details class="board-disclosure board-notes">
+      <summary>查看各 ETF 的成本、已实现盈亏和浮动盈亏</summary>
+      <div class="portfolio-table-wrap" role="region" aria-label="各 ETF 成本与盈亏明细" tabindex="0">
+        <table class="portfolio-table">
+          <thead><tr><th scope="col">ETF</th><th scope="col">每份成本（元）</th><th scope="col">剩余成本（亿元）</th><th scope="col">已实现（亿元）</th><th scope="col">浮动盈亏（亿元）</th><th scope="col">分红（亿元）</th><th scope="col">累计盈亏（亿元）</th></tr></thead>
+          <tbody id="stateTeamIndexCostFunds"><tr><td colspan="7">正在估算…</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="board-disclosure board-notes"><summary>成本与回本点位怎么算</summary><p class="chart-note">估算起止日与盈利表一致。各 ETF 以期初净值估算起步，逐日按模拟买入净值计成本，卖出按当时平均成本结转。跟踪同一指数的 ETF 先分别计算，再加总市值、成本和盈亏。剩余仓位成本点等于同日指数收盘点位乘以剩余成本与市值之比。全程回本点则用扣除分红后的累计净投入来换算，计入历史卖出回款。累计盈亏等于已实现盈亏、剩余仓位浮动盈亏和现金分红之和。汇金实际成交成本未披露，估算未计交易费用。</p></details>
+    <p id="stateTeamProfitReadout" class="portfolio-metric state-team-flow-readout"></p>
+    <div id="stateTeamProfitChart" class="fund-chart" aria-label="汇金系 ETF 累计模拟盈亏，单位亿元" aria-describedby="stateTeamProfitReadout"></div>
+    <div class="portfolio-table-wrap" role="region" aria-label="ETF 模拟盈亏分项" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">ETF</th><th scope="col">期初持仓（亿元）</th><th scope="col">期末持仓（亿元）</th><th scope="col">模拟净买入（亿元）</th><th scope="col">现金分红（亿元）</th><th scope="col">累计盈亏（亿元）</th></tr></thead>
+        <tbody id="stateTeamProfitRows"><tr><td colspan="6">正在计算…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">累计盈亏 = 期末估值 − 期初估值 − 模拟净买入 + 现金分红。份额增减按当日单位净值估算买卖，净卖出记负数；分红按除息前一交易日的模拟份额计入，不再投资。收益率把剔除当日买卖后的每日收益率逐日连乘。汇金实际成交、成本和交易费用未公开，场内份额变化也包含其他投资者。初期按具名披露跟踪 6 只 ETF，2024 年中报起增加至 8 只。新增基金的首次披露金额计入投入。</p>
+  </section>
+  <section class="daily-panel" id="state-team-shares" aria-labelledby="stateTeamSharesHeading">
+    <div class="section-heading">
+      <h3 id="stateTeamSharesHeading">8 只 ETF 场内份额</h3>
+      <span id="stateTeamSharesStatus" role="status">正在读取份额…</span>
+    </div>
+    <div class="range-buttons" role="group" aria-label="ETF 份额图显示">
+      <button type="button" data-exchange-share-view="shares" aria-pressed="true">总份额</button>
+      <button type="button" data-exchange-share-view="change" aria-pressed="false">每日增减</button>
+      <label class="state-team-benchmark"><input id="stateTeamSharesBenchmark" type="checkbox" checked aria-controls="stateTeamSharesChart"> 沪深 300（右轴，点）</label>
+    </div>
+    <p id="stateTeamSharesReadout" class="portfolio-metric state-team-flow-readout"></p>
+    <div class="fund-chart" id="stateTeamSharesChart" aria-describedby="stateTeamSharesReadout"></div>
+    <div class="portfolio-controls state-team-flow-controls">
+      <label>查看交易日<input id="stateTeamSharesDay" type="range" min="0" max="0" value="0" disabled></label>
+    </div>
+    <div class="portfolio-table-wrap" role="region" aria-label="各 ETF 份额变化" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">ETF</th><th scope="col">总份额（亿份）</th><th scope="col">较上日（万份）</th></tr></thead>
+        <tbody id="stateTeamExchangeShareRows"><tr><td colspan="3">正在读取份额…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">每天加总 8 只 ETF 的原始场内份额。拆分或合并当日会标明份额折算。历史份额使用留存档案，近期数据在交易所份额齐全后更新。</p>
+  </section>
+  <section class="daily-panel" id="state-team-share-comparison" aria-labelledby="stateTeamShareComparisonHeading">
+    <div class="section-heading">
+      <h3 id="stateTeamShareComparisonHeading">ETF 市值对照</h3>
+      <span id="stateTeamShareComparisonStatus" role="status">正在读取份额与收盘价…</span>
+    </div>
+    <div class="portfolio-table-wrap state-team-share-comparison" role="region" aria-label="八只 ETF 的历史与最新市值对照" tabindex="0">
+      <table class="portfolio-table">
+        <thead>
+          <tr>
+            <th scope="col">ETF</th>
+            <th scope="col">2023-10-23<br>市值（亿元）</th>
+            <th scope="col">2025-12-31<br>市值（亿元）</th>
+            <th scope="col">最新市值<br>（亿元）</th>
+            <th scope="col">较起始日增减额<br>（亿元）</th>
+            <th scope="col">2025 年末汇金<br>持仓市值（亿元）</th>
+            <th scope="col">最新汇金模拟<br>持仓市值（亿元）</th>
+          </tr>
+        </thead>
+        <tbody id="stateTeamShareComparisonRows"><tr><td colspan="7">正在读取数据…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">市值按同日交易所总份额乘不复权收盘价计算。与起始日的差额同时反映份额变化和价格涨跌。两项汇金市值分别用年报披露份额和最新模拟份额乘相应日期的收盘价。每日份额和收盘价到齐后更新。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="stateTeamStocksHeading">
+    <div class="section-heading"><h3 id="stateTeamStocksHeading">个股持仓</h3><span id="stateTeamStatus" role="status">正在读取报告期…</span></div>
+    <div class="portfolio-controls">
+      <label>报告期<select id="stateTeamReport"><option value="">最新完整报告期</option></select></label>
+      <label>排序<select id="stateTeamSort"><option value="value">持股市值最高</option><option value="increase">持股股数增加最多</option><option value="decrease">持股股数减少最多</option></select></label>
+    </div>
+    <div class="portfolio-table-wrap" role="region" aria-label="个股持仓排行" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">股票</th><th scope="col">持股机构数</th><th scope="col">持股市值（亿元）</th><th scope="col">持股（万股）</th><th scope="col">较上期（万股）</th><th scope="col">持股比例</th></tr></thead>
+        <tbody id="stateTeamStocks"><tr><td colspan="6">正在读取公开持仓…</td></tr></tbody>
+      </table>
+    </div>
+    <p id="stateTeamStockCount" class="chart-note"></p>
+  </section>
+  <section class="daily-panel" aria-labelledby="stateTeamInstitutionsHeading">
+    <div class="section-heading"><h3 id="stateTeamInstitutionsHeading">机构持仓汇总</h3><span id="stateTeamInstitutionCount"></span></div>
+    <div class="portfolio-table-wrap" role="region" aria-label="机构持仓排行" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">机构</th><th scope="col">持仓市值占比</th><th scope="col">持股市值（亿元）</th><th scope="col">持有股票数</th><th scope="col">代表持股</th></tr></thead>
+        <tbody id="stateTeamInstitutions"><tr><td colspan="5">正在读取机构持股…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">占比为该机构持股市值除以同一报告期纳入统计的全部机构持股市值合计。数据范围随披露变化。</p>
+  </section>
+  <section id="state-team-futures" aria-labelledby="stateTeamFuturesHeading">
+    <header class="state-team-futures-heading">
+      <h3 id="stateTeamFuturesHeading">机构多空持仓</h3>
+      <span id="stateTeamFuturesStatus" role="status">正在读取持仓…</span>
+    </header>
+    <div class="state-team-futures-body">
+      <div class="state-team-futures-filters">
+        <label>股指期货<select id="stateTeamFuturesProduct">
+          <option value="IF">沪深 300 · IF</option><option value="IH">上证 50 · IH</option>
+          <option value="IC">中证 500 · IC</option><option value="IM">中证 1000 · IM</option>
+        </select></label>
+        <label>合约<select id="stateTeamFuturesContract" disabled><option value="">等待持仓数据</option></select></label>
+      </div>
+      <div id="stateTeamFuturesRankings" class="state-team-futures-rankings" hidden>
+        <div class="state-team-futures-summary">
+          <span>前 20 名净多空单</span>
+          <strong id="stateTeamFuturesNetValue"></strong>
+          <span id="stateTeamFuturesNetTotals"></span>
+        </div>
+        <div class="state-team-futures-card state-team-futures-long">
+          <h4 id="stateTeamFuturesLongHeading">多单排名</h4>
+          <table class="state-team-futures-table" aria-labelledby="stateTeamFuturesLongHeading">
+            <thead><tr><th scope="col">排名</th><th scope="col">会员席位</th><th scope="col">持仓（手）</th><th scope="col">日增减</th></tr></thead>
+            <tbody id="stateTeamFuturesLong"></tbody>
+          </table>
+        </div>
+        <div class="state-team-futures-card state-team-futures-short">
+          <h4 id="stateTeamFuturesShortHeading">空单排名</h4>
+          <table class="state-team-futures-table" aria-labelledby="stateTeamFuturesShortHeading">
+            <thead><tr><th scope="col">排名</th><th scope="col">会员席位</th><th scope="col">持仓（手）</th><th scope="col">日增减</th></tr></thead>
+            <tbody id="stateTeamFuturesShort"></tbody>
+          </table>
+        </div>
+        <div class="state-team-futures-card state-team-futures-net">
+          <h4 id="stateTeamFuturesNetHeading">会员席位净持仓</h4>
+          <p class="chart-note">净持仓为多单减空单。下表只列同时上多空榜的席位，按净持仓从高到低排列。</p>
+          <table class="state-team-futures-table state-team-futures-net-table" aria-labelledby="stateTeamFuturesNetHeading">
+            <thead><tr><th scope="col">会员席位</th><th scope="col">多单（手）</th><th scope="col">空单（手）</th><th scope="col">净持仓（手）</th><th scope="col">净增减（手）</th></tr></thead>
+            <tbody id="stateTeamFuturesNetRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="chart-note state-team-futures-note">单位为手。多单、空单各列收盘后披露的前 20 名，增减相对上一交易日。代客席位汇总该会员的客户持仓。</p>
+    </div>
+  </section>
+</section>
+<!-- private-board:nasdaq-quota:start -->
+<section id="nasdaq-quota" data-board-view class="board-view" aria-labelledby="nasdaqQuotaTitle" hidden>
+  <header class="board-section-title"><h2 id="nasdaqQuotaTitle">纳斯达克 100</h2></header>
+  <nav class="board-subnav" aria-label="纳斯达克 100 栏目">
+    <a href="#nasdaq-quota" data-board-sublink="nasdaq-quota">场外申购额度</a>
+    <a href="#nasdaq-premium" data-board-sublink="nasdaq-premium">场内溢价率</a>
+  </nav>
+  <div data-board-pane="nasdaq-quota">
+  <section class="portfolio-panel" aria-labelledby="nasdaqQuotaYearHeading">
+    <div class="section-heading"><h3 id="nasdaqQuotaYearHeading">每日申购总额度</h3><span id="nasdaqQuotaYearStatus" role="status">正在读取历史…</span></div>
+    <div class="portfolio-metric nasdaq-quota-total"><span id="nasdaqQuotaTotalLabel">今日跟踪份额上限合计</span><strong id="nasdaqQuotaTotal">—</strong><span id="nasdaqQuotaTotalNote"></span></div>
+    <div class="range-buttons" id="nasdaqQuotaRanges" role="group" aria-label="图表时间范围">
+      <button type="button" data-quota-range="0" aria-pressed="true">全部</button>
+      <button type="button" data-quota-range="12" aria-pressed="false">近 1 年</button>
+      <button type="button" data-quota-range="6" aria-pressed="false">近 6 个月</button>
+      <button type="button" data-quota-range="3" aria-pressed="false">近 3 个月</button>
+      <button type="button" data-quota-range="1" aria-pressed="false">近 1 个月</button>
+    </div>
+    <div class="fund-chart" id="nasdaqQuotaChart" role="group" aria-label="纳指申购总额度走势" aria-describedby="nasdaqQuotaDay" tabindex="0"></div>
+    <p class="subtle" id="nasdaqQuotaDay">移动鼠标或点击图表查看当日额度。</p>
+    <details class="board-disclosure" id="nasdaqQuotaDetails">
+      <summary>所选日期各份额额度</summary>
+      <p class="subtle" id="nasdaqQuotaDetailDate">点击图表切换日期。</p>
+      <div id="nasdaqQuotaDetailTable" class="portfolio-table-wrap"></div>
+    </details>
+    <p class="chart-note">按人民币份额代码加总公开上限，暂停申购记 0 元。历史按基金公告生效日回推。部分份额仅在指定渠道销售，共用额度及实际申购以销售渠道和基金公告为准。</p>
+  </section>
+  <section class="portfolio-panel" aria-labelledby="nasdaqQuotaHeading">
+    <div class="section-heading"><h3 id="nasdaqQuotaHeading">基金申购状态</h3><span id="nasdaqQuotaStatus" role="status">正在获取申购数据…</span></div>
+    <div class="nasdaq-quota-controls">
+      <label><input type="checkbox" id="nasdaqQuotaAvailable">只看可申购</label>
+      <span id="nasdaqQuotaCount" role="status"></span>
+    </div>
+    <div id="nasdaqQuotaTable" class="portfolio-table-wrap"></div>
+  </section>
+  <section class="portfolio-panel" id="overseas-quota-comparison" aria-labelledby="overseasQuotaTitle">
+    <div class="section-heading"><h3 id="overseasQuotaTitle">海外基金申购额度对比 · 近一年</h3><span id="overseasQuotaStatus" role="status">正在读取额度…</span></div>
+    <fieldset class="series-options" id="overseasQuotaOptions">
+      <legend>显示曲线</legend>
+      <label><input type="checkbox" value="001668" checked><span class="overseas-quota-swatch is-fullgoal" aria-hidden="true"></span>汇添富全球移动 A</label>
+      <label><input type="checkbox" value="016701" checked><span class="overseas-quota-swatch is-yinhua" aria-hidden="true"></span>银华海外量化 A</label>
+      <label><input type="checkbox" value="nasdaq" checked><span class="overseas-quota-swatch is-nasdaq" aria-hidden="true"></span>纳指 100 总额度</label>
+    </fieldset>
+    <label class="overseas-quota-scale"><input type="checkbox" id="overseasQuotaLog" checked>对数金额轴</label>
+    <div id="overseasQuotaChart" class="fund-chart" role="group" aria-label="海外基金申购额度走势" aria-describedby="overseasQuotaDay" tabindex="0"></div>
+    <p id="overseasQuotaDay" class="subtle">移动鼠标或点按图表查看当日额度。</p>
+    <ul id="overseasQuotaReadout" class="overseas-quota-readout" aria-label="所选日期的申购上限"></ul>
+    <p class="chart-note">汇添富（001668）和银华（016701）分别显示各自人民币 A 份额的公开代销上限。历史按公告生效日计算，暂停申购记 0 元。</p>
+  </section>
+  </div>
+  <section class="portfolio-panel" id="nasdaq-premium" data-board-pane="nasdaq-premium" aria-labelledby="nasdaqPremiumTitle" hidden>
+    <div class="section-heading">
+      <h3 id="nasdaqPremiumTitle">纳斯达克 100 场内 ETF</h3>
+      <span id="nasdaqPremiumStatus" role="status">正在读取行情…</span>
+    </div>
+    <div class="nasdaq-premium-history">
+      <h4>每日平均折溢价率（IOPV）</h4>
+      <div class="range-buttons" id="nasdaqPremiumRanges" role="group" aria-label="折溢价图表时间范围">
+        <button type="button" data-premium-months="1" aria-pressed="true">近 1 个月</button>
+        <button type="button" data-premium-months="3" aria-pressed="false">近 3 个月</button>
+        <button type="button" data-premium-months="6" aria-pressed="false">近 6 个月</button>
+        <button type="button" data-premium-months="12" aria-pressed="false">近 1 年</button>
+        <button type="button" data-premium-months="24" aria-pressed="false">近 2 年</button>
+      </div>
+      <div id="nasdaqPremiumChart" class="fund-chart" role="group" aria-label="按 IOPV 计算的收盘平均折溢价率走势" aria-describedby="nasdaqPremiumDay" tabindex="0"></div>
+      <p id="nasdaqPremiumDay" class="subtle">正在读取收盘记录…</p>
+      <p id="nasdaqPremiumCoverage" class="subtle"></p>
+      <p class="chart-note">按同一收盘快照中有成交价和 IOPV 的 ETF 等权平均。</p>
+    </div>
+    <div class="portfolio-table-wrap">
+      <table class="portfolio-table nasdaq-quota-table nasdaq-premium-table" aria-labelledby="nasdaqPremiumTitle">
+        <thead><tr>
+          <th scope="col">基金</th>
+          <th scope="col">成交价</th>
+          <th scope="col">参考净值（IOPV）</th>
+          <th scope="col" id="nasdaqPremiumSortColumn" aria-sort="ascending">
+            <button type="button" id="nasdaqPremiumSort" title="切换折溢价率排序">折溢价率 ↑</button>
+          </th>
+        </tr></thead>
+        <tbody id="nasdaqPremiumRows"><tr><td colspan="4">正在读取行情…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">折溢价率 =（成交价 ÷ IOPV − 1）× 100%。正值为溢价，负值为折价。行情时间为北京时间。</p>
+  </section>
+</section>
+<!-- private-board:nasdaq-quota:end -->
+<section id="funds" data-board-view class="board-view" aria-labelledby="fundsTitle" hidden>
+  <header class="board-section-title"><h2 id="fundsTitle">基金</h2><p>已公布净值与中报持仓估算分别展示。</p></header>
+  <nav class="board-subnav" aria-label="栏目">
+    <a href="#fund-nav" data-board-sublink="fund-nav">每日净值</a><a href="#fund-trends" data-board-sublink="fund-trends">双基金走势</a><a href="#fund-spread" data-board-sublink="fund-spread">收益差</a><a href="#fund-estimate" data-board-sublink="fund-estimate">持仓估算</a><a href="#fund-income" data-board-sublink="fund-income">收益预估</a><a href="#fund-us-weight" data-board-sublink="fund-us-weight">美国企业仓位</a>
+  </nav><section id="fund-nav" data-board-pane="fund-nav" class="daily-panel" aria-labelledby="dailyHeading"><div class="section-heading"><div><h3 id="dailyHeading">四只基金每日净值</h3><p class="subtle">按各基金已公布的净值日显示累计净值和日涨跌幅。</p></div><span id="dailyStatus" role="status">正在获取净值…</span></div><div id="dailyCards" class="daily-cards"><div class="empty">正在获取基金净值…</div></div><details class="board-disclosure"><summary>最近 10 条对齐记录</summary><p class="subtle">按南方的下一个净值日，将三只 QDII 前一净值日的数据并排展示。每格保留真实净值日；参考日不是实际发布日期。手机可左右滑动表格。</p><div id="dailyHistory" role="region" aria-label="净值历史" tabindex="0" class="daily-history"></div></details><details class="board-disclosure board-notes"><summary>数据口径</summary>
+<p class="chart-note">北京时间工作日 15:00 后，服务器每两分钟查一次已公布净值。基金公布后逐只更新，QDII 可能晚于净值日披露。日涨跌幅优先采用发布值，缺失时按单位净值和现金分红计算。</p></details>
+</section>
+<section id="fund-trends" data-board-pane="fund-trends" class="compare-panel" aria-labelledby="compareHeading">
+<div class="section-heading"><div><h3 id="compareHeading">双基金净值走势</h3></div><span id="compareStatus" role="status">正在读取累计净值…</span></div>
+<div class="chart-toolbar">
+  <div class="chart-selectors">
+    <label>对比基金
+      <select id="fundChartPair">
+        <option value="core">南方红利低波 · 长信标普 100</option>
+        <option value="overseas">汇添富全球移动 · 银华海外量化</option>
+      </select>
+    </label>
+  </div>
+</div>
+<div id="compareCards" class="compare-cards"></div>
+<div class="chart-toolbar"><div class="range-buttons" role="group" aria-label="走势图时间范围"><button type="button" data-range="1m" aria-pressed="false">近 1 月</button><button type="button" data-range="3m" aria-pressed="true">近 3 月</button><button type="button" data-range="6m" aria-pressed="false">近 6 月</button><button type="button" data-range="1y" aria-pressed="false">近 1 年</button><button type="button" data-range="2y" aria-pressed="false">近 2 年</button><button type="button" data-range="3y" aria-pressed="false">近 3 年</button><button type="button" data-range="5y" aria-pressed="false">近 5 年</button><button type="button" data-range="all" aria-pressed="false">全部</button></div><div class="chart-selectors"><label for="chartCompare">对比方式 <select id="chartCompare"><option value="period100" selected>周期起点统一为 100</option><option value="history">各自历史起点（原始净值）</option></select></label><label for="historyScope">数据起点 <select id="historyScope"><option value="actual">基金实际起点</option><option value="extended" selected>最早可追溯起点</option></select></label><label for="chartSeries">显示曲线 <select id="chartSeries"><option value="all">两只基金</option><option value="008163">仅南方红利低波</option><option value="519981">仅长信标普 100</option></select></label><label for="chartNavType">净值类型 <select id="chartNavType"><option value="cumulative" selected>累计净值</option><option value="unit">单位净值</option></select></label></div></div>
+<div id="fundChart" class="fund-chart"><div class="empty">正在加载两只基金的历史累计净值…</div></div><div id="chartReadout" class="chart-readout" aria-live="polite"></div>
+<p id="chartNote" class="chart-note">按已披露累计净值绘制，包含历次现金分红，不按分红再投资计算。</p>
+</section>
+<section id="fund-spread" data-board-pane="fund-spread" class="compare-panel" aria-labelledby="fundSpreadHeading" hidden>
+  <div class="section-heading">
+    <div>
+      <h3 id="fundSpreadHeading">双基金收益差</h3>
+      <p id="fundSpreadDescription" class="subtle">南方红利低波联接 A（008163）的区间收益，减去长信标普 100 等权人民币（519981）的区间收益。</p>
+    </div>
+    <span id="fundSpreadStatus" role="status">正在读取两只基金的净值…</span>
+  </div>
+  <div class="chart-toolbar">
+    <div class="chart-selectors">
+      <label>收益差对照
+        <select id="fundSpreadPeer">
+          <option value="519981">南方红利低波 − 长信标普 100</option>
+          <option value="160213">南方红利低波 − 国泰纳斯达克 100</option>
+        </select>
+      </label>
+    </div>
+    <div class="range-buttons" id="fundSpreadPeriods" role="group" aria-label="计算收益差的周期">
+      <button type="button" data-spread-days="21" aria-pressed="true">近 1 个月</button>
+      <button type="button" data-spread-days="63" aria-pressed="false">近 3 个月</button>
+      <button type="button" data-spread-days="126" aria-pressed="false">近 6 个月</button>
+    </div>
+  </div>
+  <div id="fundSpreadSummary" class="fund-spread-summary" aria-live="polite"></div>
+  <p id="fundSpreadHistoryRange" class="subtle"></p>
+  <div id="fundSpreadChart" class="fund-chart" tabindex="0" aria-label="每日收益差，使用左右方向键查看日期，Home 查看起点">
+    <div class="empty">正在计算收益差…</div>
+  </div>
+  <div id="fundSpreadReadout" class="chart-readout" aria-live="polite"></div>
+  <section class="fund-spread-strategy" aria-labelledby="fundSpreadStrategyHeading">
+    <div class="section-heading">
+      <div>
+        <h4 id="fundSpreadStrategyHeading">收益差换仓回测</h4>
+      </div>
+      <span id="fundSpreadStrategyRange" role="status">正在回测…</span>
+    </div>
+    <div class="range-buttons" id="fundSpreadStrategyModes" role="group" aria-label="收益差换仓方式">
+      <button type="button" data-spread-mode="switch" aria-pressed="true">上下轨全仓切换</button>
+      <button type="button" data-spread-mode="tilt" aria-pressed="false">越线加配 70/30</button>
+    </div>
+    <p id="fundSpreadStrategyRule" class="subtle"></p>
+    <p id="fundSpreadStrategyNow" class="subtle" aria-live="polite"></p>
+    <div id="fundSpreadStrategyChart" class="fund-chart" aria-label="调仓策略与每月再平衡组合的历史表现"></div>
+    <div id="fundSpreadStrategyTable" class="fund-spread-table" role="region" aria-label="各周期策略回测结果" tabindex="0">
+      <table class="quotes-table">
+        <thead><tr><th scope="col">组合</th><th scope="col">累计收益</th><th scope="col">年化</th><th scope="col">最大回撤</th><th scope="col">最长回撤</th><th scope="col">夏普</th><th scope="col">触发次数</th></tr></thead>
+        <tbody id="fundSpreadStrategyResults"><tr><td colspan="7">等待数据</td></tr></tbody>
+      </table>
+    </div>
+    <details class="board-disclosure">
+      <summary>回测口径</summary>
+      <p id="fundSpreadSimulationNote" class="chart-note"></p>
+      <p class="chart-note">2024 年前逐日用当时已有的收益差估计观察线，至少积累 60 个样本。2024 年起沿用以实际基金净值校准的观察线。信号按累计净值变化计算，组合收益按现金分红再投资计算。每笔买入和卖出各按成交额的 0.30% 计费，两组采用同一口径。实际申赎限制和到账时间可能影响执行。</p>
+    </details>
+  </section>
+  <details class="board-disclosure" open>
+    <summary>2017 年起的越线统计</summary>
+    <p class="subtle">越线后等待 2 个共同净值交易日，再看随后 21 个共同净值交易日。每轮只计一次，统计区间互不重叠。</p>
+    <div class="fund-spread-table">
+      <table class="quotes-table">
+        <thead><tr><th scope="col">周期</th><th scope="col">样本</th><th scope="col">落后基金跑赢</th><th scope="col">落后基金上涨</th></tr></thead>
+        <tbody id="fundSpreadResults"><tr><td colspan="4">等待数据</td></tr></tbody>
+      </table>
+    </div>
+    <p class="chart-note">上、下观察线分别取第 85、15 百分位。早期至少积累 60 个历史样本再生成信号，因此不同周期的首次信号日期可能不同。收益差按累计净值计算，南方成立前使用指数回溯。该表统计后续相对表现，未计申赎费和限购。</p>
+  </details>
+</section>
+<section id="fund-estimate" data-board-pane="fund-estimate" class="daily-panel" aria-labelledby="estimateHeading"><div class="section-heading"><div><h3 id="estimateHeading">海外基金持仓估算</h3><p class="subtle">按 2026 年中报持仓权重追踪盘中与美股盘前盘后变化。</p></div><span id="estimateStatus" role="status">正在获取行情…</span></div><p id="estimateHours" class="estimate-hours"></p><div id="estimateCards" class="estimate-cards"><div class="empty">正在获取持仓行情…</div></div><details class="board-disclosure board-notes"><summary>估算方法与限制</summary>
+<p class="chart-note">常规交易时段按各只股票相对各自上一交易日收盘价的涨跌加权；美股与港股交易日期可能不同。盘外按每只基金的中报权重选取前 25 只美股，共同持仓复用报价。美股交易日以当地日期为准，盘后额外贡献按普通收盘到盘外价格的变化计算，未报价部分不计入。休市后保留最近可匹配的盘后行情，不代表当前正在交易。个股常规贡献 = 中报权重 × 股票常规涨跌；盘后额外贡献按上一交易日收盘价作为基数，避免重复计算。贡献以基金净资产的百分比显示；未获取报价显示“—”。权重逐项四舍五入，合计可能略有差异。使用中报固定权重，不含汇率、费用、分红及其他资产；持仓可能已经变化，行情可能延迟，不能当作基金实际净值或完整收益率。</p></details>
+</section>
+<section id="fund-income" data-board-pane="fund-income" class="daily-panel" aria-labelledby="fundIncomeTitle" hidden>
+  <div class="section-heading">
+    <h3 id="fundIncomeTitle">收益预估</h3>
+    <span id="fundIncomeStatus" role="status">正在获取夜盘和盘前行情…</span>
+  </div>
+  <div class="fund-income-totals" aria-live="polite" aria-atomic="true">
+    <div><span>持有金额合计</span><strong id="fundIncomeCapital">—</strong><small>人民币</small></div>
+    <div><span>夜盘预估合计</span><strong id="fundIncomeNightTotal">—</strong><small id="fundIncomeNightCount"></small></div>
+    <div><span>盘前预估合计</span><strong id="fundIncomePreTotal">—</strong><small id="fundIncomePreCount"></small></div>
+  </div>
+  <div class="estimate-cards fund-income-cards" id="fundIncomeCards">
+    <article class="estimate-card" data-income-code="001668">
+      <h3>汇添富全球移动互联 A</h3><span class="code">001668</span>
+      <label class="fund-income-amount"><span>持有金额（元）</span><input type="number" min="0" step="0.01" inputmode="decimal" placeholder="输入持有金额" autocomplete="off"></label>
+      <div class="estimate-numbers">
+        <div><span>夜盘</span><strong data-income-value="night">—</strong><small data-income-rate="night">暂无报价</small></div>
+        <div><span>盘前</span><strong data-income-value="pre">—</strong><small data-income-rate="pre">暂无报价</small></div>
+      </div>
+    </article>
+    <article class="estimate-card" data-income-code="016701">
+      <h3>银华海外数字经济量化选股 A</h3><span class="code">016701</span>
+      <label class="fund-income-amount"><span>持有金额（元）</span><input type="number" min="0" step="0.01" inputmode="decimal" placeholder="输入持有金额" autocomplete="off"></label>
+      <div class="estimate-numbers">
+        <div><span>夜盘</span><strong data-income-value="night">—</strong><small data-income-rate="night">暂无报价</small></div>
+        <div><span>盘前</span><strong data-income-value="pre">—</strong><small data-income-rate="pre">暂无报价</small></div>
+      </div>
+    </article>
+  </div>
+  <p class="chart-note">按 2026 年中报权重和已取得的美股报价估算。夜盘、盘前都相对上一常规收盘，分别计算，不叠加。覆盖率为已取到报价的持仓占基金净资产的比例，估算未计汇率、港股及其他未覆盖持仓。</p>
+</section>
+<section id="fund-us-weight" data-board-pane="fund-us-weight" class="daily-panel" aria-labelledby="fundUsWeightTitle" hidden>
+  <div class="section-heading">
+    <h3 id="fundUsWeightTitle">成立以来美国企业仓位变化</h3>
+    <span id="fundUsWeightStatus" role="status">正在读取基金报告…</span>
+  </div>
+  <div id="fundUsWeightMetrics" class="portfolio-metrics"></div>
+  <fieldset id="fundUsWeightOptions" class="series-options">
+    <legend>显示基金</legend>
+    <label><input type="checkbox" value="001668" checked><span class="overseas-quota-swatch is-fullgoal" aria-hidden="true"></span>汇添富全球移动互联 A</label>
+    <label><input type="checkbox" value="016701" checked><span class="overseas-quota-swatch is-yinhua" aria-hidden="true"></span>银华海外数字经济量化选股 A</label>
+  </fieldset>
+  <div id="fundUsWeightChart" class="fund-chart" role="group" aria-label="美国企业股票占基金净资产比例" aria-describedby="fundUsWeightDay" tabindex="0"></div>
+  <p id="fundUsWeightDay" class="subtle">移动鼠标或点按图表查看报告期。</p>
+  <p class="chart-note">按发行人的主要行政办公地点归类，汇总总部位于美国的企业股票及存托凭证占基金净资产的比例。中报、年报披露完整持仓，图上按各报告期末标点。</p>
+  <details class="board-disclosure">
+    <summary>各期数据与报告原文</summary>
+    <div class="portfolio-table-wrap" role="region" aria-label="美国企业仓位报告明细" tabindex="0">
+      <table class="portfolio-table nasdaq-quota-table">
+        <thead><tr id="fundUsWeightColumns"><th scope="col">报告期末</th></tr></thead>
+        <tbody id="fundUsWeightRows"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</section>
+<!-- private-board:research:start -->
+<section id="research" data-board-view class="board-view" aria-labelledby="researchTitle" hidden>
+  <header class="board-section-title"><h2 id="researchTitle">组合研究</h2><p>基金组合回测与 A 股因子选股。</p></header>
+  <nav class="board-subnav" aria-label="栏目"><a href="#research-pair" data-board-sublink="research-pair">双组合比较</a><a href="#research-fixed" data-board-sublink="research-fixed">50/50 再平衡</a><a href="#research-strategy" data-board-sublink="research-strategy">策略实验</a><a href="#research-dividend-turnover" data-board-sublink="research-dividend-turnover">A 股双因子</a></nav><section id="research-pair" data-board-pane="research-pair" class="portfolio-panel" aria-labelledby="pairHeading">
+<div class="section-heading"><div><h3 id="pairHeading">双组合比较</h3><p class="subtle">南方红利低波联接 A（008163）分别搭配长信标普 100（519981）和国泰纳斯达克 100 指数（160213）</p></div><span id="pairStatus" role="status">正在读取历史数据…</span></div>
+<p class="subtle">各基金最新公布净值日 <span id="pairNavDates">正在读取…</span></p>
+<div class="board-pair-weights">
+  <div class="board-weight-group">
+    <b>长信标普 100 组合</b>
+    <label for="pairWeight">南方占比（%） <input id="pairWeight" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal"></label>
+    <span>长信占比 <output id="pairComplement" for="pairWeight">50%</output></span>
+  </div>
+  <div class="board-weight-group">
+    <b>国泰纳斯达克 100 组合</b>
+    <label for="pairWeightNasdaq">南方占比（%） <input id="pairWeightNasdaq" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal"></label>
+    <span>国泰占比 <output id="pairComplementNasdaq" for="pairWeightNasdaq">50%</output></span>
+  </div>
+</div>
+<div class="portfolio-controls board-pair-filters"><label for="pairRange">回测区间<select id="pairRange"><option value="1y">近 1 年</option><option value="3y">近 3 年</option><option value="5y">近 5 年</option><option value="all" selected>全部共同历史</option></select></label><label for="pairRebalance">再平衡方式<select id="pairRebalance"><option value="monthly">按月平衡</option><option value="quarterly">按季度平衡</option><option value="semiannual">按半年平衡</option><option value="annual">按一年平衡</option><option value="none">不平衡</option></select></label><label for="pairScope">数据起点<select id="pairScope"><option value="actual">基金实际起点</option><option value="extended" selected>最早可追溯起点</option></select></label></div>
+<p class="board-mobile-hint">横向滑动表格可查看回撤时间、夏普和仓位。</p>
+<div id="pairTable" role="region" aria-label="双组合回测结果" tabindex="0" class="portfolio-table-wrap"></div><fieldset class="series-options"><legend>显示曲线（可多选）</legend><label><input type="checkbox" name="pairSeries" value="pair0" checked>南方 + 长信标普 100</label><label><input type="checkbox" name="pairSeries" value="pair1" checked>南方 + 国泰纳斯达克 100</label></fieldset><div id="pairChart" class="fund-chart"></div><div id="pairReadout" class="portfolio-readout"></div>
+<details class="board-disclosure" id="pairOptimization"><summary>比较历史最优仓位</summary><p id="optimizeStatus" class="subtle" role="status"></p><h3 class="portfolio-table-heading">历史夏普最高</h3><p id="optimizeSummary" class="portfolio-metric" role="status"></p><div id="optimizeResults" role="region" aria-label="历史夏普最高的仓位" tabindex="0" class="portfolio-table-wrap"></div><h3 class="portfolio-table-heading">历史最大回撤最小</h3><p id="drawdownOptSummary" class="portfolio-metric" role="status"></p><div id="drawdownOptResults" role="region" aria-label="历史最大回撤最小的仓位" tabindex="0" class="portfolio-table-wrap"></div><p class="chart-note">以南方占比 0% 至 100%、每次增加 1 个百分点逐一回测，分别找出两组夏普最高和最大回撤最小的比例。回撤按组合资产从历史峰值到随后低点的最大跌幅计算，跌幅越小越好；采用上方选择的区间、数据起点和再平衡方式，允许单只基金占 100%。夏普按共同净值日收益计算，假设无风险利率为 0%，按 252 个净值日年化。历史最优比例可能不适用于未来。</p></details>
+<details class="board-disclosure board-notes"><summary>回测口径</summary>
+<p class="chart-note">两组采用三只基金共同净值日、相同起止日期；两组分别使用输入的目标比例，再平衡时恢复各自比例，不平衡则仓位自然漂移。分红假设再投入，起点为 100。累计净值缺失且前后累计分红一致的日期将跳过。选择最早可追溯起点时，南方基金成立前采用标普红利低波 50 人民币总收益指数，按年管理费 0.5% 折算，2019-04-01 前为指数发布前回溯。国泰和长信采用实际基金净值。最长回撤时间从高点算至恢复该高点，按自然日计。尚未恢复的回撤计至样本末日。回测不含申赎费、税费和交易确认时差，QDII 净值披露存在时差。</p>
+</details>
+</section>
+<section id="research-fixed" data-board-pane="research-fixed" class="portfolio-panel" aria-labelledby="portfolioHeading">
+<div class="section-heading"><div><h3 id="portfolioHeading">50/50 再平衡</h3><p class="subtle">南方红利低波联接 A 与长信标普 100 人民币份额</p></div><span id="portfolioStatus" role="status">正在读取历史数据…</span></div>
+<p class="subtle"><strong>各基金最新公布净值日</strong> <span id="portfolioNavDates">正在读取…</span></p>
+<p class="chart-note"><span id="portfolioFreshness" role="status"></span> 查看本栏目时每分钟检查。下方组合用各基金都有净值的同一天计算，QDII 净值可能较晚公布。</p>
+<div class="portfolio-controls"><label for="portfolioScope">数据起点<select id="portfolioScope"><option value="actual">基金实际起点</option><option value="extended" selected>最早可追溯起点</option></select></label><label for="portfolioRebalance">再平衡方式<select id="portfolioRebalance"><option value="monthly">按月平衡</option><option value="quarterly">按季度平衡</option><option value="semiannual">按半年平衡</option><option value="annual">按一年平衡</option><option value="none">不平衡</option></select></label><label for="portfolioRange">回测区间<select id="portfolioRange"><option value="1m">近 1 月</option><option value="3m">近 3 月</option><option value="6m">近 6 月</option><option value="1y">近 1 年</option><option value="3y">近 3 年</option><option value="5y">近 5 年</option><option value="all" selected>全部共同历史</option></select></label><fieldset class="series-options"><legend>显示曲线（可多选）</legend><label><input type="checkbox" name="portfolioSeries" value="008163" checked>南方红利低波</label><label><input type="checkbox" name="portfolioSeries" value="519981" checked>长信标普 100</label><label><input type="checkbox" name="portfolioSeries" value="portfolio" checked>50/50 组合</label></fieldset></div>
+<p id="scopeNote" class="chart-note">当前包含南方指数回溯，组合从两者共同可用日期开始。</p><h3 class="portfolio-table-heading">同一区间回撤对比</h3><div id="drawdownCompare" class="drawdown-compare"></div><p class="chart-note">按共同净值日计算。最长回撤从高点算至收复该高点，尚未收复时计至样本末。</p><div id="portfolioMetrics" class="portfolio-metrics"></div><div id="portfolioChart" class="fund-chart"><div class="empty">正在计算组合…</div></div><div id="portfolioReadout" class="portfolio-readout"></div><div id="portfolioWeights" class="portfolio-weights"></div>
+<h3 class="portfolio-table-heading">不同再平衡方式对比</h3><div id="portfolioTable" role="region" aria-label="再平衡方式对比" tabindex="0" class="portfolio-table-wrap"></div>
+<details class="board-disclosure board-notes"><summary>回测口径</summary>
+<p class="chart-note">紫色线段为南方指数模拟段，浅蓝线段为组合模拟段：南方基金 2020-01-21 之前采用标普红利低波 50 总收益指数，假设年管理费 0.5%，按日历日估算扣除并在基金成立日衔接；组合在此期间同属模拟。该估算不含托管费、交易费用与跟踪误差。2019-04-01 指数发布前为标普模拟回溯数据。长信使用基金实际净值。初始各 50%，起点为 100。按单位净值及累计分红还原收益，现金分红于除息日按当日净值再投入原基金。按两只基金的共同净值日对齐，在每月／季度／半年／年的最后一个共同净值日恢复至 50/50；样本末日不再交易。不平衡时保留原持仓，让比例自然变化。</p><p class="chart-note">夏普比率以共同净值日收益计算，假设年无风险利率为 0%，按 252 个净值日年化；波动率为零或样本不足时不显示。
+这是按历史净值计算的理论回测，不含申赎费用、税费及申赎确认时间差。QDII 净值存在披露时差，结果不能直接代表实际可成交收益。</p>
+</details>
+</section>
+<section id="research-strategy" data-board-pane="research-strategy" class="portfolio-panel" aria-labelledby="strategyHeading">
+<div class="section-heading"><div><h3 id="strategyHeading">策略实验</h3><p class="subtle">对比固定配比、趋势过滤、相对动量与所选基准。</p></div><span id="strategyStatus" role="status">正在读取基金净值…</span></div>
+<div class="portfolio-controls strategy-controls">
+  <label for="strategyPair">检验组合<select id="strategyPair"><option value="1">南方 + 长信标普 100</option><option value="2">南方 + 国泰纳斯达克 100</option></select></label>
+  <label for="strategyScope">数据起点<select id="strategyScope"><option value="extended">包含南方指数回溯</option><option value="actual">仅实际基金净值</option></select></label>
+  <label for="strategyStart">开始日期<input id="strategyStart" type="date" disabled></label>
+  <label for="strategyEnd">结束日期<input id="strategyEnd" type="date" disabled></label>
+  <label for="strategyBenchmark">对比基准<select id="strategyBenchmark">
+    <option value="hold50">50/50 买入持有</option>
+    <option value="fixed50">50/50 每月再平衡</option>
+    <option value="southern">100% 南方红利低波</option>
+    <option value="overseas">100% 所选海外基金</option>
+  </select></label>
+  <label for="strategyFee">单边费用（%）<input id="strategyFee" type="number" min="0" max="5" step="0.05" value="0.20" inputmode="decimal"></label>
+  <button type="button" id="strategyRun" disabled>计算策略对比</button>
+</div>
+<p id="strategyDateHint" class="subtle">正在读取可用回测区间…</p>
+<p id="strategySourceNote" class="subtle" hidden></p>
+<div id="strategyHighlightCards">
+  <div id="strategyLeaders" class="strategy-leaders" aria-label="置顶策略结果" hidden></div>
+  <details id="strategyExtraCards" class="strategy-extra-cards" hidden>
+    <summary>其余卡片</summary>
+    <div id="strategyExtraLeader" class="strategy-leaders strategy-extra-leader"></div>
+  </details>
+</div>
+<section id="strategyTradeDetail" class="strategy-trade-detail" aria-labelledby="strategyTradeTitle" hidden>
+  <div class="section-heading"><h4 id="strategyTradeTitle" class="portfolio-table-heading" tabindex="-1"></h4><button type="button" id="strategyTradeClose">收起</button></div>
+  <div class="strategy-trade-comparison">
+    <div id="strategyTradeChartLegend" class="strategy-trade-legend" aria-label="曲线图例"></div>
+    <div id="strategyTradeChart" class="fund-chart"></div>
+    <div class="strategy-trade-scrub">
+      <label for="strategyTradeDay">查看净值日</label>
+      <input id="strategyTradeDay" type="range" min="0" step="1">
+      <output id="strategyTradeReadout" for="strategyTradeDay"></output>
+    </div>
+    <p class="chart-note">初始本金为 100，净值计入回测费用。模拟段使用不同颜色的实线。</p>
+  </div>
+  <p id="strategyTradeRule" class="subtle"></p>
+  <p id="strategyTradeCount" class="subtle"></p>
+  <div class="portfolio-table-wrap" role="region" aria-label="模拟调仓记录" tabindex="0">
+    <table class="portfolio-table">
+      <thead><tr><th scope="col">调仓日</th><th scope="col">信号日</th><th scope="col">调仓前仓位</th><th scope="col">调仓后仓位</th><th id="strategyTradeSouthern" scope="col"></th><th id="strategyTradeOverseas" scope="col"></th><th scope="col">费用</th></tr></thead>
+      <tbody id="strategyTradeRows"></tbody>
+    </table>
+  </div>
+  <p class="chart-note">仓位按「南方／海外」排列。买卖金额和费用均以调仓前组合资产的百分比表示。调仓条件满足但未发生交易的日期不计入明细。</p>
+</section>
+<section id="strategySingleAssets" aria-labelledby="strategySingleHeading" hidden>
+  <h4 id="strategySingleHeading" class="portfolio-table-heading">单只基金买入持有</h4>
+  <div class="portfolio-table-wrap" role="region" aria-labelledby="strategySingleHeading" tabindex="0">
+    <table class="portfolio-table">
+      <thead><tr><th scope="col">基金</th><th scope="col">年化收益</th><th scope="col">最大回撤</th><th scope="col">年化最高策略<br>相对差（百分点）</th></tr></thead>
+      <tbody id="strategySingleRows"></tbody>
+    </table>
+  </div>
+  <p class="chart-note">按相同净值日和单边费率计算，单只基金仅在起点买入。相对差为年化最高策略减去该基金的年化收益。</p>
+</section>
+<details id="strategyOtherResults" class="board-disclosure" hidden>
+  <summary id="strategyOtherSummary">查看其余策略和基准</summary>
+  <p id="strategySummary" class="chart-note"></p>
+  <div id="strategyTable" role="region" aria-label="其余策略和基准回测结果" tabindex="0" class="portfolio-table-wrap"></div>
+  <div class="range-buttons" role="group" aria-label="策略表分页">
+    <button type="button" id="strategyPrevPage">上一页</button>
+    <span id="strategyPageStatus" class="subtle" role="status"></span>
+    <button type="button" id="strategyNextPage">下一页</button>
+  </div>
+  <div id="strategyChart" class="fund-chart"></div>
+</details>
+<details class="board-disclosure board-notes"><summary>策略规则与回测口径</summary>
+<p class="chart-note">规则：固定配比为南方 20%／50%／80%；趋势过滤在海外基金过去 6 或 12 个月收益为正时配海外 80%，否则配海外 20%；相对动量把 80% 配给过去 6 或 12 个月表现较强的一只。每月首个共同净值日调仓，信号滞后 5 个共同净值日以近似等待 QDII 披露，期间持仓自然漂移。无杠杆，两只均下跌时仍持有股票基金。</p>
+<p class="chart-note">新增短周期动量和趋势、强势基金全仓轮动、多窗口投票、双确认和反向轮动。投票按多个窗口的信号平均配置，双确认要求海外基金同时上涨且跑赢南方，反向轮动提高近期表现较弱一只的仓位。年化最高在命名策略与全部整数固定配比中选取。</p>
+<p class="chart-note">100 个参数变体由 5 类规则、4 个回看窗口和 5 档倾斜仓位交叉生成。窗口为 1、3、6、12 个月，信号侧仓位为 55%、65%、75%、85% 或 95%。趋势与动量双投票分别判断海外基金是否上涨、是否跑赢南方，信号分歧时各持 50%。</p>
+<p class="chart-note">另加 1,000 个双窗口变体。10 类信号涵盖动量、反转、趋势确认、波动调整及回撤过滤，搭配 1/3、2/6、3/9、4/12、6/12 个月窗口、5 档倾斜仓位和 4 种调仓频率。5 日和 10 日按共同净值日计，月度和季度按首个共同净值日调仓。信号同样滞后 5 个共同净值日。</p>
+<p class="chart-note">最长回撤时间按净值高点至恢复该高点计算自然日；未恢复的回撤计至样本末并标记，仍可能继续延长。最短组合从候选策略中按所选区间的最长回撤时间选择，持续中的回撤会低估实际恢复时间。按三只基金共同日期计算。回溯口径下，南方成立前采用标普红利低波 50 人民币总收益指数，按年管理费 0.5% 折算，2019-04-01 前为指数发布前回溯。长信和国泰使用实际净值。开始日前已有的净值可用于生成信号，收益从所选开始日计算。某个周期的净值历史不足时，相关信号按中性处理，固定配比仍按设定仓位运行。基准与策略使用相同的日期和单边费用。买入持有基准只在区间起点买入。各策略和基准均从 100 开始，包含初始买入和调仓费用，样本末不强制清仓；基金管理费已体现在净值里。夏普无风险利率为 0%，按 252 个共同净值日年化。费用只是估计，可按实际持有期费率调整；五日滞后无法还原具体申赎成交和到账，结果是理论模拟。表中排名只反映所选历史区间。固定配比以 1 个百分点为步长测试南方占比 0% 至 100%，随后按月恢复到初始比例。分别选出夏普最高和最大回撤最小的配比，最大回撤相同时取年化收益较高的一组。</p>
+</details>
+</section>
+<section id="research-dividend-turnover" data-board-pane="research-dividend-turnover" class="portfolio-panel" aria-labelledby="dividendTurnoverHeading" hidden>
+  <div class="section-heading"><div><h3 id="dividendTurnoverHeading">低换手率 × 高股息率</h3><p class="subtle">两个因子各占 50%，每月选综合得分前 10 只，目标仓位各 10%。</p></div><span id="dividendTurnoverStatus" role="status">正在读取月度名单…</span></div>
+  <section aria-labelledby="dividendBacktestHeading">
+    <div class="section-heading"><h4 id="dividendBacktestHeading">历史回测</h4><span id="dividendBacktestStatus" role="status">正在读取回测…</span></div>
+    <div id="dividendBacktestResults" hidden>
+      <div id="dividendBacktestMetrics" class="portfolio-metrics"></div>
+      <div id="dividendBacktestChart" class="fund-chart" tabindex="0" aria-label="每日净值走势，用左右方向键查看不同日期"></div>
+      <div id="dividendBacktestReadout" class="chart-readout"></div>
+      <div class="portfolio-table-wrap" role="region" aria-label="策略与基准对比" tabindex="0">
+        <table class="portfolio-table"><thead><tr><th scope="col">策略与基准</th><th scope="col">区间收益</th><th scope="col">年化收益</th><th scope="col">最大回撤</th><th scope="col">最长回撤</th><th scope="col">夏普比率</th></tr></thead><tbody id="dividendBacktestComparisons"></tbody></table>
+      </div>
+      <details class="board-disclosure board-notes">
+        <summary>逐月收益与调仓</summary>
+        <div class="portfolio-table-wrap" role="region" aria-label="逐月收益与调仓" tabindex="0">
+          <table class="portfolio-table"><thead><tr><th scope="col">调仓日</th><th scope="col">统计至</th><th scope="col">当月收益</th><th scope="col">单边换手率</th><th scope="col">开盘调仓后现金占比</th><th scope="col">未成交</th></tr></thead><tbody id="dividendBacktestMonths"></tbody></table>
+        </div>
+      </details>
+      <details class="board-disclosure board-notes">
+        <summary>回测口径</summary>
+        <p id="dividendBacktestInitial" class="chart-note"></p>
+        <p class="chart-note">每月首个交易日按开盘价调仓。佣金 0.86‰、滑点 1‰，卖出另计印花税，2023 年 8 月 28 日起由 1‰ 降为 0.5‰。停牌、涨停买入、跌停卖出及风险警示股票买入的订单跳过，原持仓或现金留到下次调仓。允许按比例成交，未模拟整手、最低佣金和分红税。按交易所除权除息参考价调整个股净值，停牌沿用上一交易日估值，期末按收盘价估值。</p>
+        <p class="chart-note">两个 ETF 基准按后复权价格从同一天开盘买入并持有，未计交易摩擦。成立于 2019 年的中证红利 ETF（515180）由历史覆盖完整的上证红利 ETF（510880）替代。单边换手率为买卖额之和除以两倍调仓前资产，月均值剔除首次建仓。夏普按 252 个交易日年化，无风险利率取 0%。最长回撤按自然日计，尚未恢复的区间计至回测末日。</p>
+      </details>
+    </div>
+  </section>
+  <div class="portfolio-controls"><label for="dividendTurnoverMonth">调仓月份<select id="dividendTurnoverMonth" disabled></select></label></div>
+  <div class="portfolio-table-wrap" role="region" aria-label="低换手率和高股息率月度选股" tabindex="0">
+    <table class="portfolio-table">
+      <thead><tr><th scope="col">排名</th><th scope="col">股票</th><th scope="col">换手率</th><th scope="col">TTM 股息率</th><th scope="col">低换手得分</th><th scope="col">高股息得分</th><th scope="col">综合得分</th><th scope="col">目标仓位</th><th scope="col">开盘行情</th></tr></thead>
+      <tbody id="dividendTurnoverRows"><tr><td colspan="9">正在读取月度名单…</td></tr></tbody>
+    </table>
+  </div>
+  <details class="board-disclosure board-notes"><summary>选股与调仓口径</summary>
+    <p class="chart-note">每月首个交易日调仓，用上一交易日收盘时已知的数据选股。换手率取上一交易日，股息率等于过去 12 个月已除息的税前现金分红除以上一交易日收盘价。两个因子各自在股票池内换算为 0–100 分，换手率越低得分越高，股息率越高得分越高。综合得分取两项平均，同分时依次按股息率更高、换手率更低、股票代码排序。</p>
+    <p class="chart-note">股票池为沪深 A 股主板，过滤风险警示、退市、信号日停牌及上市不足 250 个交易日的股票。表中仓位是选股目标，开盘行情用于查看停牌、涨停等情况。</p>
+  </details>
+</section>
+</section>
+<!-- private-board:research:end -->
+<!-- private-board:aiko:start -->
+<section id="aiko" data-board-view class="board-view" aria-labelledby="aikoTitle" hidden>
+  <header class="board-section-title"><h2 id="aikoTitle">爱旭股份</h2><p>600732 · 上交所 · 光伏电池及 ABC 组件</p></header>
+  <section class="daily-panel" aria-labelledby="aikoMarketTitle">
+    <div class="section-heading"><h3 id="aikoMarketTitle">行情快照</h3><span id="aikoQuoteStatus" role="status">正在读取报价…</span></div>
+    <div class="portfolio-metrics aiko-metrics" id="aikoQuote">
+      <div class="portfolio-metric"><span>最新价（元）</span><strong id="aikoPrice">—</strong><small id="aikoChange">—</small></div>
+      <div class="portfolio-metric"><span>今开／昨收（元）</span><strong id="aikoOpen">—</strong><small id="aikoPrevious">—</small></div>
+      <div class="portfolio-metric"><span>日内高／低（元）</span><strong id="aikoHigh">—</strong><small id="aikoLow">—</small></div>
+      <div class="portfolio-metric"><span>成交额／成交量</span><strong id="aikoAmount">—</strong><small id="aikoVolume">—</small></div>
+      <div class="portfolio-metric"><span>总市值／换手</span><strong id="aikoCap">—</strong><small id="aikoTurnover">—</small></div>
+      <div class="portfolio-metric"><span>市盈率 TTM／市净率</span><strong id="aikoPe">—</strong><small id="aikoPb">—</small></div>
+    </div>
+  </section>
+  <section class="daily-panel aiko-news-panel" id="aiko-news" aria-labelledby="aikoNewsTitle">
+    <div class="section-heading"><h3 id="aikoNewsTitle">企业新闻</h3><span id="aikoNewsStatus" role="status">正在读取资讯…</span></div>
+    <section class="aiko-important-news" id="aiko-important-news" aria-labelledby="aikoImportantNewsTitle">
+      <div class="section-heading"><h4 id="aikoImportantNewsTitle">重要新闻</h4><span id="aikoImportantNewsStatus" role="status">正在筛选资讯…</span></div>
+      <p class="chart-note">根据标题筛选财报业绩、重大经营进展、资本与股权变动、监管风险。</p>
+      <ul id="aikoImportantNewsRows" class="aiko-news-list"></ul>
+      <div class="range-buttons"><button id="aikoImportantNewsMore" type="button" hidden>查看更多重要新闻</button></div>
+    </section>
+    <div id="aikoNewsFilters" class="range-buttons" role="group" aria-label="资讯类别">
+      <button type="button" data-news-kind="all" aria-pressed="true">全部</button>
+      <button type="button" data-news-kind="company" aria-pressed="false">官网动态</button>
+      <button type="button" data-news-kind="media" aria-pressed="false">媒体报道</button>
+      <button type="button" data-news-kind="notice" aria-pressed="false">公司公告</button>
+    </div>
+    <ul id="aikoNewsRows" class="aiko-news-list"></ul>
+    <div class="range-buttons"><button id="aikoNewsMore" type="button" hidden>查看更多</button></div>
+  </section>
+  <section class="compare-panel" aria-labelledby="aikoTapeTitle">
+    <div class="section-heading"><h3 id="aikoTapeTitle">分时走势</h3><span id="aikoTapeStatus" role="status">正在读取分时…</span></div>
+    <div class="aiko-tape-quote">
+      <span>最新涨跌幅</span><strong id="aikoTapeChange">—</strong><small id="aikoTapeQuoteTime">正在读取报价…</small>
+    </div>
+    <div class="aiko-controls">
+      <div id="aikoTapeModes" class="range-buttons" role="group" aria-label="分时范围">
+        <button type="button" data-sessions="1" aria-pressed="true">分时</button>
+        <button type="button" data-sessions="5" aria-pressed="false">五日分时</button>
+      </div>
+      <p class="aiko-legend"><span style="--series-color:#176c67">分时价</span><span style="--series-color:#b57413">成交均价</span><span>下方为分钟成交量</span></p>
+    </div>
+    <div id="aikoTape" class="fund-chart aiko-plot" role="group" tabindex="0" aria-label="分时图，方向键可逐分钟查看" aria-describedby="aikoTapeReadout"><div class="empty">正在读取分时…</div></div>
+    <p id="aikoTapeReadout" class="aiko-readout"></p>
+  </section>
+  <section class="compare-panel" aria-labelledby="aikoKlineTitle">
+    <div class="section-heading"><h3 id="aikoKlineTitle">K 线与技术指标</h3><span id="aikoHistoryStatus" role="status">正在读取历史行情…</span></div>
+    <div class="aiko-controls">
+      <div id="aikoRanges" class="range-buttons" role="group" aria-label="K 线时间范围">
+        <button type="button" data-months="1" aria-pressed="false">1 月</button>
+        <button type="button" data-months="3" aria-pressed="true">3 月</button>
+        <button type="button" data-months="6" aria-pressed="false">6 月</button>
+        <button type="button" data-months="12" aria-pressed="false">1 年</button>
+        <button type="button" data-months="36" aria-pressed="false">3 年</button>
+        <button type="button" data-months="60" aria-pressed="false">5 年</button>
+        <button type="button" data-months="120" aria-pressed="false">10 年</button>
+        <button type="button" data-months="all" aria-pressed="false">上市以来</button>
+      </div>
+      <div class="aiko-selects">
+        <label>周期 <select id="aikoPeriod"><option value="day">日 K</option><option value="week">周 K</option><option value="month">月 K</option></select></label>
+        <label>复权 <select id="aikoAdjustment"><option value="qfq">前复权</option><option value="raw">不复权</option><option value="hfq">后复权</option></select></label>
+        <label>主图 <select id="aikoOverlay"><option value="MA">MA 均线</option><option value="EMA">EMA 指数均线</option><option value="BOLL">BOLL 布林带</option><option value="none">纯 K 线</option></select></label>
+        <label>副图 <select id="aikoIndicator"><option value="MACD">MACD</option><option value="KDJ">KDJ</option><option value="RSI">RSI</option><option value="OBV">OBV</option><option value="WR">WR</option><option value="ATR">ATR</option><option value="DMI">DMI / ADX</option><option value="CCI">CCI</option><option value="none">仅成交量</option></select></label>
+      </div>
+      <div class="aiko-selects">
+        <label>起始 <input id="aikoDateStart" type="date"></label>
+        <label>结束 <input id="aikoDateEnd" type="date"></label>
+      </div>
+    </div>
+    <div id="aikoMovingAverages"></div>
+    <div class="kline-stage">
+      <p id="aikoKlineLegend" class="aiko-legend" aria-label="主图与副图指标"></p>
+      <div id="aikoKlineNavigation" hidden></div>
+      <div id="aikoChart" class="fund-chart aiko-plot" role="group" tabindex="0" aria-label="K 线图，可拖动和缩放，方向键可逐根查看" aria-describedby="aikoReadout"><div class="empty">正在加载 K 线…</div></div>
+      <p id="aikoReadout" class="aiko-readout"></p>
+    </div>
+    <p class="chart-note">1996-08-16 上市。历史包含 600732 重组前的交易记录，停牌期间没有 K 线。复权按价格比例调整。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="aikoChipTitle">
+    <div class="section-heading"><h3 id="aikoChipTitle">筹码分布估算</h3><span id="aikoChipStatus" role="status"></span></div>
+    <div id="aikoChipMetrics" class="portfolio-metrics aiko-metrics"></div>
+    <div id="aikoChips" class="fund-chart aiko-plot"><div class="empty">等待日线及流通数据…</div></div>
+    <p class="chart-note">使用最近 240 个交易日的前复权价格、成交量和当前流通股数估算。成交按当日价格区间分配，旧筹码按估算换手率衰减。红色为低于当日收盘价的成本区间，绿色为高于收盘价的区间。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="aikoFlowsTitle">
+    <div class="section-heading"><h3 id="aikoFlowsTitle">近期资金流向</h3><span id="aikoFlowsStatus" role="status">正在读取资金流向…</span></div>
+    <div class="portfolio-table-wrap" role="region" aria-label="最近十个交易日资金流向" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">日期</th><th scope="col">主力净额</th><th scope="col">超大单</th><th scope="col">大单</th><th scope="col">中单</th><th scope="col">小单</th></tr></thead>
+        <tbody id="aikoFlowsRows"></tbody>
+      </table>
+    </div>
+    <p class="chart-note">金额单位为亿元。按成交单体量分类，主力净额为大单及超大单合计。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="aikoReportTitle">
+    <div class="section-heading"><h3 id="aikoReportTitle">2026 年三季报</h3><span>披露于 <time datetime="2026-10-22">2026-10-22</time> · 金额单位为亿元</span></div>
+    <div class="portfolio-table-wrap" role="region" aria-label="财务数据" tabindex="0">
+      <table class="portfolio-table">
+        <thead><tr><th scope="col">指标</th><th scope="col">第三季度</th><th scope="col">前三季度累计</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">营业收入</th><td>52.89 <small>同比 +67.89%</small></td><td>144.72 <small>同比 +24.79%</small></td></tr>
+          <tr><th scope="row">归母净利润</th><td class="up">0.45</td><td class="down">−7.09</td></tr>
+          <tr><th scope="row">扣非归母净利润</th><td class="down">−0.25</td><td class="down">−8.76</td></tr>
+          <tr><th scope="row">经营现金流净额</th><td>3.96</td><td>19.47</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">2026 年上半年，ABC 组件占公司营收的 79%，组件海外销量占组件总销量的比例超过 55%。</p>
+  </section>
+</section>
+<!-- private-board:aiko:end -->
+<!-- private-board:competition:start -->
+<section id="competition" data-board-view class="board-view" aria-labelledby="competitionTitle" hidden>
+  <header class="board-section-title"><h2 id="competitionTitle">竞赛</h2><p>英伟达、微软与谷歌 A 类股</p></header>
+  <section class="compare-panel" aria-labelledby="competitionChartTitle">
+    <div class="section-heading"><h3 id="competitionChartTitle">三只股票走势</h3><span id="competitionStatus" role="status">正在读取历史收盘价…</span></div>
+    <div id="competitionLegend" class="competition-legend" aria-label="区间涨跌"></div>
+    <div id="competitionChart" class="fund-chart"><div class="empty">正在加载走势…</div></div>
+    <p id="competitionReadout" class="subtle competition-readout"></p>
+    <p class="chart-note">2026-10-29 常规收盘价统一设为 100。圆点为实际财报发布日（美东时间）。处于区间之前的两份财报在图左单独标出。</p>
+    <div id="competitionEarnings" class="competition-earnings" aria-label="财报发布与官方公告"></div>
+  </section>
+  <section class="daily-panel" aria-labelledby="competitionCorrelationTitle">
+    <div class="section-heading"><h3 id="competitionCorrelationTitle">两两相关系数</h3><span id="competitionSamples"></span></div>
+    <div id="competitionCorrelations" class="competition-corr"></div>
+    <p class="chart-note">使用三只股票共同交易日的收盘到收盘的日收益，计算皮尔逊相关系数。负值表示这段样本中涨跌倾向相反，正值表示倾向同向。价格以美元计，未计现金分红。</p>
+  </section>
+  <section class="daily-panel" aria-labelledby="competitionFinancialTitle">
+    <div class="section-heading">
+      <h3 id="competitionFinancialTitle">近三年季度财报</h3>
+      <span id="competitionFinancialStatus" role="status">正在读取财报…</span>
+    </div>
+    <div id="competitionFinancialButtons" class="competition-financial-buttons" role="group" aria-label="选择公司" hidden>
+      <button type="button" data-financial-stock="NVDA" aria-pressed="true"><b>英伟达</b><small></small><strong></strong><span></span></button>
+      <button type="button" data-financial-stock="MSFT" aria-pressed="false"><b>微软</b><small></small><strong></strong><span></span></button>
+      <button type="button" data-financial-stock="GOOGL" aria-pressed="false"><b>Alphabet</b><small></small><strong></strong><span></span></button>
+    </div>
+    <div id="competitionFinancialDetail" hidden>
+      <p class="chart-note">各公司按自己的财年列示。金额单位为亿美元，摊薄 EPS 为每股美元。</p>
+      <div class="competition-financial-scroll" role="region" aria-label="季度财报数据，可横向滚动" tabindex="0">
+        <table class="competition-financial-table">
+          <caption id="competitionFinancialCaption"></caption>
+          <thead><tr>
+            <th scope="col">财季 / 期末</th><th scope="col">营收</th><th scope="col">营收同比</th><th scope="col">毛利率</th>
+            <th scope="col">营业利润</th><th scope="col">营业利润率</th><th scope="col">净利润</th>
+            <th scope="col">摊薄 EPS</th><th scope="col">经营现金流</th>
+          </tr></thead>
+          <tbody id="competitionFinancialRows"></tbody>
+        </table>
+      </div>
+      <p class="chart-note">财务数据采用 GAAP 口径。部分单季数值由同一财年累计值相减得出，摊薄 EPS 取自披露。英伟达历史 EPS 已按 2024 年 1 股拆 10 股调整。</p>
+    </div>
+  </section>
+</section>
+<!-- private-board:competition:end -->
+<section id="sports" data-board-view class="board-view" aria-labelledby="sportsTitle" hidden>
+  <header class="board-section-title"><h2 id="sportsTitle">体育</h2></header>
+  <section class="sports-summary" aria-labelledby="sportsSummaryTitle">
+    <div>
+      <h3 id="sportsSummaryTitle">全站用户投注总盈亏</h3>
+      <p id="sportsSummaryStatus" role="status">正在统计已结算投注…</p>
+    </div>
+    <strong id="sportsNetPnl">—</strong>
+  </section>
+  <nav class="sports-hub" aria-label="选择体育项目">
+    <a class="sports-card" href="#football" data-board-requires="football">
+      <span class="sports-card-icon" aria-hidden="true">⚽</span>
+      <span><strong>足球</strong><small>五大联赛与欧冠 · 赛程、积分榜、胜平负竞猜</small></span>
+      <span class="sports-card-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="sports-card" href="#nba" data-board-requires="nba">
+      <span class="sports-card-icon" aria-hidden="true">🏀</span>
+      <span><strong>篮球</strong><small>NBA · 赛程、排行榜、胜负竞猜</small></span>
+      <span class="sports-card-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="sports-card" href="#f1" data-board-requires="f1">
+      <span class="sports-card-icon" aria-hidden="true">🏁</span>
+      <span><strong>F1 赛车</strong><small>赛历、积分榜、冠军竞猜</small></span>
+      <span class="sports-card-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+  <section class="sports-wager-feed" aria-labelledby="sportsWagerFeedTitle">
+    <header>
+      <h3 id="sportsWagerFeedTitle">投注动态</h3>
+      <button type="button" id="sportsFeedToggle" class="board-refresh" aria-controls="sportsFeedWindow" hidden>暂停滚动</button>
+    </header>
+    <p id="sportsFeedEmpty" class="subtle" role="status">正在读取最近投注…</p>
+    <div id="sportsFeedWindow" class="sports-feed-window" hidden>
+      <div id="sportsFeedTrack" class="sports-feed-track">
+        <ul id="sportsFeedList" class="sports-feed-list" aria-label="最近投注"></ul>
+        <ul id="sportsFeedCopy" class="sports-feed-list" aria-hidden="true"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="sports-follow" aria-labelledby="sportsFollowTitle">
+    <div class="section-heading">
+      <h3 id="sportsFollowTitle">投注盈亏排行榜</h3>
+      <span>按已结算净盈亏排序</span>
+    </div>
+    <p class="subtle" id="sportsFollowStatus" role="status">正在读取跟单列表…</p>
+    <ul id="sportsFollowList" hidden></ul>
+    <form id="sportsFollowForm" aria-labelledby="sportsFollowConfirmTitle" novalidate hidden>
+      <h4 id="sportsFollowConfirmTitle" tabindex="-1">确认跟单</h4>
+      <p id="sportsFollowMessage" class="subtle" role="status"></p>
+      <ul id="sportsFollowSelections" hidden></ul>
+      <div class="football-pick-confirm">
+        <label id="sportsFollowAmount" hidden>使用竞猜币 <input id="sportsFollowStake" type="number" min="1" step="0.01" inputmode="decimal" required></label>
+        <p id="sportsFollowPotential" class="subtle" aria-live="polite" hidden></p>
+        <button type="button" id="sportsFollowCancel" class="board-refresh">取消</button>
+        <button type="button" id="sportsFollowReview" class="board-refresh" hidden>重新核对</button>
+        <button type="submit" id="sportsFollowCommit" class="board-refresh" disabled hidden>确认跟单</button>
+      </div>
+    </form>
+  </section>
+</section>
+<!-- private-board:f1:start -->
+<section id="f1" data-board-view data-board-parent="sports" class="board-view" aria-labelledby="f1Title" hidden>
+  <header class="board-section-title sports-view-heading">
+    <h2 id="f1Title">F1 赛车</h2>
+    <a class="sports-back" href="#sports" data-board-requires="sports">← 返回体育</a>
+  </header>
+  <nav class="board-subnav" aria-label="F1 栏目">
+    <a href="#f1" data-board-sublink="f1">赛历与积分</a>
+    <a href="#f1-wagers" data-board-sublink="f1-wagers">冠军竞猜</a>
+  </nav>
+  <div data-board-pane="f1">
+  <p id="f1Status" class="subtle" role="status">正在读取 F1 数据…</p>
+  <div class="f1-grid">
+    <section class="daily-panel" aria-labelledby="f1NextTitle">
+      <div class="section-heading"><h3 id="f1NextTitle">下一站</h3></div>
+      <div id="f1Next"></div>
+    </section>
+    <section class="daily-panel" aria-labelledby="f1LatestTitle">
+      <div class="section-heading"><h3 id="f1LatestTitle">最近一站赛果</h3></div>
+      <div id="f1Latest"></div>
+    </section>
+  </div>
+  <section class="daily-panel" aria-labelledby="f1CalendarTitle">
+    <div class="section-heading"><h3 id="f1CalendarTitle">赛历</h3><span>已公布时刻为北京时间</span></div>
+    <div class="portfolio-table-wrap" role="region" aria-labelledby="f1CalendarTitle" tabindex="0">
+      <table class="portfolio-table f1-table" aria-labelledby="f1CalendarTitle">
+        <thead><tr><th scope="col">站次</th><th scope="col">大奖赛</th><th scope="col">正赛时间</th><th scope="col">状态</th></tr></thead>
+        <tbody id="f1Calendar"><tr><td colspan="4">正在读取赛历…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="f1-grid">
+    <section class="daily-panel" aria-labelledby="f1DriversTitle">
+      <div class="section-heading"><h3 id="f1DriversTitle">车手积分榜</h3><span id="f1DriverRound"></span></div>
+      <div class="portfolio-table-wrap" role="region" aria-labelledby="f1DriversTitle" tabindex="0">
+        <table class="portfolio-table f1-table" aria-labelledby="f1DriversTitle">
+          <thead><tr><th scope="col">名次</th><th scope="col">车手</th><th scope="col">积分</th><th scope="col">胜场</th></tr></thead>
+          <tbody id="f1Drivers"><tr><td colspan="4">正在读取车手积分…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="daily-panel" aria-labelledby="f1TeamsTitle">
+      <div class="section-heading"><h3 id="f1TeamsTitle">车队积分榜</h3><span id="f1TeamRound"></span></div>
+      <div class="portfolio-table-wrap" role="region" aria-labelledby="f1TeamsTitle" tabindex="0">
+        <table class="portfolio-table f1-table" aria-labelledby="f1TeamsTitle">
+          <thead><tr><th scope="col">名次</th><th scope="col">车队</th><th scope="col">积分</th><th scope="col">胜场</th></tr></thead>
+          <tbody id="f1Teams"><tr><td colspan="4">正在读取车队积分…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <p class="chart-note">数据来自 Jolpica F1，赛果与积分随数据源更新。</p>
+  </div>
+  <section id="f1-wagers" class="daily-panel" data-board-pane="f1-wagers" aria-labelledby="f1WagerTitle" hidden>
+    <div class="section-heading"><h3 id="f1WagerTitle">正赛冠军竞猜</h3><span id="f1WagerBalance"></span></div>
+    <div id="f1WagerRace"></div>
+    <p id="f1WagerStatus" class="subtle" role="status">正在读取下一站竞猜…</p>
+    <div id="f1WagerPool" class="portfolio-metric f1-wager-pool" hidden>
+      <span>本次奖池</span><strong id="f1WagerPoolAmount"></strong><span id="f1WagerEntrants"></span>
+    </div>
+    <form id="f1WagerForm" class="f1-wager-form" hidden>
+      <label>选择车手<select id="f1WagerDriver" required></select></label>
+      <label>投入竞猜币<input id="f1WagerStake" type="number" min="1" step="0.01" inputmode="decimal" required></label>
+      <button id="f1WagerSubmit" class="board-refresh" type="submit">确认竞猜</button>
+    </form>
+    <p id="f1WagerNotice" role="status"></p>
+    <p class="chart-note">排位赛结果同步后开放，正赛开始时封盘。每站可竞猜一次。奖池由本站投入的竞猜币组成，猜中者按投入占比分。无人猜中，或距正赛已满七天且数据源仍确认无赛果时，退回投入。</p>
+    <details id="f1MyWagers">
+      <summary>我的 F1 竞猜<span id="f1WagerCount"></span></summary>
+      <p id="f1WagerEmpty" class="subtle">暂无竞猜记录。</p>
+      <ul class="f1-wager-history" id="f1WagerHistory" hidden></ul>
+    </details>
+  </section>
+</section>
+<!-- private-board:f1:end -->
+<section id="nba" data-board-view data-board-parent="sports" data-client-script="/api/finance/nba-client?v=20261203-nba" class="board-view" aria-labelledby="nbaTitle" hidden>
+  <header class="board-section-title sports-view-heading">
+    <h2 id="nbaTitle">篮球 · NBA</h2>
+    <a class="sports-back" href="#sports" data-board-requires="sports">← 返回体育</a>
+  </header>
+  <nav class="board-subnav" aria-label="NBA 栏目">
+    <a href="#nba" data-board-sublink="nba">赛程</a>
+    <a href="#nba-standings" data-board-sublink="nba-standings">排行榜</a>
+    <a href="#nba-picks" data-board-sublink="nba-picks">胜负竞猜</a>
+  </nav>
+  <section class="daily-panel" data-board-pane="nba" aria-labelledby="nbaScheduleTitle">
+    <div class="section-heading">
+      <h3 id="nbaScheduleTitle">NBA 赛程</h3>
+      <div class="football-date-controls" role="group" aria-label="赛程日期（北京时间）">
+        <button type="button" id="nbaPrevious" class="board-refresh" aria-label="前一天">‹</button>
+        <input id="nbaDate" type="date" aria-label="选择赛程日期（北京时间）" required>
+        <button type="button" id="nbaNext" class="board-refresh" aria-label="后一天">›</button>
+        <button type="button" id="nbaToday" class="board-refresh">今天</button>
+      </div>
+    </div>
+    <p id="nbaScheduleStatus" class="subtle football-status" role="status">正在读取赛程…</p>
+    <ul id="nbaMatches" class="football-matches" aria-label="NBA 赛程列表" hidden></ul>
+  </section>
+  <section id="nba-standings" data-board-pane="nba-standings" class="daily-panel" aria-labelledby="nbaStandingsTitle" hidden>
+    <div class="section-heading">
+      <h3 id="nbaStandingsTitle">NBA 排行榜</h3>
+      <span id="nbaStandingsStatus" role="status">正在读取战绩…</span>
+    </div>
+    <div id="nbaConferences" class="range-buttons" role="group" aria-label="选择分区">
+      <button type="button" data-nba-conference="east" aria-pressed="true">东部</button>
+      <button type="button" data-nba-conference="west" aria-pressed="false">西部</button>
+    </div>
+    <div class="football-standings-scroll" role="region" aria-label="NBA 球队战绩" tabindex="0">
+      <table class="football-standings-table nba-standings-table" aria-labelledby="nbaStandingsTitle">
+        <thead><tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">胜</th><th scope="col">负</th><th scope="col">胜率</th><th scope="col">胜差</th></tr></thead>
+        <tbody id="nbaStandingsRows"></tbody>
+      </table>
+    </div>
+    <dialog id="nbaTeamDialog" class="football-fixtures-dialog" aria-labelledby="nbaTeamTitle">
+      <header class="football-fixtures-heading">
+        <div><p id="nbaTeamSeason" class="subtle"></p><h3 id="nbaTeamTitle" class="football-team-line"></h3></div>
+        <form method="dialog"><button type="submit" class="board-refresh" autofocus>关闭</button></form>
+      </header>
+      <div id="nbaTeamPhases" class="range-buttons" role="group" aria-label="选择球队比赛">
+        <button type="button" data-nba-phase="upcoming" aria-pressed="true">未来赛程</button>
+        <button type="button" data-nba-phase="recent" aria-pressed="false">最近赛果</button>
+      </div>
+      <p id="nbaTeamStatus" class="subtle football-status" role="status"></p>
+      <button id="nbaTeamRetry" type="button" class="board-refresh" hidden>重试</button>
+      <ul id="nbaTeamMatches" class="football-matches" aria-label="NBA 球队赛程" hidden></ul>
+    </dialog>
+  </section>
+  <section id="nba-picks" data-client-script="/api/finance/football-picks-client?v=20261207-sports-profit-follow" data-board-pane="nba-picks" class="daily-panel" aria-labelledby="nbaPickTitle" hidden>
+    <div class="section-heading">
+      <h3 id="nbaPickTitle">NBA 胜负竞猜</h3>
+      <div class="football-pick-actions">
+        <span>共享竞猜币 <strong id="nbaPickBalance">—</strong></span>
+        <button type="button" class="board-refresh" id="nbaPickOpenOrders" aria-controls="nbaPickRecords">我的订单</button>
+      </div>
+    </div>
+    <div class="football-toolbar">
+      <div class="football-date-controls" role="group" aria-label="选择竞猜赛程日期">
+        <button type="button" id="nbaPickPrevious" class="board-refresh" aria-label="前一天">‹</button>
+        <input id="nbaPickDate" type="date" aria-label="赛程日期（北京时间）" required>
+        <button type="button" id="nbaPickNext" class="board-refresh" aria-label="后一天">›</button>
+      </div>
+    </div>
+    <div class="range-buttons football-wager-modes" id="nbaPickModes" role="group" aria-label="投注方式">
+      <button type="button" data-wager-mode="single" aria-pressed="true">单场</button>
+      <button type="button" data-wager-mode="parlay" aria-pressed="false">串关</button>
+      <button type="button" id="nbaPickParlayJump" aria-controls="nbaPickConfirm" hidden>查看串关</button>
+    </div>
+    <p id="nbaPickStatus" class="subtle football-status" role="status">正在读取赛程和赔率…</p>
+    <div id="nbaPickRows" class="football-pick-cards"></div>
+    <div id="nbaPickConfirm" class="football-pick-confirm" role="group" aria-label="确认竞猜" hidden>
+      <p id="nbaPickConfirmText"></p>
+      <ul id="nbaPickParlayLegs" class="football-parlay-legs" hidden></ul>
+      <label for="nbaPickStake">使用竞猜币 <input id="nbaPickStake" type="number" min="1" step="0.01" inputmode="decimal" required></label>
+      <p id="nbaPickPotential" class="subtle" aria-live="polite"></p>
+      <button type="button" class="board-refresh" id="nbaPickCancel">取消</button>
+      <button type="button" class="board-refresh" id="nbaPickCommit">确认竞猜</button>
+    </div>
+    <p id="nbaPickMessage" class="subtle" role="status"></p>
+    <details id="nbaPickRecords" class="board-disclosure">
+      <summary>我的订单</summary>
+      <div id="nbaPickOrderFilters" class="range-buttons" role="group" aria-label="筛选订单状态">
+        <button type="button" data-order-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-order-filter="pending" aria-pressed="false">待结算</button>
+        <button type="button" data-order-filter="settled" aria-pressed="false">已结算</button>
+      </div>
+      <p id="nbaPickOrdersEmpty" class="subtle" role="status">正在读取订单…</p>
+      <ul id="nbaPickHistory" class="football-pick-history"></ul>
+      <button type="button" class="board-refresh" id="nbaPickMoreOrders" hidden>查看更多订单</button>
+    </details>
+    <p class="chart-note">串关可选 2 至 8 场未开赛的比赛。赔率相乘，全部猜中才返还，取消或无效的场次按 1 倍计。使用共享虚拟竞猜币，按包含加时的最终比分结算。</p>
+  </section>
+</section>
+<section id="football" data-board-view data-board-parent="sports" class="board-view" aria-labelledby="footballTitle" hidden>
+  <header class="board-section-title sports-view-heading">
+    <h2 id="footballTitle">足球 · 五大联赛与欧冠</h2>
+    <a class="sports-back" href="#sports" data-board-requires="sports">← 返回体育</a>
+  </header>
+  <nav class="board-subnav" aria-label="足球栏目">
+    <a href="#football" data-board-sublink="football">赛程</a>
+    <a href="#football-standings" data-board-sublink="football-standings">积分榜</a>
+    <a href="#epl-rankings" data-board-sublink="epl-rankings">英超榜单</a>
+    <a href="#football-picks" data-board-sublink="football-picks">胜平负竞猜</a>
+    <a href="#manchester-united" data-board-sublink="manchester-united">曼联</a>
+  </nav>
+  <section class="daily-panel" data-board-pane="football" aria-label="足球比赛">
+    <div class="football-toolbar">
+      <div class="football-date-controls" role="group" aria-label="赛程日期（北京时间）">
+        <button type="button" id="footballPrevious" class="board-refresh" aria-label="前一天">‹</button>
+        <input id="footballDate" type="date" aria-label="选择日期（北京时间）" required>
+        <button type="button" id="footballNext" class="board-refresh" aria-label="后一天">›</button>
+        <button type="button" id="footballToday" class="board-refresh">今天</button>
+      </div>
+      <div id="footballLeagues" class="range-buttons" role="group" aria-label="筛选联赛">
+        <button type="button" data-football-league="all" aria-pressed="true">全部</button>
+        <button type="button" data-football-league="700" aria-pressed="false">英超</button>
+        <button type="button" data-football-league="740" aria-pressed="false">西甲</button>
+        <button type="button" data-football-league="730" aria-pressed="false">意甲</button>
+        <button type="button" data-football-league="720" aria-pressed="false">德甲</button>
+        <button type="button" data-football-league="710" aria-pressed="false">法甲</button>
+        <button type="button" data-football-league="775" aria-pressed="false">欧冠</button>
+      </div>
+    </div>
+    <p id="footballStatus" class="subtle football-status" role="status"></p>
+    <ul id="footballMatches" class="football-matches" aria-label="赛程列表" hidden></ul>
+    <p class="chart-note football-source">北京时间</p>
+  </section>
+  <section id="football-standings" data-board-pane="football-standings" class="daily-panel" aria-labelledby="footballStandingsTitle" hidden>
+    <div class="section-heading">
+      <h3 id="footballStandingsTitle">英超积分榜</h3>
+      <span id="footballStandingsStatus" role="status">正在读取积分榜…</span>
+    </div>
+    <div id="footballStandingsLeagues" class="range-buttons" role="group" aria-label="选择积分榜联赛">
+      <button type="button" data-standing-league="700" aria-pressed="true">英超</button>
+      <button type="button" data-standing-league="740" aria-pressed="false">西甲</button>
+      <button type="button" data-standing-league="730" aria-pressed="false">意甲</button>
+      <button type="button" data-standing-league="720" aria-pressed="false">德甲</button>
+      <button type="button" data-standing-league="710" aria-pressed="false">法甲</button>
+      <button type="button" data-standing-league="775" aria-pressed="false">欧冠</button>
+    </div>
+    <div id="footballStandingsTable" class="football-standings-scroll" role="region" aria-label="积分榜排名，可横向滚动" tabindex="0" hidden>
+      <table class="football-standings-table" aria-labelledby="footballStandingsTitle">
+        <thead><tr>
+          <th scope="col">排名</th><th scope="col">球队</th><th scope="col">积分</th><th scope="col">场次</th>
+          <th scope="col">胜</th><th scope="col">平</th><th scope="col">负</th>
+          <th scope="col">进球</th><th scope="col">失球</th><th scope="col">净胜球</th>
+        </tr></thead>
+        <tbody id="footballStandingsRows"></tbody>
+      </table>
+    </div>
+    <p id="footballStandingsNote" class="chart-note football-source">按联赛常规名额标注。额外欧冠名额以欧足联最终公布为准。</p>
+    <dialog id="footballTeamFixtures" class="football-fixtures-dialog" aria-labelledby="footballTeamFixturesTitle">
+      <header class="football-fixtures-heading">
+        <div>
+          <p id="footballTeamFixturesLeague" class="subtle"></p>
+          <h3 id="footballTeamFixturesTitle" class="football-team-line"></h3>
+        </div>
+        <form method="dialog"><button type="submit" class="board-refresh" autofocus>关闭</button></form>
+      </header>
+      <div id="footballTeamFixturesSteps" class="range-buttons" role="group" aria-label="球队比赛">
+        <button type="button" data-fixture-phase="upcoming" aria-pressed="true">接下来</button>
+        <button type="button" data-fixture-phase="recent" aria-pressed="false">近期赛果</button>
+      </div>
+      <p id="footballTeamFixturesStatus" class="subtle football-status" role="status"></p>
+      <button id="footballTeamFixturesRetry" type="button" class="board-refresh" hidden>重试</button>
+      <ul id="footballTeamFixturesMatches" class="football-matches" aria-label="球队赛程" hidden></ul>
+    </dialog>
+  </section>
+  <section id="epl-rankings" data-board-pane="epl-rankings" class="daily-panel" aria-labelledby="eplRankingsTitle" hidden>
+    <div class="section-heading"><h3 id="eplRankingsTitle">英超榜单</h3></div>
+    <div class="football-toolbar">
+      <div id="eplRankingScopes" class="range-buttons" role="group" aria-label="榜单类型">
+        <button type="button" data-epl-scope="person" aria-pressed="true">球员榜</button>
+        <button type="button" data-epl-scope="team" aria-pressed="false">球队榜</button>
+      </div>
+      <label class="epl-metric-label" for="eplRankingMetric">指标
+        <select id="eplRankingMetric" disabled><option value="goals">射手榜</option></select>
+      </label>
+    </div>
+    <p id="eplRankingStatus" class="subtle football-status" role="status">正在读取英超榜单…</p>
+    <div id="eplRankingTable" class="football-standings-scroll" role="region" aria-label="英超排名" tabindex="0" hidden>
+      <table class="football-standings-table epl-ranking-table" aria-labelledby="eplRankingsTitle">
+        <thead><tr>
+          <th scope="col">排名</th><th scope="col" id="eplRankingName">球员</th>
+          <th scope="col" id="eplRankingTeam">球队</th><th scope="col" id="eplRankingValue">进球</th>
+        </tr></thead>
+        <tbody id="eplRankingRows"></tbody>
+      </table>
+    </div>
+    <button id="eplRankingMore" type="button" class="board-refresh" hidden>展开全部</button>
+  </section>
+  <section id="football-picks" data-client-script="/api/finance/football-picks-client?v=20261207-sports-profit-follow" data-board-pane="football-picks" class="daily-panel" aria-labelledby="footballPickTitle" hidden>
+    <div class="section-heading">
+      <h3 id="footballPickTitle">胜平负竞猜</h3>
+      <div class="football-pick-actions">
+        <span>共享竞猜币 <strong id="footballPickBalance">—</strong></span>
+        <button type="button" class="board-refresh" id="footballPickOpenOrders" aria-controls="footballPickRecords">我的订单</button>
+      </div>
+    </div>
+    <div class="football-toolbar">
+      <div class="football-date-controls" role="group" aria-label="选择竞猜赛程日期">
+        <button type="button" id="footballPickPrevious" class="board-refresh" aria-label="前一天">‹</button>
+        <input id="footballPickDate" type="date" aria-label="赛程日期（北京时间）" required>
+        <button type="button" id="footballPickNext" class="board-refresh" aria-label="后一天">›</button>
+      </div>
+      <div id="footballPickLeagues" class="range-buttons" role="group" aria-label="选择竞猜联赛">
+        <button type="button" data-pick-league="all" aria-pressed="true">全部</button>
+        <button type="button" data-pick-league="700" aria-pressed="false">英超</button>
+        <button type="button" data-pick-league="740" aria-pressed="false">西甲</button>
+        <button type="button" data-pick-league="730" aria-pressed="false">意甲</button>
+        <button type="button" data-pick-league="720" aria-pressed="false">德甲</button>
+        <button type="button" data-pick-league="710" aria-pressed="false">法甲</button>
+        <button type="button" data-pick-league="775" aria-pressed="false">欧冠</button>
+      </div>
+    </div>
+    <div class="range-buttons football-wager-modes" id="footballPickModes" role="group" aria-label="投注方式">
+      <button type="button" data-wager-mode="single" aria-pressed="true">单场</button>
+      <button type="button" data-wager-mode="parlay" aria-pressed="false">串关</button>
+      <button type="button" id="footballPickParlayJump" aria-controls="footballPickConfirm" hidden>查看串关</button>
+    </div>
+    <p id="footballPickStatus" class="subtle football-status" role="status">正在读取赛程和赔率…</p>
+    <div id="footballPickRows" class="football-pick-cards"></div>
+    <div id="footballPickConfirm" class="football-pick-confirm" role="group" aria-label="确认竞猜" hidden>
+      <p id="footballPickConfirmText"></p>
+      <ul id="footballPickParlayLegs" class="football-parlay-legs" hidden></ul>
+      <label for="footballPickStake">使用竞猜币 <input id="footballPickStake" type="number" min="1" step="0.01" inputmode="decimal" required></label>
+      <p id="footballPickPotential" class="subtle" aria-live="polite"></p>
+      <button type="button" class="board-refresh" id="footballPickCancel">取消</button>
+      <button type="button" class="board-refresh" id="footballPickCommit">确认竞猜</button>
+    </div>
+    <p id="footballPickMessage" class="subtle" role="status"></p>
+    <details id="footballPickRecords" class="board-disclosure">
+      <summary>我的订单</summary>
+      <div id="footballPickOrderFilters" class="range-buttons" role="group" aria-label="筛选订单状态">
+        <button type="button" data-order-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-order-filter="pending" aria-pressed="false">待结算</button>
+        <button type="button" data-order-filter="settled" aria-pressed="false">已结算</button>
+      </div>
+      <p id="footballPickOrdersEmpty" class="subtle" role="status">正在读取订单…</p>
+      <ul id="footballPickHistory" class="football-pick-history"></ul>
+      <button type="button" class="board-refresh" id="footballPickMoreOrders" hidden>查看更多订单</button>
+    </details>
+    <details id="footballPickLegacy" class="board-disclosure" hidden>
+      <summary>此前的浏览器记录</summary><ul id="footballPickLegacyHistory" class="football-pick-history"></ul>
+    </details>
+    <p class="chart-note">串关可选 2 至 8 场未开球的比赛，赔率相乘，全部猜中才返还。取消或无效的场次按 1 倍计。按常规 90 分钟及补时的比分结算，使用站内竞猜币。</p>
+  </section>
+  <section id="manchester-united" data-board-pane="manchester-united" aria-labelledby="unitedTitle" hidden>
+    <header class="united-hero">
+      <img src="/api/finance/football-manchester-united/crest" width="82" height="82" loading="lazy" decoding="async" alt="曼联队徽">
+      <h3 id="unitedTitle">曼联天下第一</h3>
+    </header>
+    <section class="daily-panel united-standings" aria-labelledby="unitedLeagueTitle">
+      <div class="section-heading"><h3 id="unitedLeagueTitle">英超表现</h3><span id="unitedLeagueStatus" role="status">正在读取排名…</span></div>
+      <dl id="unitedStats" class="united-stats" hidden>
+        <div><dt>英超排名</dt><dd id="unitedRank"></dd></div>
+        <div><dt>积分</dt><dd id="unitedPoints"></dd></div>
+        <div><dt>净胜球</dt><dd id="unitedGoalDiff"></dd></div>
+      </dl>
+    </section>
+    <div class="united-fixtures">
+      <section class="daily-panel" aria-labelledby="unitedUpcomingTitle">
+        <div class="section-heading"><h3 id="unitedUpcomingTitle">接下来</h3></div>
+        <p class="subtle united-match-status" id="unitedUpcomingStatus" role="status">正在读取赛程…</p>
+        <ul class="football-matches" id="unitedUpcoming" aria-labelledby="unitedUpcomingTitle" hidden></ul>
+      </section>
+      <section class="daily-panel" aria-labelledby="unitedRecentTitle">
+        <div class="section-heading"><h3 id="unitedRecentTitle">近期赛果</h3></div>
+        <p class="subtle united-match-status" id="unitedRecentStatus" role="status">正在读取赛果…</p>
+        <ul class="football-matches" id="unitedRecent" aria-labelledby="unitedRecentTitle" hidden></ul>
+      </section>
+    </div>
+    <p class="chart-note football-source">英超赛程 · 北京时间</p>
+  </section>
+</section>
+<section id="watch" data-board-view class="board-view" aria-labelledby="watchTitle" hidden>
+  <header class="board-section-title"><h2 id="watchTitle">自选</h2><p>支持沪深北股票、场内基金和公募基金。</p></header>
+  <section class="watch-panel" aria-labelledby="watchHeading"><div class="section-heading"><div><h3 id="watchHeading">我的自选</h3><p class="subtle">自选列表保存在当前设备。</p></div><span id="watchCount"></span></div>
+<div class="tabs" role="group" aria-label="行情类型"><button type="button" aria-pressed="true" data-kind="stock">股票 / 场内基金</button><button type="button" aria-pressed="false" data-kind="fund">公募基金</button></div>
+<form id="addForm" class="add-form">
+  <label for="code" id="codeLabel">股票或场内基金的名称或代码</label>
+  <div class="query-row">
+    <input id="code" name="code" type="search" maxlength="64" autocomplete="off" aria-describedby="codeHint" placeholder="例如 贵州茅台 或 600519">
+    <button id="addButton" type="submit">搜索</button>
+  </div>
+  <p id="codeHint" class="subtle">可搜简称。输入完整代码可直接加入。</p>
+</form>
+<ul id="watchSearchResults" class="watch-search-results" aria-label="自选搜索结果" hidden></ul>
+<p id="message" class="message" role="status"></p><div id="watchlist" class="watchlist"></div></section>
+</section>
+<section id="predictions" data-board-view class="board-view" aria-labelledby="marketPredictionsTitle" hidden>
+  <header class="board-section-title"><h2 id="marketPredictionsTitle">A 股涨跌竞猜</h2><p>预测上证综指（000001）在所示交易日收涨还是收跌。</p></header>
+  <div class="prediction-layout">
+    <section class="prediction-card" aria-labelledby="predictionTodayTitle">
+      <div class="prediction-heading"><h3 id="predictionTodayTitle">涨跌竞猜</h3><time id="predictionDate"></time></div>
+      <p id="predictionWalletBalance" class="prediction-note" hidden></p>
+      <div id="predictionPool" class="prediction-pool" hidden>
+        <span>本轮奖池</span><strong id="predictionPoolCoins"></strong><span>竞猜币</span>
+      </div>
+      <p id="predictionWindow" role="status">正在读取竞猜状态…</p>
+      <p id="predictionResult" class="prediction-result" hidden></p>
+      <form id="predictionForm" hidden>
+        <div class="prediction-picks" role="group" aria-label="选择涨跌方向">
+          <button type="submit" name="direction" value="up" aria-pressed="false"><span aria-hidden="true">↑</span> 看涨</button>
+          <button type="submit" name="direction" value="down" aria-pressed="false"><span aria-hidden="true">↓</span> 看跌</button>
+        </div>
+        <p class="prediction-note">截止前可改选。参与后，金融用户名和你的选择会向其他已登录用户展示。</p>
+      </form>
+      <button type="button" id="predictionLogin" class="board-refresh" hidden>登录参与</button>
+      <p id="predictionMessage" class="prediction-message" role="status"></p>
+      <p id="predictionLatest" class="prediction-note" hidden></p>
+      <p id="predictionPayout" class="prediction-payout" hidden></p>
+    </section>
+    <section class="prediction-card" aria-labelledby="predictionRankTitle">
+      <div class="prediction-heading"><h3 id="predictionRankTitle">A 股竞猜奖励榜</h3></div>
+      <p class="prediction-note">每个交易日的奖池为当期参与人数 × 2,000 竞猜币，由猜中的用户平分。平盘或无人猜中时，奖池作废。竞猜币是站内积分。</p>
+      <p id="predictionRankEmpty" class="prediction-rank-empty">正在加载排行榜…</p>
+      <div id="predictionRankTable" hidden>
+        <table class="prediction-rank">
+          <thead><tr><th scope="col">排名</th><th scope="col">用户</th><th scope="col">累计奖励</th><th scope="col">猜中 / 已结算</th><th scope="col">命中率</th></tr></thead>
+          <tbody id="predictionRankRows"></tbody>
+        </table>
+      </div>
+      <p id="predictionMyRank" class="prediction-note" hidden></p>
+    </section>
+    <section class="prediction-card prediction-community" aria-labelledby="predictionCommunityTitle">
+      <div class="prediction-heading">
+        <h3 id="predictionCommunityTitle">全站竞猜</h3>
+        <div class="prediction-round-nav" id="predictionCommunityNav" hidden>
+          <button type="button" id="predictionCommunityPrev" class="board-refresh" aria-label="查看更早交易日">← 上一日</button>
+          <select id="predictionCommunityRound" aria-label="查看竞猜轮次"></select>
+          <button type="button" id="predictionCommunityNext" class="board-refresh" aria-label="查看更新交易日">下一日 →</button>
+        </div>
+      </div>
+      <p id="predictionCommunityEmpty" class="prediction-note">正在读取全站选择…</p>
+      <div id="predictionCommunityCounts" class="prediction-community-counts" hidden>
+        <div class="prediction-community-side prediction-community-up">
+          <h4>看涨 <strong id="predictionCommunityUp">0</strong> 人<span id="predictionCommunityUpShare" hidden></span></h4>
+          <ul id="predictionCommunityUpList" aria-label="看涨用户" hidden></ul>
+        </div>
+        <div class="prediction-community-side prediction-community-down">
+          <h4>看跌 <strong id="predictionCommunityDown">0</strong> 人<span id="predictionCommunityDownShare" hidden></span></h4>
+          <ul id="predictionCommunityDownList" aria-label="看跌用户" hidden></ul>
+        </div>
+      </div>
+      <button type="button" id="predictionCommunityLogin" class="board-refresh" hidden>登录查看用户选择</button>
+    </section>
+  </div>
+</section>
+<section id="coin-leaderboard" data-board-view class="board-view" aria-labelledby="coinLeaderboardTitle" hidden>
+  <header class="board-section-title"><h2 id="coinLeaderboardTitle">竞猜币排行榜</h2><p>竞猜币总额含待结算投注的本金，结算后按实际返还更新。</p></header>
+  <section class="daily-panel" aria-label="竞猜币总额排名">
+    <p id="coinLeaderboardStatus" class="subtle" role="status">正在读取排行榜…</p>
+    <div id="coinLeaderboardTable" class="portfolio-table-wrap" role="region" aria-label="竞猜币排行榜" tabindex="0" hidden>
+      <table class="portfolio-table tabular">
+        <thead><tr><th scope="col">名次</th><th scope="col" class="coin-leaderboard-user"><span>用户</span></th><th scope="col">竞猜币总额</th></tr></thead>
+        <tbody id="coinLeaderboardRows"></tbody>
+      </table>
+    </div>
+  </section>
+</section>
+<section id="simulation" data-board-view class="board-view" aria-label="模拟交易" hidden>
+  <!-- private-competition-navigation -->
+  <div id="simPaperMount"></div>
+  <!-- private-competition-view -->
+</section>
+<template id="simBoardTemplate">
+<section aria-labelledby="simTradingTitle" hidden>
+  <div class="sim-heading">
+    <header class="board-section-title"><h2 id="simTradingTitle">A 股模拟大赛</h2><p>每周一轮，每季从 100 万元虚拟资金开始。</p></header>
+    <p id="simTradingStatus" class="subtle" role="status">正在读取比赛状态…</p>
+  </div>
+  <section id="simTradingSummary" class="sim-trading-summary" aria-label="我的账户与操作" hidden>
+    <dl class="sim-summary-values">
+      <div><dt>个人排名</dt><dd id="simSummaryRank">—</dd></div>
+      <div><dt>可用资金</dt><dd id="simSummaryCash">—</dd></div>
+    </dl>
+    <nav class="sim-shortcuts" aria-label="模拟大赛快捷入口">
+      <button type="button" class="board-refresh" data-sim-jump="simOrderTitle">交易</button>
+      <button type="button" class="board-refresh" data-sim-jump="simPendingTitle">挂单<span id="simPendingCount" hidden></span></button>
+      <button type="button" class="board-refresh" data-sim-jump="simRankTitle">榜单</button>
+    </nav>
+  </section>
+  <section id="simTradingJoin" class="daily-panel" hidden>
+    <h3>报名参赛</h3>
+    <p>领取 100 万元虚拟资金，模拟买卖沪深北 A 股、境内场内 ETF、港股和美股正股。参赛者可在排行榜查看你的当前持仓。</p>
+    <button type="button" class="board-refresh" id="simTradingJoinButton">报名并领取资金</button>
+  </section>
+  <div id="simTradingAccount" hidden>
+    <section class="daily-panel" aria-labelledby="simAssetsTitle">
+      <div class="section-heading"><h3 id="simAssetsTitle">我的账户</h3><span id="simOwnRank"></span></div>
+      <div class="portfolio-metrics sim-metrics" id="simTradingMetrics"></div>
+    </section>
+    <section class="daily-panel" aria-labelledby="simOrderTitle">
+      <div class="section-heading"><h3 id="simOrderTitle" tabindex="-1">模拟买卖</h3></div>
+      <div class="sim-watch">
+        <h4 id="simWatchTitle">自选证券</h4>
+        <ul id="simWatchList" aria-labelledby="simWatchTitle" hidden></ul>
+        <p id="simWatchEmpty" class="subtle">查到正股或境内 ETF 后点「加入自选」。</p>
+        <p id="simWatchStatus" class="subtle" role="status"></p>
+      </div>
+      <form id="simSearchForm" class="sim-controls">
+        <label for="simStockSearch">A 股及场内 ETF、港美正股 <input id="simStockSearch" type="search" maxlength="32" required placeholder="英伟达、AAPL、00700、600519" autocomplete="off"></label>
+        <button type="submit" class="board-refresh">查行情</button>
+      </form>
+      <p id="simSearchStatus" class="subtle" role="status"></p>
+      <ul id="simSearchResults" class="watch-search-results" hidden></ul>
+      <div id="simQuotePanel" class="sim-quote" hidden>
+        <div id="simStockQuote"></div>
+        <button id="simWatchToggle" type="button" class="board-refresh">加入自选</button>
+      </div>
+      <section id="simPriceChart" aria-labelledby="simPriceChartTitle" hidden>
+        <div class="section-heading"><h4 id="simPriceChartTitle">价格走势</h4><span id="simPriceChartStatus" role="status"></span></div>
+        <div id="simChartModes" class="range-buttons" role="group" aria-label="选择走势图或筹码分布">
+          <button type="button" data-sim-chart="tape" aria-pressed="true">分时</button>
+          <button type="button" data-sim-chart="five" aria-pressed="false">5 日</button>
+          <button type="button" data-sim-chart="day" aria-pressed="false">日 K</button>
+          <button type="button" data-sim-chart="week" aria-pressed="false">周 K</button>
+          <button type="button" data-sim-chart="month" aria-pressed="false">月 K</button>
+          <button type="button" data-sim-chart="chips" aria-pressed="false">筹码</button>
+        </div>
+        <div id="simChartAdjustmentControl" class="sim-controls" hidden>
+          <label>复权 <select id="simChartAdjustment"><option value="qfq" selected>前复权</option><option value="hfq">后复权</option><option value="raw">不复权</option></select></label>
+        </div>
+        <div id="simMovingAverages" hidden></div>
+        <div class="kline-stage">
+          <p id="simChartLegend" class="chart-note"></p>
+          <div id="simKlineNavigation" hidden></div>
+          <div id="simChartPlot" class="fund-chart" role="group" tabindex="0" aria-label="价格与成交量图，可用左右方向键切换数据点" aria-describedby="simChartReadout"></div>
+          <p id="simChartReadout" class="chart-note"></p>
+        </div>
+        <div id="simChipPanel" hidden>
+          <div id="simChipMetrics" class="portfolio-metrics sim-metrics" hidden></div>
+          <div id="simChipPlot" class="fund-chart" hidden></div>
+          <p id="simChipStatus" class="chart-note" role="status"></p>
+        </div>
+      </section>
+      <form id="simOrderForm" class="sim-controls sim-order-form" hidden>
+        <label for="simOrderSide">方向 <select id="simOrderSide"><option value="buy">买入</option><option value="sell">卖出</option></select></label>
+        <label for="simOrderDuration">有效期 <select id="simOrderDuration"><option value="day">当日挂单</option><option value="immediate">立即成交，余量撤销</option></select></label>
+        <div class="sim-order-field">
+          <label for="simOrderLimit"><span id="simOrderCurrency">限价（元）</span> <input id="simOrderLimit" type="number" min="0.01" step="0.01" aria-describedby="simOrderLimitHelp" required></label>
+          <div class="sim-presets"><button type="button" data-price="bestBid" aria-label="买一">买一</button><button type="button" data-price="price" aria-label="现价">现价</button><button type="button" data-price="bestAsk" aria-label="卖一">卖一</button></div>
+          <small id="simOrderLimitHelp" class="sim-order-hint"></small>
+        </div>
+        <div class="sim-order-field">
+          <label for="simOrderQuantity"><span id="simOrderUnit">数量</span><input id="simOrderQuantity" type="number" min="1" step="1" aria-describedby="simOrderQuantityHelp" required></label>
+          <div class="sim-presets"><button type="button" data-portion="25" aria-label="25% 仓位">¼</button><button type="button" data-portion="50" aria-label="50% 仓位">½</button><button type="button" data-portion="75" aria-label="75% 仓位">¾</button><button type="button" data-portion="100" aria-label="100% 仓位">全仓</button></div>
+          <small id="simOrderQuantityHelp" class="sim-order-hint"></small>
+        </div>
+        <div class="sim-order-amount">
+          <span id="simOrderAmountLabel">预计买入金额（不含费用）</span>
+          <output id="simOrderAmount" for="simOrderLimit simOrderQuantity" aria-labelledby="simOrderAmountLabel">—</output>
+          <small class="sim-order-hint" id="simOrderConversion" hidden></small>
+        </div>
+        <button type="submit" class="board-refresh sim-order-submit" id="simOrderSubmit">提交模拟委托</button>
+      </form>
+      <p id="simOrderState" class="subtle" role="status"></p>
+      <p class="chart-note">A 股和场内 ETF 按五档盘口撮合，14:57 到期。港股按最新成交价模拟撮合，16:00 到期，半日市 12:00 到期。美股按美东时间交易，夜盘为交易日前一晚 21:00–次日 04:00，盘前 04:00–09:30、常规盘 09:30–16:00、盘后 16:00–20:00。挂单只在当前时段有效。</p>
+    </section>
+    <section class="daily-panel" aria-labelledby="simPendingTitle">
+      <div class="section-heading"><h3 id="simPendingTitle" tabindex="-1">挂单中</h3><span id="simFrozenCash" hidden></span></div>
+      <p id="simCancelStatus" class="subtle" role="status" hidden></p>
+      <div class="portfolio-table-wrap" role="region" aria-label="当前挂单" tabindex="0">
+        <table class="portfolio-table tabular sim-pending-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col">证券</th><th scope="col">方向</th><th scope="col">限价</th><th scope="col">已成交</th><th scope="col">剩余</th><th scope="col">时间</th><th scope="col">操作</th></tr></thead><tbody id="simPendingRows" role="rowgroup"></tbody></table>
+      </div>
+    </section>
+    <section class="daily-panel" aria-labelledby="simHoldingsTitle">
+      <div class="section-heading"><h3 id="simHoldingsTitle">我的持仓</h3></div>
+      <div class="portfolio-table-wrap" role="region" aria-label="模拟持仓列表" tabindex="0">
+        <table class="portfolio-table tabular"><thead><tr><th scope="col">证券</th><th scope="col">持有数量</th><th scope="col">可卖</th><th scope="col">成本价</th><th scope="col">最新价</th><th scope="col">持仓盈亏</th><th scope="col">操作</th></tr></thead><tbody id="simHoldingsRows"></tbody></table>
+      </div>
+    </section>
+    <section class="daily-panel" aria-labelledby="simHistoryTitle">
+      <div class="section-heading"><h3 id="simHistoryTitle">最近 50 笔委托</h3></div>
+      <div class="portfolio-table-wrap" role="region" aria-label="模拟交易流水" tabindex="0">
+        <table class="portfolio-table"><thead><tr><th scope="col">时间</th><th scope="col">证券</th><th scope="col">方向</th><th scope="col">成交 / 委托</th><th scope="col">成交均价</th><th scope="col">成交金额</th><th scope="col">费用</th><th scope="col">结果</th></tr></thead><tbody id="simHistoryRows"></tbody></table>
+      </div>
+    </section>
+  </div>
+  <section class="daily-panel" aria-labelledby="simRankTitle">
+    <div class="section-heading"><h3 id="simRankTitle" tabindex="-1">本赛季排行榜</h3><span id="simRankSummary">按本季收益率排名</span></div>
+    <div class="portfolio-table-wrap" role="region" aria-labelledby="simRankTitle" tabindex="0">
+      <table class="portfolio-table"><thead><tr><th scope="col">名次</th><th scope="col">参赛者</th><th scope="col">总资产</th><th scope="col">累计收益率</th></tr></thead><tbody id="simRankRows"></tbody></table>
+    </div>
+  </section>
+  <section id="simOtherPortfolio" class="daily-panel" aria-labelledby="simOtherTitle" hidden>
+    <div class="section-heading"><h3 id="simOtherTitle" tabindex="-1">参赛者持仓</h3><button id="simOtherClose" class="board-refresh" type="button">收起</button></div>
+    <p id="simOtherStatus" class="subtle" role="status"></p>
+    <p id="simOtherPnl" class="subtle" hidden>持仓浮动盈亏合计 <strong id="simOtherPnlValue"></strong></p>
+    <div class="portfolio-table-wrap" id="simOtherTable" role="region" aria-label="参赛者当前持仓" tabindex="0" hidden>
+      <table class="portfolio-table"><thead><tr><th scope="col">证券</th><th scope="col">持有数量</th><th scope="col">最新价</th><th scope="col">持仓市值</th><th scope="col">浮动盈亏</th><th scope="col">占总资产</th></tr></thead><tbody id="simOtherRows"></tbody></table>
+    </div>
+  </section>
+  <details id="simArchive" class="daily-panel board-disclosure" hidden>
+    <summary>历史赛季</summary>
+    <div class="sim-controls">
+      <label for="simArchiveSelect">选择赛季 <select id="simArchiveSelect"></select></label>
+    </div>
+    <p id="simArchiveStatus" class="subtle" role="status"></p>
+    <div class="portfolio-table-wrap" id="simArchiveBoard" role="region" aria-label="历史赛季榜单" tabindex="0" hidden>
+      <table class="portfolio-table"><thead><tr><th scope="col">名次</th><th scope="col">参赛者</th><th scope="col">期末资产</th><th scope="col">赛季收益率</th></tr></thead><tbody id="simArchiveRankRows"></tbody></table>
+    </div>
+    <div id="simArchivePersonal" hidden>
+      <h3>我在该赛季的最近 50 笔委托</h3>
+      <div class="portfolio-table-wrap" role="region" aria-label="历史赛季个人委托" tabindex="0">
+        <table class="portfolio-table"><thead><tr><th scope="col">时间</th><th scope="col">证券</th><th scope="col">方向</th><th scope="col">成交 / 委托</th><th scope="col">成交均价</th><th scope="col">成交金额</th><th scope="col">费用</th><th scope="col">结果</th></tr></thead><tbody id="simArchiveOrderRows"></tbody></table>
+      </div>
+    </div>
+  </details>
+  <details class="daily-panel board-disclosure"><summary>交易与计分规则</summary>
+    <ul class="sim-rules">
+      <li>北京时间每周一 00:00 开启新赛季，至周日结束。报名后自动续赛，下一季恢复为 100 万元虚拟资金并清空持仓。历史成绩按上一季内最后可取得的实际收盘价结算。</li>
+      <li>A 股连续竞价模拟时段为交易日 09:30–11:30、13:00–14:57（北京时间）。当日买入下个交易日才能卖出，卖出资金可继续买入。</li>
+      <li>沪深主板和创业板按 100 股整数倍申报，科创板 200 股起，北交所 100 股起。科创板、北交所可按 1 股增加。卖出按各板块零股规则处理。</li>
+      <li>场内 ETF 以 100 份为一手，最小报价变动为 0.001 元。境内股票 ETF 按 T+1，已确认可日内回转的跨境、债券、货币及商品 ETF 按 T+0。ETF 只计模拟佣金。</li>
+      <li>A 股和场内 ETF 委托须满足当日涨跌停价与连续竞价价格范围。行情或停牌状态无法确认时暂停撮合。</li>
+      <li>A 股模拟佣金万分之三、最低 5 元，双向收取过户费 0.001%，卖出收取印花税 0.05%。人民币金额按分计算。</li>
+      <li>港股按香港交易日 09:30–12:00、13:00–16:00 模拟连续交易，半日市只开上午。港元普通股可当日买卖，按个股每手股数整手委托，单笔最多 3,000 手。暂不模拟碎股、竞价及独立交收账户。</li>
+      <li>港股增强限价以最新成交价为参考，最多跨 9 档，每个报价每方向模拟成交上限为 100 手且不超过当日累计成交量。按委托时汇率折人民币，成本、费用、资产及排名均以人民币计。</li>
+      <li>港股买卖双向按委托累计成交额计费。印花税 0.1% 向上取整到港元，交易费 0.00565%，证监会和会财局征费分别为 0.0027% 和 0.00015%，交收费 0.0042%。模拟佣金万分之三，最低 5 港元。</li>
+      <li>美股仅支持正股，按美东交易日模拟，提前收市日常规盘 13:00 结束、盘后 17:00 结束。1 股起、限价精确到 0.01 美元，可当日买卖。每笔最多 10 万股，常规盘每次报价每方向最多撮合 1,000 股，不超过当日累计成交量。夜盘从美东交易日前一晚 21:00 至当日 04:00，计入该交易日。夜盘使用纳斯达克分时数据。夜盘、盘前、盘后使用延长时段最新报价，每次报价每方向模拟上限 100 股。延长时段报价超过 90 秒时暂停撮合。夜盘可先挂限价单，报价恢复后按限价撮合。</li>
+      <li>按委托时美元兑人民币汇率锁定成交金额，双向模拟佣金为人民币成交额的 0.03%，最低 0.01 元。持仓按最新可用汇率估值。美股图表和成交点用美东时间，委托记录用北京时间。盘后可用最近 7 小时内的汇率。周榜在北京时间周六 09:20 后结算，美股优先采用最后一个交易日的盘后末价。</li>
+      <li>总资产包括资金余额（含冻结资金）和持仓市值。行情暂缺时采用上次可用报价，并标记估算。本赛场使用虚拟资金，撮合范围为连续竞价。</li>
+    </ul>
+  </details>
+</section>
+</template>
+
+
+<footer class="board-footer"><span>行情与净值以各栏标注的时间为准。</span><span>历史回测按指定假设计算。</span></footer>
+  </div>
+</main>
+<dialog id="financeAuth" class="finance-auth" aria-labelledby="financeAuthTitle">
+  <div class="finance-auth-heading">
+    <h2 id="financeAuthTitle" tabindex="-1">我的账号</h2>
+  </div>
+  <div>
+    <p class="finance-auth-session">登录账号 <strong id="financeAuthUsername"></strong></p>
+    <div class="finance-appearance">
+      <span>深色模式</span>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="切换深色主题（当前：浅色）" data-finance-theme-toggle>
+        <span class="theme-switch-track" aria-hidden="true">
+          <span class="theme-switch-icon theme-switch-sun">☀</span>
+          <span class="theme-switch-icon theme-switch-moon">☾</span>
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
+    </div>
+    <form id="financeProfileForm">
+      <div class="finance-profile-photo">
+        <span class="finance-avatar finance-profile-avatar" id="financeProfileAvatar" aria-hidden="true"><img alt="" hidden><span></span></span>
+        <div class="finance-profile-photo-actions">
+          <label class="finance-auth-field">选择头像
+            <input type="file" id="financeProfileFile" accept="image/*">
+          </label>
+          <button type="button" id="financeProfileRemove" class="finance-profile-remove" hidden>移除头像</button>
+        </div>
+      </div>
+      <label class="finance-auth-field">显示名字
+        <input name="displayName" id="financeProfileName" autocomplete="nickname" maxlength="60" aria-describedby="financeProfileHint">
+      </label>
+      <p class="finance-auth-hint" id="financeProfileHint">最多 30 个字，留空时显示登录账号。</p>
+      <button type="submit" id="financeProfileSave" class="finance-auth-primary">保存资料</button>
+      <p class="finance-profile-status" id="financeProfileStatus" role="status"></p>
+    </form>
+    <a id="financeAdminFromAccount" class="finance-auth-secondary finance-admin-account-link" href="/finance-admin" hidden>管理金融账号</a>
+    <button type="button" id="financeAuthLogout" class="finance-auth-secondary">退出登录</button>
+  </div>
+  <p class="finance-auth-error" id="financeAuthError" role="alert"></p>
+  <button type="button" id="financeAuthContinue" class="finance-auth-continue">返回看板</button>
+</dialog>
+<template id="klineNavigationTemplate">
+  <div class="kline-toolbar">
+    <div class="kline-actions" role="group" aria-label="K 线缩放">
+      <button type="button" class="board-refresh" data-kline-action="in" aria-label="放大 K 线">＋</button>
+      <button type="button" class="board-refresh" data-kline-action="out" aria-label="缩小 K 线">−</button>
+      <button type="button" class="board-refresh" data-kline-action="reset">重置视图</button>
+      <button type="button" class="board-refresh" data-kline-fullscreen aria-pressed="false">全屏</button>
+    </div>
+    <output class="kline-visible-range"></output>
+    <span class="kline-gesture-hint">拖动平移 · 滚轮或双指缩放</span>
+    <p class="kline-gesture-message" data-kline-message role="status"></p>
+  </div>
+</template>
+<template id="movingAverageTemplate">
+  <div class="moving-average-controls">
+    <form class="moving-average-form" novalidate>
+      <label>均线（交易日） <input type="text" inputmode="numeric" autocomplete="off" placeholder="如 250"></label>
+      <button type="submit" class="board-refresh">添加</button>
+    </form>
+    <div class="moving-average-series" role="group" aria-label="已添加的均线"></div>
+    <p class="moving-average-message" role="status"></p>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,12 @@
+data/
+market-data/
+node_modules/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.log
+.DS_Store
+coverage/

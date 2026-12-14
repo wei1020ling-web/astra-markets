@@ -1,0 +1,44 @@
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 12px 0;
+}
+.sim-controls[hidden] { display: none; }
+.sim-controls label {
+  display: grid;
+  gap: 6px;
+  color: var(--board-muted);
+  font-size: .85rem;
+}
+.sim-controls :is(input, select) {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--board-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--board-ink);
+  font: inherit;
+}
+.sim-controls input[type="number"] { width: 8rem; }
+.sim-controls input[type="search"] { width: min(18rem, 100%); }
+.sim-quote {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--board-line);
+  border-radius: 10px;
+  background: var(--board-paper);
+}
+.sim-quote p { margin: .4rem 0 0; font-size: .83rem; }
+.sim-quote > div:nth-child(2) { margin-top: .4rem; }
+.sim-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sim-metrics .portfolio-metric strong { overflow-wrap: anywhere; font-size: clamp(1rem, 2.4vw, 1.55rem); }
+.sim-rules { line-height: 1.65; }
+.sim-rules li + li { margin-top: .4rem; }
+#simTradingStatus { margin-top: -5px; }
+#simSearchStatus:empty, #simOrderState:empty { display: none; }
+@media (max-width: 700px) {
+  .sim-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

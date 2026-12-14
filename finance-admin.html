@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152733"><script src="/finance?asset=finance-theme.js&amp;v=16dd61b9780cddabc3aa7f02c4c04a8d3e18f93e8f4cb57f8ed9a68b3a2e9c33"></script>
+  <title>管理后台 · Astra Markets</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='2' y1='2' x2='34' y2='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23194250'/%3E%3Cstop offset='50%25' stop-color='%230f2934'/%3E%3Cstop offset='100%25' stop-color='%2308151d'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='2' y1='1' x2='34' y2='35' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23d2fbf0' stop-opacity='.65'/%3E%3Cstop offset='100%25' stop-color='%23f3d586' stop-opacity='.52'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='9' y1='23' x2='26' y2='13' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231cb58d'/%3E%3Cstop offset='60%25' stop-color='%2360efc8'/%3E%3Cstop offset='100%25' stop-color='%23e3fff6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='34' height='34' rx='9' fill='url(%23b)' stroke='url(%23r)' stroke-width='1.1'/%3E%3Cpath d='M8.8 27L15.65 9.25C16.05 8.2 17.45 8.2 17.85 9.25L24.7 27H21.2L16.75 14.85L12.3 27H8.8Z' fill='%23eefaf6'/%3E%3Cpath d='M9.4 22.85C14.1 22.85 18.8 20.5 25.4 13.7' fill='none' stroke='%230b1f29' stroke-width='4.2' stroke-linecap='round' opacity='.78'/%3E%3Cpath d='M9.1 22.95C13.7 22.45 18.5 19.65 25.1 13.05L26.25 14.35C19.6 21.1 14.4 23.7 9.45 23.65C8.85 23.62 8.65 23.02 9.1 22.95Z' fill='url(%23a)'/%3E%3Cpath d='M26.75 8.7L27.6 11.45L30.35 12.3L27.6 13.15L26.75 15.9L25.9 13.15L23.15 12.3L25.9 11.45Z' fill='%23f9df94'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/finance.css?v=1baf018a1c8c54ff4085e17a65a5499dd3129debdb3eb6df746ab45c3fef7ec6">
+  <link rel="stylesheet" href="/finance-auth.css?v=3c53b74437a235a451a94451aad0619be740ec0fe418b2ae73902d69c5187637">
+  <script defer src="/finance-auth.js?v=955e9166cc054cac441cb57242a8ab92933a89ddbc083ef5ce0bb350a11be1f0"></script>
+<link rel="stylesheet" href="/finance?asset=finance-theme.css&amp;v=b96857df60fdf29f3f91729a5311354e75e36905e13dd4a364ee85db25447892">
+</head>
+<body class="finance-dashboard finance-admin-page">
+  <header class="board-header">
+    <div class="board-header-inner finance-admin-header">
+      <a class="board-account-button finance-admin-entry" href="/finance"><span aria-hidden="true">←</span> 返回看板</a>
+      <span class="board-brand"><span class="board-brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="amBg" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#194250"/><stop offset="50%" stop-color="#0f2934"/><stop offset="100%" stop-color="#08151d"/></linearGradient><radialGradient id="amGl" cx="26.5" cy="9.5" r="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4ee8bf" stop-opacity=".38"/><stop offset="55%" stop-color="#1b8e78" stop-opacity=".1"/><stop offset="100%" stop-color="#08151d" stop-opacity="0"/></radialGradient><linearGradient id="amRm" x1="2" y1="1" x2="34" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d2fbf0" stop-opacity=".65"/><stop offset="48%" stop-color="#3cc4a0" stop-opacity=".28"/><stop offset="100%" stop-color="#f3d586" stop-opacity=".52"/></linearGradient><linearGradient id="amPl" x1="16.8" y1="8.2" x2="16.8" y2="27.2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff"/><stop offset="70%" stop-color="#dcf5ee"/><stop offset="100%" stop-color="#b5ded3"/></linearGradient><linearGradient id="amRb" x1="8.5" y1="23.2" x2="26.5" y2="12.6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1cb58d"/><stop offset="58%" stop-color="#60efc8"/><stop offset="100%" stop-color="#e3fff6"/></linearGradient><linearGradient id="amSt" x1="23.5" y1="8.5" x2="30.5" y2="15.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="55%" stop-color="#f9df94"/><stop offset="100%" stop-color="#e6b84f"/></linearGradient></defs><rect x="1" y="1" width="34" height="34" rx="9" fill="url(#amBg)"/><rect x="1" y="1" width="34" height="34" rx="9" fill="url(#amGl)"/><rect x="1" y="1" width="34" height="34" rx="9" stroke="url(#amRm)" stroke-width="1"/><path d="M8.8 27L15.65 9.25C16.05 8.2 17.45 8.2 17.85 9.25L24.7 27H21.2L16.75 14.85L12.3 27H8.8Z" fill="url(#amPl)"/><path d="M9.4 22.85C14.1 22.85 18.8 20.5 25.4 13.7" stroke="#0b1f29" stroke-width="4.2" stroke-linecap="round" opacity=".78"/><path d="M9.1 22.95C13.7 22.45 18.5 19.65 25.1 13.05L26.25 14.35C19.6 21.1 14.4 23.7 9.45 23.65C8.85 23.62 8.65 23.02 9.1 22.95Z" fill="url(#amRb)"/><path d="M26.75 8.7L27.6 11.45L30.35 12.3L27.6 13.15L26.75 15.9L25.9 13.15L23.15 12.3L25.9 11.45Z" fill="url(#amSt)"/></svg></span><span lang="en">Astra Markets</span></span>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="切换深色主题（当前：浅色）" data-finance-theme-toggle>
+        <span class="theme-switch-track" aria-hidden="true">
+          <span class="theme-switch-icon theme-switch-sun">☀</span>
+          <span class="theme-switch-icon theme-switch-moon">☾</span>
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+  <main id="financeAdmin" class="finance-admin-main">
+    <header class="finance-admin-heading">
+      <h1>管理后台</h1>
+      <button type="button" id="financeAdminRefresh" class="board-refresh">刷新</button>
+    </header>
+    <p id="financeAdminOverviewStatus" class="finance-profile-status" role="status">正在读取后台数据…</p>
+    <div id="financeAdminData" hidden>
+      <dl class="finance-admin-stats">
+        <div><dt>当前在线</dt><dd id="financeAdminOnlineCount"></dd></div>
+        <div><dt>金融账号</dt><dd id="financeAdminTotalAccounts"></dd></div>
+        <div><dt>今日新注册</dt><dd id="financeAdminRegisteredToday"></dd></div>
+        <div><dt>模拟盘本周成交人数</dt><dd id="financeAdminPaperTraded"></dd></div>
+        <div><dt>模拟大赛本周成交人数</dt><dd id="financeAdminCompetitionTraded"></dd></div>
+        <div><dt>体育竞猜待结算</dt><dd id="financeAdminPendingWagers"></dd></div>
+        <div><dt>体育竞猜已结算</dt><dd id="financeAdminSettledWagers"></dd></div>
+      </dl>
+      <section class="finance-admin-presence" aria-labelledby="financeAdminPresenceTitle">
+        <header>
+          <h2 id="financeAdminPresenceTitle">同时在线人数</h2>
+          <div class="range-buttons" role="group" aria-label="在线人数时间范围">
+            <button type="button" data-presence-hours="1" aria-pressed="false">近 1 小时</button>
+            <button type="button" data-presence-hours="24" aria-pressed="true">近 24 小时</button>
+            <button type="button" data-presence-hours="72" aria-pressed="false">近 3 天</button>
+            <button type="button" data-presence-hours="168" aria-pressed="false">近 7 天</button>
+            <button type="button" data-presence-hours="720" aria-pressed="false">近 30 天</button>
+          </div>
+        </header>
+        <p class="finance-admin-presence-note">每 15 秒统计一次过去 2 分钟内活跃的 Astra Markets 账号，同一账号只计一次。近 24 小时保留 15 秒明细，超过 24 小时至 30 天保留每 5 分钟峰值。时间为北京时间。</p>
+        <p id="financeAdminPresenceSummary" class="finance-admin-presence-summary"></p>
+        <canvas id="financeAdminPresenceChart" role="img" aria-label="同时在线人数折线图" aria-describedby="financeAdminPresenceSummary" hidden></canvas>
+      </section>
+      <section class="finance-admin-load" aria-labelledby="financeAdminLoadTitle">
+        <h2 id="financeAdminLoadTitle">服务器负荷</h2>
+        <dl class="finance-admin-stats">
+          <div><dt>服务器 CPU</dt><dd id="financeAdminCpu">—</dd><small id="financeAdminCpuLoad"></small></div>
+          <div><dt>服务器内存</dt><dd id="financeAdminMemory">—</dd><small id="financeAdminMemorySize"></small></div>
+          <div><dt>数据盘</dt><dd id="financeAdminDisk">—</dd><small id="financeAdminDiskSize"></small></div>
+          <div><dt>网站服务连续运行</dt><dd id="financeAdminUptime">—</dd><small id="financeAdminServiceRss"></small></div>
+        </dl>
+      </section>
+      <details class="finance-release-notes" id="financeReleaseNotes">
+        <summary>版本更新日志</summary>
+        <p id="financeReleaseStatus" class="finance-profile-status" role="status" hidden></p>
+        <div id="financeReleaseEntries"></div>
+        <button id="financeReleaseMore" class="board-refresh" type="button" hidden>查看更早版本</button>
+      </details>
+      <section class="finance-admin-access" aria-labelledby="financeAdminAccessTitle">
+        <h2 id="financeAdminAccessTitle">看板权限</h2>
+        <form id="financeAdminAccessForm">
+          <label class="finance-admin-access-account">选择账号
+            <select id="financeAdminAccessAccount" required></select>
+          </label>
+          <fieldset id="financeAdminAccessFields">
+            <legend>可访问的功能</legend>
+            <div id="financeAdminAccessBoards" class="finance-admin-access-options"></div>
+          </fieldset>
+          <button class="board-refresh" type="submit" id="financeAdminAccessSave" disabled>保存权限</button>
+          <p id="financeAdminAccessStatus" class="finance-profile-status" role="status"></p>
+        </form>
+      </section>
+      <div class="finance-admin-lists">
+        <section aria-labelledby="financeAdminCompetitionTitle">
+          <h2 id="financeAdminCompetitionTitle">模拟大赛名单</h2>
+          <p id="financeAdminCompetitionMembers" class="finance-auth-hint"></p>
+          <form id="financeAdminCompetitionForm" class="finance-admin-roster-form">
+            <label>移出账号<input name="removeUsername" required maxlength="30" autocomplete="off"></label>
+            <label>加入账号<input name="addUsername" required maxlength="30" autocomplete="off"></label>
+            <button class="board-refresh" type="submit">更换参赛账号</button>
+            <p id="financeAdminCompetitionStatus" class="finance-profile-status" role="status"></p>
+          </form>
+          <form id="financeAdminEnrollForm" class="finance-admin-roster-form">
+            <label>补录报名账号<input name="username" required maxlength="30" autocomplete="off"></label>
+            <button class="board-refresh" type="submit">报名当前赛季</button>
+            <p id="financeAdminEnrollStatus" class="finance-profile-status" role="status"></p>
+          </form>
+        </section>
+        <section aria-labelledby="financeAdminOnlineTitle">
+          <h2 id="financeAdminOnlineTitle">当前在线账号</h2>
+          <p class="finance-auth-hint">过去 2 分钟内活跃，时间为北京时间。</p>
+          <ul id="financeAdminOnlineUsers" class="finance-admin-accounts"></ul>
+          <p id="financeAdminOnlineEmpty" class="finance-auth-hint" hidden>当前没有在线账号。</p>
+        </section>
+        <section class="finance-admin-accounts-section" aria-labelledby="financeAdminAccountsTitle">
+          <h2 id="financeAdminAccountsTitle">账号管理</h2>
+          <p class="finance-auth-hint">点击任意账号可展开查看每次登录记录、全部投注项目及折叠的登录密码。</p>
+          <p id="financeAdminStatus" class="finance-profile-status" role="status"></p>
+          <ul id="financeAdminAccounts" class="finance-admin-accounts"></ul>
+          <p id="financeAdminAccountsEmpty" class="finance-auth-hint" hidden>暂无其他账号。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

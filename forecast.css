@@ -1,0 +1,20 @@
+.forecast-results {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-results :is(th, td) {
+  text-align: left;
+}
+
+.forecast-results thead th { color: var(--board-muted); }
+.forecast-results td:last-child { font-weight: 650; }
+.forecast-results small { color: var(--board-muted); font-weight: 400; }
+.forecast-correct { color: #117457; }
+.forecast-incorrect { color: #b62f35; }
+#forecastResultsStatus:empty { display: none; }
+
+@media (max-width: 650px) {
+  .forecast-results :is(th, td) { padding-inline: 5px; }
+}

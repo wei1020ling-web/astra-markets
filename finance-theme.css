@@ -1,0 +1,664 @@
+.finance-appearance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: .88rem;
+}
+.finance-appearance select {
+  min-height: 44px;
+  min-width: 7.5rem;
+  padding: 6px 10px;
+  border: 1px solid var(--board-line, #bfd0d5);
+  border-radius: 8px;
+  background: var(--board-paper, #fff);
+  color: inherit;
+  font: inherit;
+}
+.finance-appearance select:focus-visible { outline: 2px solid var(--board-accent, #08796e); outline-offset: 2px; }
+
+/* 主页 / 登录页 / 管理后台 浅色-深色滑动动效开关（关=浅色，开=深色） */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+.theme-switch:focus-visible {
+  outline: 2px solid var(--board-accent, #2ea79a);
+  outline-offset: 2px;
+}
+.theme-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 52px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #d9e4e8;
+  border: 1px solid #b5c7ce;
+  box-shadow: inset 0 1px 2px rgba(15, 31, 41, 0.14);
+  transition: background-color .26s ease, border-color .26s ease, box-shadow .26s ease;
+}
+.theme-switch-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .26s ease;
+}
+.theme-switch-sun {
+  color: #b45309;
+  opacity: .95;
+}
+.theme-switch-moon {
+  color: #5b7282;
+  opacity: .48;
+}
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 28, 38, 0.28);
+  transform: translateX(0);
+  transition: transform .3s cubic-bezier(.34, 1.45, .64, 1), background-color .24s ease, box-shadow .24s ease;
+}
+.theme-switch[aria-checked="true"] .theme-switch-track {
+  background: #145b57;
+  border-color: #2f9e92;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+}
+.theme-switch[aria-checked="true"] .theme-switch-thumb {
+  transform: translateX(24px);
+  background: #e9fbf8;
+  box-shadow: 0 1px 6px rgba(20, 184, 166, 0.45);
+}
+.theme-switch[aria-checked="true"] .theme-switch-sun {
+  opacity: .45;
+  color: #9dc8c3;
+}
+.theme-switch[aria-checked="true"] .theme-switch-moon {
+  opacity: 1;
+  color: #fef08a;
+}
+/* 顶栏深色背景上的轨道适配（主页 & 管理后台顶栏） */
+.board-header .theme-switch {
+  min-height: 36px;
+  padding: 4px 2px;
+}
+.board-header .theme-switch-track {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.board-header .theme-switch-sun {
+  color: #fde68a;
+}
+.board-header .theme-switch-moon {
+  color: rgba(255, 255, 255, 0.65);
+}
+.board-header .theme-switch[aria-checked="true"] .theme-switch-track {
+  background: #0f6b64;
+  border-color: #5eead4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-track,
+  .theme-switch-thumb,
+  .theme-switch-icon {
+    transition: none;
+  }
+}
+
+:root[data-finance-theme="light"] { color-scheme: light; }
+:root[data-finance-theme="dark"] {
+  color-scheme: dark;
+  --night-ground: #101820;
+  --night-panel: #18252e;
+  --night-raised: #21323e;
+  --night-hover: #293e4c;
+  --night-edge: #3b4d5a;
+  --night-ink: #e8f0f5;
+  --night-muted: #bccbd6;
+  --night-accent: #8ed8c5;
+  --night-selection: #24403e;
+  --night-up: #ff969a;
+  --night-down: #79d6ad;
+  --night-info: #9cc9ff;
+  --night-warn: #f7c77c;
+  --night-up-bg: #38232c;
+  --night-up-edge: #5c3947;
+  --night-down-bg: #1d3533;
+  --night-down-edge: #315954;
+  --night-info-bg: #1e3145;
+  --night-info-edge: #365678;
+  --night-warn-bg: #3a2f1c;
+  --night-warn-edge: #68532c;
+  --night-valuation: #68d0c2;
+  --night-index: #f5b47a;
+  --sim-equity-one: #6dd6b8;
+  --sim-equity-two: #8caff8;
+  --sim-equity-three: #efa667;
+  --sim-equity-four: #ed9ed9;
+  background: var(--night-ground);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] body {
+  background: var(--night-ground);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(.finance-dashboard, .finance-login-page) {
+  --board-ink: var(--night-ink);
+  --board-muted: var(--night-muted);
+  --board-line: var(--night-edge);
+  --board-paper: var(--night-panel);
+  --board-wash: var(--night-raised);
+  --board-accent: var(--night-accent);
+  --board-accent-pale: var(--night-selection);
+  background: var(--night-ground);
+  color: var(--board-ink);
+}
+[data-finance-theme="dark"] :is(.board-header, .finance-top) { background: #0d141b; }
+[data-finance-theme="dark"] :focus-visible { outline-color: var(--night-accent); }
+
+/* 一级容器面板 */
+[data-finance-theme="dark"] :is(
+  .board-nav, .board-subnav a, .board-skip,
+  .daily-panel, .valuation-panel, .compare-panel, .portfolio-panel, .compound-panel, .watch-panel,
+  .board-indices, .index-card, .fx, .daily-card, .compare-card, .board-market-card,
+  .quotes-table, .prediction-card, .estimate-card,
+  .finance-auth, .finance-admin-access, .finance-download-menu ul,
+  .macro-card, .macro-compare, .macro-guide, .us-panel, .us-card,
+  .football-fixtures-dialog, .kline-fullscreen, .sports-card,
+  .full-rate-summary > div
+) {
+  background: var(--night-panel);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+
+/* 二级浮起卡片、按钮芯片与子区块 */
+[data-finance-theme="dark"] :is(
+  .portfolio-metric, .valuation-card, .valuation-grid > div, .us-valuation-card,
+  .drawdown-card, .board-disclosure, .macro-index-card, .us-detail,
+  .finance-auth-secondary, .finance-auth-continue, .finance-auth-modes,
+  .watch-search-results, .watch-search-results button, .finance-admin-access-options label,
+  .board-online, .board-online:not([hidden]), .moving-average-series button, .series-options label,
+  .fund-income-totals > div, .estimate-numbers > div, .estimate-hours, .prediction-pool,
+  .fund-spread-summary > div, .board-refresh, .refresh, .remove,
+  .strategy-leaders button, .strategy-trade-detail button, .strategy-extra-cards > summary,
+  .presidential-series label:has(input:not(:checked)),
+  .market-jump a, .macro-badge, .macro-entry,
+  .us-toolbar button, .us-options button
+) {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(
+  .board-refresh, .refresh, .remove,
+  .strategy-leaders button, .strategy-trade-detail button, .strategy-extra-cards > summary,
+  .market-jump a, .finance-auth-secondary, .finance-auth-continue,
+  .us-toolbar button, .us-options button
+):is(:hover, :focus-visible) {
+  background: var(--night-hover);
+  border-color: var(--night-accent);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .board-online::before { background: var(--night-down); }
+[data-finance-theme="dark"] .turnover-cycle meter::-webkit-meter-bar { background: var(--night-ground); }
+
+/* 次要说明与辅助文字（统一高对比 --night-muted） */
+[data-finance-theme="dark"] :is(
+  .board-nav a, .board-nav-icon, .board-subnav a, .market-list-columns, .subtle, footer,
+  .finance-intro > p:last-of-type, .quotes-table td[data-label]::before,
+  .compare-code, .compare-numbers small, .compare-card p, .compare-value-label,
+  .chart-readout > div > span:last-child, .portfolio-readout > div > span:last-child,
+  .portfolio-weights, .drawdown-card span,
+  .daily-date, .daily-label, .daily-cumulative, .daily-table small,
+  .daily-table td small.daily-original-date, .daily-table td:first-child small,
+  .valuation-toolbar, .valuation-price small, .valuation-source,
+  .chart-note, .code, .time, .section-heading > span, .empty,
+  .portfolio-metric > span, .portfolio-table th, .quotes-table th, .daily-table th,
+  .finance-auth-hint, .finance-auth-heading p, .finance-auth-session, .finance-auth-field,
+  .finance-auth-modes button, .finance-download-version, .finance-download section p,
+  .finance-admin-stats dt, .finance-admin-load small, .finance-admin-accounts time, .finance-release-entry time,
+  .eyebrow, .portfolio-panel .eyebrow,
+  .macro-note, .macro-source, .macro-unit, .macro-meta, .macro-intro > p:not(.eyebrow),
+  .macro-guide p, .macro-actions span, .macro-entry small, .macro-index-card small, .macro-readout,
+  .us-note, .us-toolbar, .us-card small, .us-detail, .us-detail small,
+  .fund-income-totals :is(span, small), .fund-income-amount, .fund-income-amount span,
+  .estimate-numbers :is(span, small), .estimate-table small, .estimate-hours, .estimate-total, .series-options legend
+) { color: var(--night-muted); }
+[data-finance-theme="dark"] :is(
+  .range-buttons button:not([aria-pressed="true"]), .board-view .tabs button,
+  .chart-toolbar label, .portfolio-controls label,
+  .state-team-flow-controls .state-team-benchmark, .state-team-benchmark,
+  .valuation-grid :is(span, small), .us-valuation-current span
+) { color: var(--night-muted); }
+[data-finance-theme="dark"] .finance-dashboard .board-view .neutral { color: var(--night-muted); }
+[data-finance-theme="dark"] .board-view .tabs button:is([aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--night-accent);
+  border-color: var(--night-accent);
+}
+
+/* 主要前景文字 */
+[data-finance-theme="dark"] :is(
+  .portfolio-metric > strong, .portfolio-table button, .portfolio-table td, .portfolio-weights > b,
+  .finance-download-menu a, .macro-name, .macro-value, .macro-meta b, .macro-readout b,
+  .us-card strong, .portfolio-controls output, .fund-spread-summary strong
+) { color: var(--night-ink); }
+
+/* 涨跌与告警语义色 */
+[data-finance-theme="dark"] :is(
+  .board-view .up, .daily-card .daily-cumulative.up, .daily-table small.up,
+  .quotes-table .up, .macro-value.up, .us-card .up,
+  .finance-auth-error, .quote-error, .message, .macro-error, .forecast-incorrect
+) { color: var(--night-up); }
+[data-finance-theme="dark"] :is(
+  .board-view .down, .daily-card .daily-cumulative.down, .daily-table small.down,
+  .quotes-table .down, .macro-value.down, .us-card .down,
+  .nasdaq-quota-table [data-quota-status="open"], .forecast-correct
+) { color: var(--night-down); }
+[data-finance-theme="dark"] :is(
+  .nasdaq-quota-table [data-quota-status="limited"], .moving-average-message
+) { color: var(--night-warn); }
+
+/* 选中态 / 激活态按钮与行 */
+[data-finance-theme="dark"] :is(
+  .board-nav [aria-current], .board-nav [aria-current]:hover,
+  .board-subnav [aria-current], .board-subnav [aria-current]:hover,
+  .board-index-views button[aria-pressed="true"],
+  .range-buttons button[aria-pressed="true"], .sim-shortcuts button:first-child,
+  .watch-search-results button:hover, .watch-search-results button:focus-visible,
+  .finance-download-menu li a:hover, .finance-download-menu li a:focus-visible,
+  .finance-auth-modes button[aria-pressed="true"],
+  .competition-financial-buttons button[aria-pressed="true"],
+  .portfolio-table button[aria-pressed="true"]
+) {
+  background: var(--night-selection);
+  color: var(--night-accent);
+  border-color: var(--night-accent);
+}
+[data-finance-theme="dark"] .market-list-toolbar .board-index-views button[aria-pressed="true"] {
+  color: var(--night-accent);
+}
+[data-finance-theme="dark"] :is(
+  .board-nav a:hover:not([aria-current]),
+  .board-subnav a:hover:not([aria-current]),
+  .portfolio-table button:hover:not([aria-pressed="true"])
+) {
+  background: var(--night-hover);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(
+  .sim-shortcuts button:first-child, .board-nav [aria-current] .board-nav-icon, .board-disclosure summary,
+  .board-destination > span, .market-zone:target > .market-zone-title,
+  .finance-profile-status, .finance-profile-remove, .finance-admin-stats dd,
+  .finance-download-back, .finance-download section a, .finance-install-options:target h2,
+  .sports-card-arrow, .sports-back, .sports-feed-sport,
+  .football-result small[data-state="live"], .football-fixture-link,
+  .estimate-card summary, .estimate-toggle, .prediction-payout, .prediction-rank td:nth-child(3),
+  .macro-badge, .macro-entry strong, .macro-entry > span
+) { color: var(--night-accent); }
+[data-finance-theme="dark"] .football-fixture-link span { text-decoration-color: var(--night-accent); }
+
+/* 每日涨跌竞猜与社区分布 */
+[data-finance-theme="dark"] :is(.prediction-rank tr[data-own], .prediction-community-side) { background: var(--night-raised); }
+[data-finance-theme="dark"] .prediction-community-up {
+  background: var(--night-up-bg);
+  border-color: var(--night-up-edge);
+  color: var(--night-up);
+}
+[data-finance-theme="dark"] .prediction-community-down {
+  background: var(--night-down-bg);
+  border-color: var(--night-down-edge);
+  color: var(--night-down);
+}
+[data-finance-theme="dark"] :is(.ratio-turn--high, .united-hero h3) { color: var(--night-up); }
+[data-finance-theme="dark"] .prediction-picks button {
+  --choice-bg: var(--night-raised);
+  --choice-line: var(--night-edge);
+  color: var(--choice-text);
+}
+[data-finance-theme="dark"] .prediction-picks [value="up"] { --choice-text: var(--night-up); }
+[data-finance-theme="dark"] .prediction-picks [value="down"] { --choice-text: var(--night-down); }
+[data-finance-theme="dark"] .prediction-picks button[aria-pressed="true"] { color: var(--night-ground); }
+[data-finance-theme="dark"] .ratio-turn--low { color: var(--night-info); }
+
+/* 足球五大联赛 / 欧冠 / NBA 积分榜分区与体育徽章高对比适配 */
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="champions"],
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="round-of-16"] {
+  --zone-bg: #1c362e;
+  --zone-color: #7ee2b8;
+}
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="champions-qualifying"],
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="knockout-playoff"] {
+  --zone-bg: #1e3145;
+  --zone-color: #9cc9ff;
+}
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="relegation-playoff"] {
+  --zone-bg: #3a2f1c;
+  --zone-color: #f7c77c;
+}
+[data-finance-theme="dark"] .football-standings-table tbody tr[data-zone="relegation"] {
+  --zone-bg: #3b222a;
+  --zone-color: #ff969a;
+}
+[data-finance-theme="dark"] .nba-standings-table tbody tr[data-nba-zone="playoffs"] { background: #1c362e; }
+[data-finance-theme="dark"] .nba-standings-table tbody tr[data-nba-zone="play-in"] { background: #1e3145; }
+[data-finance-theme="dark"] .united-hero {
+  background: linear-gradient(112deg, #38222a, #272130);
+  border-color: var(--night-up-edge);
+}
+[data-finance-theme="dark"] .football-order-result [data-order-state="pending"] {
+  background: var(--night-warn-bg);
+  color: var(--night-warn);
+}
+[data-finance-theme="dark"] .football-order-result [data-order-state="settled"] {
+  background: var(--night-down-bg);
+  color: var(--night-down);
+}
+
+/* A 股历史涨跌日历深色模式高对比度适配 */
+[data-finance-theme="dark"] .ashare-calendar-weekdays { color: var(--night-muted); }
+[data-finance-theme="dark"] :is(.ashare-calendar-months button, .ashare-calendar-days button) {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] :is(.ashare-calendar-months button span, .ashare-calendar-days button span) {
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(.ashare-calendar-months button, .ashare-calendar-days button):hover {
+  border-color: var(--night-muted);
+  filter: brightness(1.1);
+}
+[data-finance-theme="dark"] .ashare-calendar-days button.up {
+  background: var(--night-up-bg);
+  border-color: var(--night-up-edge);
+  color: var(--night-up);
+}
+[data-finance-theme="dark"] .ashare-calendar-days button.down {
+  background: var(--night-down-bg);
+  border-color: var(--night-down-edge);
+  color: var(--night-down);
+}
+[data-finance-theme="dark"] .ashare-calendar-days button.neutral {
+  background: var(--night-raised);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .ashare-calendar-months button[aria-pressed="true"] {
+  background: var(--night-selection);
+  border-color: var(--night-accent);
+  box-shadow: inset 0 0 0 1px var(--night-accent);
+}
+[data-finance-theme="dark"] .ashare-calendar-days button[aria-pressed="true"] {
+  border-color: var(--night-accent);
+  box-shadow: inset 0 0 0 1px var(--night-accent);
+}
+[data-finance-theme="dark"] :is(.ashare-calendar-months button, .ashare-calendar-days button):focus-visible {
+  outline-color: var(--night-accent);
+}
+[data-finance-theme="dark"] .ashare-calendar-detail {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ashare-calendar-detail > p { color: var(--night-muted); }
+[data-finance-theme="dark"] .ashare-calendar-samples :is(th, td) { border-color: var(--night-edge); }
+[data-finance-theme="dark"] .ashare-calendar-samples th {
+  background: var(--night-raised);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .ashare-calendar-rankings { border-color: var(--night-edge); }
+[data-finance-theme="dark"] .ashare-calendar-highlight {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ashare-calendar-highlight:hover { border-color: var(--night-accent); }
+[data-finance-theme="dark"] .ashare-calendar-highlight-label { color: var(--night-muted); }
+[data-finance-theme="dark"] .ashare-calendar-highlight-main { color: var(--night-ink); }
+[data-finance-theme="dark"] .ashare-calendar-rank-card {
+  background: var(--night-surface);
+  border-color: var(--night-edge);
+}
+[data-finance-theme="dark"] .ashare-calendar-rank-head h5 { color: var(--night-ink); }
+[data-finance-theme="dark"] .ashare-calendar-rank-item {
+  background: var(--night-raised);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ashare-calendar-rank-item:hover,
+[data-finance-theme="dark"] .ashare-calendar-rank-item.is-active {
+  background: var(--night-selection);
+  border-color: var(--night-accent);
+  box-shadow: inset 0 0 0 1px var(--night-accent);
+}
+[data-finance-theme="dark"] .ashare-calendar-rank-no {
+  background: var(--night-surface);
+  border-color: var(--night-edge);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .ashare-calendar-rank-no.is-top {
+  color: var(--night-accent);
+  border-color: var(--night-accent);
+}
+[data-finance-theme="dark"] .ashare-calendar-rank-name small { color: var(--night-muted); }
+[data-finance-theme="dark"] .ashare-calendar-rank-bar { background: var(--night-edge); }
+[data-finance-theme="dark"] .ashare-calendar-rank-bar i { background: var(--night-accent); }
+
+/* 表格边框、选中行与吸顶/冻结表头 */
+[data-finance-theme="dark"] :is(.portfolio-table, .quotes-table, .daily-table) :is(th, td) { border-color: var(--night-edge); }
+[data-finance-theme="dark"] :is(
+  .portfolio-table tr.selected,
+  .portfolio-table tr.selected > td,
+  .portfolio-table tr.selected > th,
+  .quotes-table tr.selected > td,
+  .fund-spread-table tr.selected,
+  .fund-spread-table tr.selected > :is(th, td)
+) {
+  background: var(--night-selection);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(
+  .strategy-trade-detail thead,
+  .state-team-flow-daily thead th,
+  #state-team-share-comparison th:first-child,
+  .state-team-share-comparison th:first-child
+) {
+  background: var(--night-panel);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] :is(
+  #state-team-share-comparison thead th:first-child,
+  .state-team-share-comparison thead th:first-child
+) {
+  background: var(--night-raised);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .finance-dashboard .watch-panel .quotes-table tbody tr:hover { background: var(--night-raised); }
+[data-finance-theme="dark"] .finance-dashboard .watch-panel .quote-name { color: var(--night-ink); }
+
+/* 国家队股指期货持仓 */
+[data-finance-theme="dark"] #state-team-futures { background: var(--night-ground); }
+[data-finance-theme="dark"] :is(.state-team-futures-card, .state-team-futures-summary, .state-team-futures-link) {
+  background: var(--night-panel);
+  border-color: var(--night-edge);
+}
+[data-finance-theme="dark"] .state-team-futures-link { color: var(--night-accent); }
+[data-finance-theme="dark"] .state-team-futures-link:hover { background: var(--night-raised); }
+[data-finance-theme="dark"] .state-team-futures-long {
+  --position-accent: var(--night-up); --position-tint: #392832; --position-rule: var(--night-edge);
+}
+[data-finance-theme="dark"] .state-team-futures-short {
+  --position-accent: var(--night-down); --position-tint: #243a38; --position-rule: var(--night-edge);
+}
+[data-finance-theme="dark"] .state-team-futures-net {
+  --position-accent: var(--night-accent); --position-tint: var(--night-raised); --position-rule: var(--night-edge);
+}
+[data-finance-theme="dark"] .state-team-futures-table :is(th, td) { border-color: var(--night-edge); }
+[data-finance-theme="dark"] .state-team-futures-table th {
+  background: var(--night-raised);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .state-team-futures-table td:first-child { color: var(--night-muted); }
+[data-finance-theme="dark"] .state-team-futures-table tbody tr:nth-child(even) { background: var(--night-raised); }
+[data-finance-theme="dark"] .state-team-futures-table tbody tr:hover { background: var(--position-tint); }
+[data-finance-theme="dark"] .state-team-futures-filters select:disabled {
+  background: var(--night-panel);
+  color: var(--night-muted);
+}
+
+/* 表单输入框与下拉框（全局统一深色） */
+[data-finance-theme="dark"] :is(.board-nav, .board-online, .board-disclosure) { box-shadow: none; }
+[data-finance-theme="dark"] :is(
+  .board-workspace, .finance-auth, .finance-admin-main, .macro-main, .us-main,
+  #aiko .aiko-selects, .sim-controls, .moving-average-form, .football-date-controls,
+  .prediction-heading, .state-team-futures-filters, .board-weight-group,
+  .chart-toolbar, .portfolio-controls, .strategy-controls, .fund-income-amount
+) :is(input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea) {
+  background: var(--night-ground);
+  color: var(--night-ink);
+  border-color: var(--night-edge);
+}
+
+/* 主操作按钮 */
+[data-finance-theme="dark"] :is(.finance-auth-primary, .board-prediction, .macro-refresh, .query-row button, .us-options button[aria-pressed="true"]) {
+  background: #226659;
+  border-color: #2f8575;
+  color: #fff;
+}
+[data-finance-theme="dark"] :is(.finance-auth-primary, .board-prediction, .macro-refresh, .query-row button):hover { background: #28786a; }
+[data-finance-theme="dark"] .finance-login-page { background: radial-gradient(ellipse at top, #203735, var(--night-ground) 68%); }
+
+/* 图表与图例（深色模式下提亮过暗的网格线、坐标字与深色曲线） */
+[data-finance-theme="dark"] .full-rate-spx { --full-rate-color: #68d0c2; }
+[data-finance-theme="dark"] .full-rate-ndx { --full-rate-color: #b7a3f5; }
+[data-finance-theme="dark"] .us-valuation-scale span { background: var(--night-ink); }
+[data-finance-theme="dark"] :is(.fund-chart, .valuation-chart, .sim-equity-plot, .macro-chart, .aiko-plot) svg text:not([fill="white"]) { fill: var(--night-muted); }
+[data-finance-theme="dark"] :is(.fund-chart, .valuation-chart, .sim-equity-plot, .macro-chart, .aiko-plot) svg :is(
+  [stroke="#e9efea"], [stroke="#e1e8ed"], [stroke="#e3ebed"], [stroke="#a6bab1"]
+) { stroke: var(--night-edge); }
+[data-finance-theme="dark"] :is(.fund-chart, .valuation-chart, .sim-equity-plot, .macro-chart, .aiko-plot) svg :is(
+  [stroke="#61798a"], [stroke="#718a7d"]
+) { stroke: #6f899c; }
+[data-finance-theme="dark"] :is(.fund-chart, .sim-equity-plot, .macro-chart, .aiko-plot) svg circle[stroke="white"] { stroke: var(--night-panel); }
+[data-finance-theme="dark"] .fund-chart svg .ratio-turn :is(text, circle) {
+  fill: currentColor;
+  stroke: var(--night-panel);
+}
+[data-finance-theme="dark"] :is(.us-pe-legend, .us-pe-near-legend) { --us-legend: var(--night-valuation); }
+[data-finance-theme="dark"] :is(.us-price-legend, .us-high-legend) { --us-legend: var(--night-index); }
+[data-finance-theme="dark"] .us-valuation-research svg [stroke="#176c67"] { stroke: var(--night-valuation); }
+[data-finance-theme="dark"] .us-valuation-research svg [stroke="#ac672c"] { stroke: var(--night-index); }
+[data-finance-theme="dark"] .us-valuation-research svg :is(circle[fill="#176c67"], circle.us-return-point.is-near) { fill: var(--night-valuation); }
+[data-finance-theme="dark"] .us-valuation-research svg circle[fill="#ac672c"] { fill: var(--night-index); }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#245d84"] { stroke: #6cb4ee; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#267562"] { stroke: #6dd6b8; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#a15b27"] { stroke: #f0a96b; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#9e6139"] { stroke: #e8a878; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#177773"],
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#176c67"],
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#117578"],
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#0c7566"] { stroke: #68d0c2; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#7763a9"] { stroke: #b7a3f5; }
+[data-finance-theme="dark"] :is(.fund-chart, .aiko-plot) svg [stroke="#2563ad"] { stroke: #7fb5ff; }
+[data-finance-theme="dark"] :is(.fund-spread-summary, .fund-spread-strategy-legend) i[style*="#245d84"] { background: #6cb4ee !important; }
+[data-finance-theme="dark"] :is(.fund-spread-summary, .fund-spread-strategy-legend) i[style*="#267562"] { background: #6dd6b8 !important; }
+[data-finance-theme="dark"] :is(.fund-spread-summary, .fund-spread-strategy-legend) i[style*="#a15b27"] { background: #f0a96b !important; }
+[data-finance-theme="dark"] :is(.fund-spread-summary, .fund-spread-strategy-legend) i[style*="#9e6139"] { background: #e8a878 !important; }
+[data-finance-theme="dark"] #aiko .aiko-legend span[style*="#176c67"]::before { background: #68d0c2; }
+
+@media (max-width: 650px) {
+  [data-finance-theme="dark"] .board-view .portfolio-table :is(th, td):first-child {
+    background: var(--night-panel);
+  }
+  [data-finance-theme="dark"] .board-view .portfolio-table tr.selected td:first-child {
+    background: var(--night-selection);
+  }
+}
+
+[data-finance-theme="dark"] :is(.tabs button[aria-pressed=true], .tabs button[aria-selected=true], .portfolio-table button[aria-pressed=true], .estimate-toggle, .market-jump a) { color: var(--night-accent); }
+
+/* AI 官方全局重置监控深色模式适配 */
+[data-finance-theme="dark"] .ai-reset-stat,
+[data-finance-theme="dark"] .ai-reset-global-box,
+[data-finance-theme="dark"] .ai-reset-window,
+[data-finance-theme="dark"] .ai-reset-guide,
+[data-finance-theme="dark"] .ai-reset-mini-feed li,
+[data-finance-theme="dark"] .ai-reset-signal-item,
+[data-finance-theme="dark"] .ai-reset-list li {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ai-reset-stat.is-alert,
+[data-finance-theme="dark"] .ai-reset-mini-feed li.is-alert,
+[data-finance-theme="dark"] .ai-reset-signal-item.is-alert {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.12);
+}
+[data-finance-theme="dark"] .ai-reset-signal-item.is-watch {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+[data-finance-theme="dark"] .ai-reset-mech {
+  background: var(--night-surface);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ai-reset-mech-tag {
+  background: var(--night-raised);
+  border-color: var(--night-edge);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .ai-reset-stat span,
+[data-finance-theme="dark"] .ai-reset-stat small,
+[data-finance-theme="dark"] .ai-reset-cycle,
+[data-finance-theme="dark"] .ai-reset-form label { color: var(--night-muted); }
+[data-finance-theme="dark"] .ai-reset-stat strong,
+[data-finance-theme="dark"] .ai-reset-window-head strong,
+[data-finance-theme="dark"] .ai-reset-mech-head strong,
+[data-finance-theme="dark"] .ai-reset-feed-head strong,
+[data-finance-theme="dark"] .ai-reset-mini-title,
+[data-finance-theme="dark"] .ai-reset-signal-link,
+[data-finance-theme="dark"] .ai-reset-countdown,
+[data-finance-theme="dark"] .ai-reset-list strong { color: var(--night-ink); }
+[data-finance-theme="dark"] .ai-reset-signal-link:hover,
+[data-finance-theme="dark"] .ai-reset-ext-link { color: var(--night-accent); }
+[data-finance-theme="dark"] .ai-reset-pill {
+  background: var(--night-surface);
+  border-color: var(--night-edge);
+  color: var(--night-muted);
+}
+[data-finance-theme="dark"] .ai-reset-pill.is-ok,
+[data-finance-theme="dark"] .ai-reset-pill.is-ready,
+[data-finance-theme="dark"] .ai-reset-pill.is-alert { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+[data-finance-theme="dark"] .ai-reset-pill.is-counting { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.42); color: #bfdbfe; }
+[data-finance-theme="dark"] .ai-reset-pill.is-warning { background: rgba(245, 158, 11, 0.22); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+[data-finance-theme="dark"] .ai-reset-pill.is-limited { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.48); color: #fecaca; }
+[data-finance-theme="dark"] .ai-reset-last-confirmed,
+[data-finance-theme="dark"] .ai-reset-card-feed,
+[data-finance-theme="dark"] .ai-reset-form { border-color: var(--night-edge); }
+[data-finance-theme="dark"] .ai-reset-form :is(input, select) {
+  background: var(--night-surface);
+  border-color: var(--night-edge);
+  color: var(--night-ink);
+}
+[data-finance-theme="dark"] .ai-reset-timeline-cd { color: var(--night-accent); }

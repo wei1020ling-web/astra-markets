@@ -1,0 +1,9 @@
+.git
+data
+market-data
+.env
+.env.*
+*.key
+*.pem
+*.log
+node_modules

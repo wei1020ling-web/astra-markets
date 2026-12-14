@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152733">
+  <title>A 股当日方向 | Astra Markets</title>
+  <link rel="stylesheet" href="/finance.css?v=1baf018a1c8c54ff4085e17a65a5499dd3129debdb3eb6df746ab45c3fef7ec6">
+  <link rel="stylesheet" href="/forecast.css?v=7df6a1ae045239501adb0d140c161d233ab3c4ba27fe1ab9339a02ef4376e405">
+</head>
+<body class="finance-dashboard">
+<a class="board-skip" href="#board-content">跳到预测内容</a>
+<header class="board-header">
+  <div class="board-header-inner">
+    <a class="board-brand" href="/finance"><span class="board-brand-mark" aria-hidden="true">A</span><span lang="en">Astra Markets</span></a>
+  </div>
+</header>
+<main class="board-main" id="board-content" tabindex="-1">
+  <nav class="board-nav" aria-label="金融看板分区">
+    <a href="/finance#overview"><span class="board-nav-icon" aria-hidden="true">◫</span>总览</a>
+    <a href="/finance#a-share" aria-current="true"><span class="board-nav-icon" aria-hidden="true">⌁</span>A 股</a>
+    <a href="/finance#us-market"><span class="board-nav-icon" aria-hidden="true">↗</span>美股</a>
+    <a href="/finance#state-team" aria-label="国家队持仓"><span class="board-nav-icon" aria-hidden="true">▤</span>国家队</a>
+    <a href="/finance#nasdaq-quota" aria-label="纳指申购额度和场内溢价率"><span class="board-nav-icon" aria-hidden="true">≡</span>纳指额度</a>
+    <a href="/finance#funds"><span class="board-nav-icon" aria-hidden="true">◈</span>基金</a>
+    <a href="/finance#research" aria-label="组合研究"><span class="board-nav-icon" aria-hidden="true">≋</span>研究</a>
+    <a href="/finance#competition"><span class="board-nav-icon" aria-hidden="true">◎</span>竞赛</a>
+    <a href="/finance#aiko"><span class="board-nav-icon" aria-hidden="true">☼</span>爱旭股份</a>
+    <a href="/finance#watch"><span class="board-nav-icon" aria-hidden="true">☆</span>自选</a>
+    <a href="/finance#usage"><span class="board-nav-icon" aria-hidden="true">◴</span>使用用量</a>
+  </nav>
+  <div class="board-workspace">
+    <div class="board-masthead">
+      <h1 id="forecastTitle">A 股当日方向</h1>
+      <div class="board-actions">
+        <button type="button" id="forecastRefresh" class="board-refresh">刷新本栏</button>
+      </div>
+    </div>
+    <p id="forecastStatus" class="board-status" role="status">正在获取数据…</p>
+    <div class="board-view" aria-labelledby="forecastTitle">
+      <section class="daily-panel" aria-labelledby="forecastSignalHeading">
+        <div class="section-heading"><h3 id="forecastSignalHeading">今日方向参考</h3></div>
+        <div class="daily-card board-market-card">
+          <strong id="forecastDirection" class="board-quote-value neutral" aria-live="polite">—</strong>
+        </div>
+      </section>
+      <section class="daily-panel" aria-labelledby="forecastResultsHeading">
+        <div class="section-heading">
+          <h3 id="forecastResultsHeading">近 10 个交易日</h3>
+          <span id="forecastResultsStatus" role="status">正在核对收盘方向…</span>
+        </div>
+        <div class="portfolio-table-wrap" role="region" aria-label="近十个交易日的预测结果" tabindex="0">
+          <table class="portfolio-table forecast-results" id="forecastResults" hidden>
+            <thead><tr><th scope="col">日期</th><th scope="col">预测</th><th scope="col">收盘</th><th scope="col">对错</th></tr></thead>
+            <tbody id="forecastResultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/forecast.js?v=20261126-forecast-main"></script>
+</body>
+</html>

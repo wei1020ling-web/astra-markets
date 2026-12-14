@@ -1,0 +1,15 @@
+{
+  "id": "/finance",
+  "name": "Astra Markets",
+  "short_name": "Astra Markets",
+  "lang": "zh-CN",
+  "start_url": "/finance",
+  "scope": "/finance",
+  "display": "standalone",
+  "background_color": "#152733",
+  "theme_color": "#152733",
+  "icons": [
+    {"src": "/finance?download=icon-192", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/finance?download=icon-512", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
